@@ -139,7 +139,6 @@ async function openPage() {
   if (!root.classList.contains('opening')) return;
   const surface = document.querySelector('.opening-surface');
   const anchor = document.querySelector('.logo-anchor');
-  const wordmark = document.querySelector('.opening-wordmark');
   const nav = document.querySelector('.contact-nav');
   const instagram = document.querySelector('.instagram-link');
   const mobileMore = document.querySelector('.mobile-more-trigger');
@@ -193,13 +192,11 @@ async function openPage() {
   reducedMotion.addEventListener('change', finish);
   try {
     // Hold the black storyboard frame while first-frame assets and fonts load.
-    await Promise.all([document.fonts.ready, ...[logo, document.querySelector('.opening-wordmark img')].map(image => image.complete ? Promise.resolve() : new Promise(resolve => {
+    await Promise.all([document.fonts.ready, ...[logo].map(image => image.complete ? Promise.resolve() : new Promise(resolve => {
       image.addEventListener('load', resolve, { once: true }); image.addEventListener('error', resolve, { once: true });
     }))]);
     if (stopped) return;
     openingWidth = innerWidth;
-    await animate(wordmark, [{ transform: 'translateY(-110%)' }, { transform: 'translateY(0)' }], 620);
-    if (stopped) return;
     const box = anchor.getBoundingClientRect();
     const offset = innerHeight / 2 - (box.top + box.height / 2);
     // Hermite curves share a nonzero vertical velocity at the horizontal milestone.

@@ -252,32 +252,12 @@ body {
   pointer-events: none;
 }
 
-.opening-wordmark,
 .opening-surface {
   display: none;
 }
 
 .opening .hero {
   background: #000;
-}
-
-.opening .opening-wordmark {
-  display: block;
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  filter: brightness(0) invert(1);
-  transform: translateY(-110%);
-  pointer-events: none;
-}
-
-.opening-wordmark img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .opening .opening-surface {
@@ -845,7 +825,6 @@ body {
     background: #fff;
   }
 
-  .opening .opening-wordmark,
   .opening .opening-surface {
     display: none;
   }
