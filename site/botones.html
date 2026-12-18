@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba · botones y nav · másmasmenos</title>
+  <link rel="preload" href="assets/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/button.css">
+  <link rel="stylesheet" href="css/test-page.css">
+</head>
+<body class="tp">
+  <header class="tp-head">
+    <h1>Botones y nav</h1>
+    <p>Página de prueba. Cada fila fuerza un estado; la fila “En vivo” responde de verdad al mouse, al teclado y al toque.</p>
+  </header>
+
+  <section class="tp-section tp-notes">
+    <h2>Lo que elegí (probado en el navegador)</h2>
+    <ul>
+      <li><b>Padding vertical:</b> 4px arriba y 6px abajo, con alto fijo (M 36px, L 60px). Con 4/4 como en Figma, el texto en minúscula queda 0,9px bajo; subiéndolo 1px el centro de la x queda a 0,1px del centro del botón.</li>
+      <li><b>Hover:</b> entra en 140ms y sale en 260ms, curva ease-out (0.22, 1, 0.36, 1). Solo color de fondo y de texto; solo en dispositivos con mouse.</li>
+      <li><b>Pressed:</b> 60ms lineal, casi inmediato, para que se sienta firme al click o al toque.</li>
+      <li><b>Disabled:</b> sin transición; cursor “no permitido”.</li>
+      <li><b>Legal (⋮):</b> al abrir, cada link aparece con fundido y 6px de subida en 260ms, escalonado 40ms de abajo hacia arriba; al cerrar se van todos juntos en 120ms. Esc o un click afuera lo cierran.</li>
+      <li>Con “reducir movimiento” activado no hay transiciones.</li>
+    </ul>
+  </section>
+
+  <section class="tp-section">
+    <h2>A/Button</h2>
+    <div class="tp-scroll">
+      <table class="tp-grid" id="button-grid"></table>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>Pill</h2>
+    <div class="tp-row">
+      <span class="pill">
+        <svg class="pill__icon" aria-hidden="true"><use href="assets/icons.svg#clock"></use></svg>
+        <span data-clock data-tz="Europe/Madrid" data-suffix="SP">--:-- SP</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>M/Nav/Beta y M/Nav/Bottom · Desktop (1440)</h2>
+    <div class="tp-frames">
+      <figure class="tp-frame" data-width="1440" data-height="300">
+        <iframe src="index.html" title="Desktop, Legal cerrado" loading="lazy"></iframe>
+        <figcaption>Legal cerrado</figcaption>
+      </figure>
+      <figure class="tp-frame" data-width="1440" data-height="300">
+        <iframe src="index.html?legal=open" title="Desktop, Legal abierto" loading="lazy"></iframe>
+        <figcaption>Legal abierto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>M/Nav/Beta y M/Nav/Bottom · Mobile (390)</h2>
+    <div class="tp-frames tp-frames--mobile">
+      <figure class="tp-frame" data-width="390" data-height="420">
+        <iframe src="index.html" title="Mobile, Legal cerrado" loading="lazy"></iframe>
+        <figcaption>Legal cerrado</figcaption>
+      </figure>
+      <figure class="tp-frame" data-width="390" data-height="420">
+        <iframe src="index.html?legal=open" title="Mobile, Legal abierto" loading="lazy"></iframe>
+        <figcaption>Legal abierto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <script src="js/nav.js" type="module"></script>
+  <script src="js/test-page.js" type="module"></script>
+</body>
+</html>

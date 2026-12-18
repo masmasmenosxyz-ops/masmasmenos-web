@@ -3,7 +3,9 @@
 Versión independiente de una sola pantalla, basada en las referencias de `Referencias/`.
 HTML, CSS, JavaScript, logo y fuentes propios: se puede publicar el contenido de esta carpeta como sitio estático sin depender de la web principal.
 
-Vista local desde la raíz del proyecto: `npm run dev`, luego abrir `http://localhost:3000/Beta/index.html`.
+Vista local de esta beta: cualquier servidor estático en la raíz (por ejemplo `npx serve .`).
+
+El sitio nuevo vive en `site/` y se levanta con `npm run dev` en `http://localhost:3000` (ver `site/README.md`).
 
 El logo sigue al mouse en desktop. Los textos entran carácter por carácter con +, −, _ y .; el hover transforma solo las letras dentro de un radio de 40px y las restaura al salir. Respeta la preferencia de movimiento reducido.
 Social abre Instagram y contact abre un correo a masmasmenos.xyz@gmail.com.

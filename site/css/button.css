@@ -1,0 +1,128 @@
+/*
+ * A/Button — la pill de másmasmenos.
+ * Tipo:    .btn--dark | .btn--clear
+ * Tamaño:  .btn--m (36px) | .btn--l (60px)
+ * Forma:   con texto, con icono + texto, o solo icono (.btn--icon, cuadrado)
+ * Estados: Default · Hover · Pressed · Disabled
+ *   - reales: :hover (solo con puntero), :active, :disabled / [aria-disabled="true"]
+ *   - forzados para la página de prueba: .is-hover, .is-pressed, .is-disabled
+ *   - [aria-expanded="true"] se ve como Pressed (botón ⋮ de Legal abierto)
+ */
+
+.btn {
+  --btn-h: var(--button-h-m);
+  --btn-px: var(--button-px-m);
+
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  height: var(--btn-h);
+  min-width: var(--btn-h);
+  margin: 0;
+  padding: var(--button-pt) var(--btn-px) var(--button-pb);
+  border: 0;
+  border-radius: var(--radius-button);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  font: var(--text-body);
+  letter-spacing: var(--tracking-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Salida del hover: más lenta y suave que la entrada. */
+  transition:
+    background-color var(--dur-hover-out) var(--ease-out),
+    color var(--dur-hover-out) var(--ease-out);
+}
+
+.btn--l {
+  --btn-h: var(--button-h-l);
+  --btn-px: var(--button-px-l);
+}
+
+.btn--icon {
+  width: var(--btn-h);
+  padding: 0;
+}
+
+.btn__icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* Default */
+.btn--dark  { --btn-bg: var(--ink);    --btn-fg: var(--white); }
+.btn--clear { --btn-bg: var(--gray-00); --btn-fg: var(--ink); }
+
+/* Hover (solo dispositivos con puntero real) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transition:
+      background-color var(--dur-hover-in) var(--ease-out),
+      color var(--dur-hover-in) var(--ease-out);
+  }
+  .btn--dark:hover  { --btn-bg: var(--dark-ink); }
+  .btn--clear:hover { --btn-fg: var(--gray-04); }
+}
+.btn--dark.is-hover  { --btn-bg: var(--dark-ink); }
+.btn--clear.is-hover { --btn-fg: var(--gray-04); }
+
+/* Pressed */
+.btn:active,
+.btn.is-pressed,
+.btn[aria-expanded="true"] {
+  transition:
+    background-color var(--dur-press) linear,
+    color var(--dur-press) linear;
+}
+.btn--dark:active,
+.btn--dark.is-pressed,
+.btn--dark[aria-expanded="true"]  { --btn-bg: var(--black);  --btn-fg: var(--white); }
+.btn--clear:active,
+.btn--clear.is-pressed,
+.btn--clear[aria-expanded="true"] { --btn-bg: var(--gray-01); --btn-fg: var(--dark-ink); }
+
+/* Disabled: gana a todo lo anterior */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.btn.is-disabled {
+  cursor: not-allowed;
+  transition: none;
+}
+.btn--dark:is(:disabled, [aria-disabled="true"], .is-disabled)  { --btn-bg: var(--dark-ink); --btn-fg: var(--gray-04); }
+.btn--clear:is(:disabled, [aria-disabled="true"], .is-disabled) { --btn-bg: var(--gray-01);  --btn-fg: var(--gray-02); }
+
+/* Foco de teclado */
+.btn:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.btn--dark:focus-visible { outline-color: var(--gray-03); }
+
+/* Pill informativa (hora): no es interactiva */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 40px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--gray-04);
+  font: var(--text-pill);
+  letter-spacing: var(--tracking-pill);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pill__icon { width: 11px; height: 11px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:active { transition: none; }
+}
