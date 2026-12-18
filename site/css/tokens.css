@@ -1,0 +1,78 @@
+/*
+ * Tokens de másmasmenos.
+ * Fuente: tokens.md (DesignSystem 25Nov26) + variables de Figma (A/Button, página WIP Web nueva).
+ * Donde difieren, manda Figma porque es lo que se está trabajando ahora:
+ *   - tipografía Inter Tight (tokens.md decía Neue Montreal)
+ *   - --white #f8f8f8 (tokens.md decía #ffffff)
+ *   - botón M de 36px de alto y botón L de 60px (tokens.md decía uno solo de 32px)
+ *   - gray-00, dark-ink y glass no estaban en tokens.md
+ */
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/InterTight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/InterTight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Color */
+  --white: #f8f8f8;
+  --black: #000000;
+  --ink: #1e1e1e;
+  --dark-ink: #151515;
+  --gray-00: #efefef;
+  --gray-01: #dbdbdb;
+  --gray-02: #adabab;
+  --gray-03: #848282;
+  --gray-04: #696969;
+  --glass: #efefefcc;
+
+  /* Tipo */
+  --font-sans: "Inter Tight", Helvetica, Arial, sans-serif;
+  --text-body: 400 15px/18px var(--font-sans);
+  --tracking-body: -0.02em;          /* -0.3px a 15px */
+  --text-h2: 500 20px/1.05 var(--font-sans);
+  --tracking-h2: -0.04em;            /* -0.8px a 20px */
+  --text-pill: 600 12px/18px var(--font-sans);
+  --tracking-pill: -0.02em;
+
+  /* Layout (tokens.md) */
+  --layout-margin-mobile: 12px;
+  --layout-margin-tablet: 12px;
+  --layout-margin-desktop: 10px;
+  --layout-gutter-mobile: 8px;
+  --layout-gutter-desktop: 12px;
+
+  /* Botón */
+  --radius-button: 30px;
+  --radius-card: 4px;
+  --button-h-m: 36px;
+  --button-h-l: 60px;
+  --button-px-m: 14px;
+  --button-px-l: 30px;
+  --button-gap: 5px;
+  --icon-size: 16px;
+  /* Centrado óptico del texto: ver README de site/. */
+  --button-pt: 4px;
+  --button-pb: 6px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-hover-in: 140ms;
+  --dur-hover-out: 260ms;
+  --dur-press: 60ms;
+  --dur-reveal: 260ms;
+}

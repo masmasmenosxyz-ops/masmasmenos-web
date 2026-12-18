@@ -1,0 +1,159 @@
+/*
+ * M/Nav/Beta (arriba) y M/Nav/Bottom (abajo, con Legal).
+ * Desktop según el frame de 1440; por debajo de 1024px pasa al layout mobile (frame de 390),
+ * porque la bajada centrada de 471px ya no entra entre el logo y los botones.
+ */
+
+/* Superficie compartida: blur + velo blanco muy leve (Surface/Fade de Figma) */
+.surface-fade {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ---------- M/Nav/Beta ---------- */
+
+.nav-beta {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: 91px;
+}
+.nav-beta .surface-fade {
+  background-image: linear-gradient(to top, rgb(255 255 255 / 0) 6.5%, rgb(255 255 255 / 0.1) 94.7%);
+}
+
+.nav-beta__logo {
+  position: absolute;
+  left: 60px;
+  top: 47px;
+  display: block;
+}
+.nav-beta__logo img { width: 185.4px; height: auto; }
+.nav-beta__logo .logo--mobile { display: none; }
+
+.nav-beta__tagline {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  width: 471px;
+  margin: 0;
+  transform: translateX(-50%);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  text-align: center;
+  color: var(--ink);
+}
+.nav-beta__tagline span { color: var(--gray-03); }
+
+.nav-beta__time {
+  position: absolute;
+  right: 266px;
+  top: 8px;
+}
+
+.nav-beta__actions {
+  position: absolute;
+  right: 60px;
+  top: 40px;
+  display: flex;
+  gap: 5px;
+}
+
+@media (max-width: 1023.98px) {
+  .nav-beta { height: 80px; }
+  .nav-beta__logo { left: 12px; top: 30px; }
+  .nav-beta__logo .logo--desktop { display: none; }
+  .nav-beta__logo .logo--mobile { display: block; width: 135px; }
+  .nav-beta__tagline { display: none; }
+  .nav-beta__time { right: 121px; top: 4px; }
+  .nav-beta__actions { right: 12px; top: 20px; gap: 4px; }
+  /* El botón de menú queda solo con el icono */
+  .nav-beta__menu { width: var(--btn-h); padding: 0; }
+  .nav-beta__menu .btn__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* ---------- M/Nav/Bottom ---------- */
+
+.nav-bottom {
+  --nb-pad-x: 12px;
+  --nb-pad-bottom: 10px;
+  --nb-closed-h: 80px;
+  --nb-open-h: 179px;
+
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  height: var(--nb-closed-h);
+  pointer-events: none;
+}
+.nav-bottom .surface-fade {
+  top: auto;
+  height: var(--nb-closed-h);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0) 6.5%, rgb(255 255 255 / 0.1) 94.7%);
+  transition: height var(--dur-reveal) var(--ease-out);
+}
+.nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); }
+
+.nav-bottom__inner {
+  position: absolute;
+  left: var(--nb-pad-x);
+  bottom: var(--nb-pad-bottom);
+  pointer-events: auto;
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal__item {
+  opacity: 0;
+  transform: translateY(6px);
+  visibility: hidden;
+  /* Al cerrar: todos juntos y rápido */
+  transition:
+    opacity 120ms var(--ease-out),
+    transform 120ms var(--ease-out),
+    visibility 0s linear 120ms;
+}
+
+.nav-bottom[data-open] .legal__item {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  /* Al abrir: escalonado de abajo (cerca del ⋮) hacia arriba */
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) var(--delay, 0ms),
+    transform var(--dur-reveal) var(--ease-out) var(--delay, 0ms),
+    visibility 0s linear 0s;
+}
+.nav-bottom[data-open] .legal__item:nth-last-child(1) { --delay: 0ms; }
+.nav-bottom[data-open] .legal__item:nth-last-child(2) { --delay: 40ms; }
+.nav-bottom[data-open] .legal__item:nth-last-child(3) { --delay: 80ms; }
+
+@media (max-width: 1023.98px) {
+  .nav-bottom {
+    --nb-pad-bottom: 12px;
+    --nb-closed-h: 76px;
+    --nb-open-h: 187px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal__item,
+  .nav-bottom[data-open] .legal__item,
+  .nav-bottom .surface-fade { transition: none; }
+}

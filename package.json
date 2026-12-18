@@ -1,0 +1,8 @@
+{
+  "name": "masmasmenos-web",
+  "private": true,
+  "description": "Sitio estático de másmasmenos (HTML, CSS y JS sin dependencias).",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

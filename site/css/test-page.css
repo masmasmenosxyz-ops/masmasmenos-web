@@ -1,0 +1,46 @@
+/* Solo para botones.html */
+.tp { padding: 40px 24px 80px; background: #fff; }
+.tp h1, .tp h2 { margin: 0; font-weight: 500; }
+.tp h1 { font-size: 28px; line-height: 1.1; letter-spacing: -0.04em; }
+.tp h2 { font-size: 15px; margin-bottom: 16px; color: var(--gray-04); }
+.tp-head { margin-bottom: 48px; max-width: 640px; }
+.tp-head p { color: var(--gray-04); }
+.tp-section { margin-bottom: 64px; }
+.tp-scroll { overflow-x: auto; padding-bottom: 8px; }
+.tp-row { display: flex; gap: 12px; align-items: center; }
+
+.tp-grid { border-collapse: separate; border-spacing: 0; }
+.tp-grid th {
+  padding: 0 20px 12px 0;
+  text-align: left;
+  font-weight: 400;
+  color: var(--gray-04);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.tp-grid th small { display: block; color: var(--gray-02); }
+.tp-grid tbody th { vertical-align: middle; padding-right: 32px; }
+.tp-grid td { padding: 0 20px 12px 0; vertical-align: middle; }
+.tp-grid tr.is-live th { color: var(--ink); }
+.tp-cell { display: flex; gap: 8px; align-items: center; }
+
+.tp-frames { display: grid; gap: 24px; }
+.tp-frames--mobile { grid-template-columns: repeat(auto-fill, minmax(390px, 390px)); }
+.tp-frame { margin: 0; }
+.tp-frame figcaption { margin-top: 8px; color: var(--gray-04); }
+.tp-frame__viewport {
+  position: relative;
+  overflow: hidden;
+  outline: 1px solid var(--gray-01);
+  background: var(--white);
+}
+.tp-frame iframe {
+  position: absolute;
+  top: 0; left: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.tp-notes ul { margin: 0; padding-left: 18px; max-width: 760px; }
+.tp-notes li { margin-bottom: 6px; }
+.tp-notes b { font-weight: 500; }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>másmasmenos</title>
+  <link rel="preload" href="assets/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/button.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body>
+  <!-- M/Nav/Beta -->
+  <header class="nav-beta">
+    <div class="surface-fade" aria-hidden="true"></div>
+
+    <a class="nav-beta__logo" href="/" aria-label="másmasmenos, inicio">
+      <img class="logo--desktop" src="assets/logo/masmasmenos.svg" alt="" width="186" height="23">
+      <img class="logo--mobile" src="assets/logo/plus-masmenos.svg" alt="" width="186" height="23">
+    </a>
+
+    <p class="nav-beta__tagline">A studio focused on<br>360° branding, creative direction, website design &amp; development. <span>2-3 Week deliveries.</span></p>
+
+    <span class="pill nav-beta__time">
+      <svg class="pill__icon" aria-hidden="true"><use href="assets/icons.svg#clock"></use></svg>
+      <span data-clock data-tz="Europe/Madrid" data-suffix="SP">--:-- SP</span>
+    </span>
+
+    <nav class="nav-beta__actions" aria-label="Principal">
+      <!-- Beta: el menú todavía no existe -->
+      <button class="btn btn--dark btn--m nav-beta__menu" type="button" disabled title="Próximamente">
+        <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+        <span class="btn__label">menu</span>
+      </button>
+      <a class="btn btn--dark btn--m btn--icon" href="mailto:masmasmenos.xyz@gmail.com" aria-label="Escribinos un mail">
+        <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main></main>
+
+  <!-- M/Nav/Bottom -->
+  <footer class="nav-bottom" data-nav-bottom>
+    <div class="surface-fade" aria-hidden="true"></div>
+    <div class="nav-bottom__inner">
+      <ul class="legal" id="legal-links">
+        <li class="legal__item"><a class="btn btn--clear btn--m" href="#legal-notice">legal notice</a></li>
+        <li class="legal__item"><a class="btn btn--clear btn--m" href="#privacy-policy">privacy policy</a></li>
+        <li class="legal__item"><a class="btn btn--clear btn--m" href="#cookie-policy">cookie policy</a></li>
+      </ul>
+      <button class="btn btn--clear btn--m btn--icon" type="button" data-legal-toggle aria-controls="legal-links" aria-expanded="false" aria-label="Abrir legales">
+        <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#more"></use></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="js/nav.js" type="module"></script>
+</body>
+</html>
