@@ -16,6 +16,19 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 * Antes de dar algo por terminado: abrirlo y probarlo (desktop y mobile).
 * Todo lo marcado PENDIENTE en este archivo no se implementa hasta que Rocío lo defina. Si falta una regla de comportamiento, preguntar; no inventar.
 
+## Cuándo abrir un PR nuevo
+- Antes de empezar un pedido, decir en una línea si va en el PR actual o en uno nuevo, y por qué.
+- Proponer un PR nuevo cuando: se termina un bloque de diseño (nav, paneles, footer…);
+  el pedido toca un componente distinto del que tiene el PR abierto; el PR actual ya
+  mezcla más de un tema; o hay cambios que Rocío puede querer aprobar por separado.
+- Proponer partir el PR si pasa de un bloque de diseño o se vuelve difícil de revisar.
+- Los cambios al `CLAUDE.md` que no vienen con una implementación van en un PR chico aparte.
+- Nunca abrir ni mergear un PR sin que Rocío lo apruebe. Solo proponer.
+
+## Despliegue
+- Vercel (proyecto masmasmenos-web, equipo masmasmenos) genera un preview por cada PR.
+- masmasmenos.com no está conectado a Vercel y no se debe conectar sin aprobación de Rocío.
+
 ## Cómo se mantiene este archivo
 
 * Este archivo es la única fuente de las reglas de comportamiento. Las decisiones se piensan en Design Companion, pero lo que vale para el código es lo que está acá.
