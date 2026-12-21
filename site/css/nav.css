@@ -95,7 +95,6 @@
   top: auto;
   height: var(--nb-closed-h);
   background-image: linear-gradient(to bottom, rgb(255 255 255 / 0) 6.5%, rgb(255 255 255 / 0.1) 94.7%);
-  transition: height var(--dur-reveal) var(--ease-out);
 }
 .nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); }
 
@@ -119,30 +118,9 @@
   list-style: none;
 }
 
-.legal__item {
-  opacity: 0;
-  transform: translateY(6px);
-  visibility: hidden;
-  /* Al cerrar: todos juntos y rápido */
-  transition:
-    opacity 120ms var(--ease-out),
-    transform 120ms var(--ease-out),
-    visibility 0s linear 120ms;
-}
-
-.nav-bottom[data-open] .legal__item {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-  /* Al abrir: escalonado de abajo (cerca del ⋮) hacia arriba */
-  transition:
-    opacity var(--dur-reveal) var(--ease-out) var(--delay, 0ms),
-    transform var(--dur-reveal) var(--ease-out) var(--delay, 0ms),
-    visibility 0s linear 0s;
-}
-.nav-bottom[data-open] .legal__item:nth-last-child(1) { --delay: 0ms; }
-.nav-bottom[data-open] .legal__item:nth-last-child(2) { --delay: 40ms; }
-.nav-bottom[data-open] .legal__item:nth-last-child(3) { --delay: 80ms; }
+/* Sin animación: los links aparecen y desaparecen al instante hasta el PR de animaciones. */
+.legal__item { visibility: hidden; }
+.nav-bottom[data-open] .legal__item { visibility: visible; }
 
 @media (max-width: 1023.98px) {
   .nav-bottom {
@@ -152,8 +130,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .legal__item,
-  .nav-bottom[data-open] .legal__item,
-  .nav-bottom .surface-fade { transition: none; }
-}
