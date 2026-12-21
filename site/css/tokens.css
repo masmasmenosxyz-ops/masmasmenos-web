@@ -64,15 +64,12 @@
   --button-px-l: 30px;
   --button-gap: 5px;
   --icon-size: 16px;
-  /* Centrado óptico del texto: ver README de site/. */
+  /* Padding vertical de Figma (space/button-padding-top y 4px abajo). */
   --button-pt: 4px;
-  --button-pb: 6px;
+  --button-pb: 4px;
 
   /* Movimiento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-hover-in: 140ms;
-  --dur-hover-out: 260ms;
-  --dur-press: 60ms;
   --dur-reveal: 260ms;
 }

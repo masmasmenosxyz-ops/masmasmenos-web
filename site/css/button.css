@@ -33,10 +33,7 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  /* Salida del hover: más lenta y suave que la entrada. */
-  transition:
-    background-color var(--dur-hover-out) var(--ease-out),
-    color var(--dur-hover-out) var(--ease-out);
+  /* Sin transiciones: los estados cambian al instante hasta el PR de animaciones. */
 }
 
 .btn--l {
@@ -61,28 +58,16 @@
 
 /* Hover (solo dispositivos con puntero real) */
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover {
-    transition:
-      background-color var(--dur-hover-in) var(--ease-out),
-      color var(--dur-hover-in) var(--ease-out);
-  }
-  .btn--dark:hover  { --btn-bg: var(--dark-ink); }
+  .btn--dark:hover  { --btn-bg: var(--black); --btn-fg: var(--gray-01); }
   .btn--clear:hover { --btn-fg: var(--gray-04); }
 }
-.btn--dark.is-hover  { --btn-bg: var(--dark-ink); }
+.btn--dark.is-hover  { --btn-bg: var(--black); --btn-fg: var(--gray-01); }
 .btn--clear.is-hover { --btn-fg: var(--gray-04); }
 
 /* Pressed */
-.btn:active,
-.btn.is-pressed,
-.btn[aria-expanded="true"] {
-  transition:
-    background-color var(--dur-press) linear,
-    color var(--dur-press) linear;
-}
 .btn--dark:active,
 .btn--dark.is-pressed,
-.btn--dark[aria-expanded="true"]  { --btn-bg: var(--black);  --btn-fg: var(--white); }
+.btn--dark[aria-expanded="true"]  { --btn-bg: var(--black);  --btn-fg: var(--gray-03); }
 .btn--clear:active,
 .btn--clear.is-pressed,
 .btn--clear[aria-expanded="true"] { --btn-bg: var(--gray-01); --btn-fg: var(--dark-ink); }
@@ -92,9 +77,8 @@
 .btn[aria-disabled="true"],
 .btn.is-disabled {
   cursor: not-allowed;
-  transition: none;
 }
-.btn--dark:is(:disabled, [aria-disabled="true"], .is-disabled)  { --btn-bg: var(--dark-ink); --btn-fg: var(--gray-04); }
+.btn--dark:is(:disabled, [aria-disabled="true"], .is-disabled)  { --btn-bg: var(--black);    --btn-fg: var(--ink); }
 .btn--clear:is(:disabled, [aria-disabled="true"], .is-disabled) { --btn-bg: var(--gray-01);  --btn-fg: var(--gray-02); }
 
 /* Foco de teclado */
@@ -122,7 +106,3 @@
   font-variant-numeric: tabular-nums;
 }
 .pill__icon { width: 11px; height: 11px; flex: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .btn, .btn:hover, .btn:active { transition: none; }
-}
