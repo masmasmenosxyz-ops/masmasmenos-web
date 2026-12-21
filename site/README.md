@@ -11,7 +11,7 @@ npm run dev          # http://localhost:3000
 
 ## Archivos
 
-- `css/tokens.css`: colores, tipo, medidas y tiempos. Sale de `tokens.md` y de las variables de Figma; donde no coinciden manda Figma (está anotado arriba del archivo).
+- `css/tokens.css`: colores, tipo y medidas. Todavía no hay tiempos ni curvas: las animaciones van en un PR aparte. Sale de `tokens.md` y de las variables de Figma; donde no coinciden manda Figma (está anotado arriba del archivo).
 - `css/button.css`: `.btn` + `.btn--dark|--clear` + `.btn--m|--l` (+ `.btn--icon` para el cuadrado). Estados reales con `:hover`, `:active` y `disabled`; las clases `.is-hover`, `.is-pressed` e `.is-disabled` los fuerzan para la página de prueba.
 - `css/nav.css`: nav de arriba y de abajo. Por debajo de 1024px usa el layout mobile.
 - `js/nav.js`: hora de la pill y apertura de Legal. `?legal=open` lo abre al cargar.
