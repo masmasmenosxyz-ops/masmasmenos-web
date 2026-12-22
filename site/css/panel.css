@@ -198,14 +198,11 @@ html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time)
   .panel--cookies { --panel-pad-x: 18px; --panel-header-top: 60px; }
   .panel__footer { padding: 17px 6px 6px; }
 
-  /* Queda una franja: la nav se esconde y el logo va girado */
+  /* Queda una franja: las dos navs se esconden y el logo va girado */
   html[data-left-panel] { --area-left: calc(100vw - var(--panel-strip)); }
   html[data-right-panel] { --area-right: calc(100vw - var(--panel-strip)); }
   html[data-left-panel][data-right-panel] { --area-left: 0px; --area-right: 0px; }
-  html:is([data-left-panel], [data-right-panel]) .nav-beta,
-  html[data-left-panel] :is(.nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
-  /* Con contacto la nav de abajo queda en su lugar y el ⋮ asoma en la franja */
-  html[data-right-panel] .nav-bottom { right: 0; }
+  html:is([data-left-panel], [data-right-panel]) :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
 
   html:is([data-left-panel], [data-right-panel]) .strip-logo {
     display: block;
