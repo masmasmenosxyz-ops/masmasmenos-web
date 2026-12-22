@@ -5,9 +5,9 @@
  */
 
 .panel--contact {
-  --contact-top: 120px;
+  --contact-top: var(--panel-header-top);
   --contact-title-gap: 8px;
-  --contact-fields-gap: 117px;       /* de la bajada a los campos */
+  --contact-fields-gap: 120px;       /* de la bajada a los campos */
   --contact-privacy-gap: 30px;
   --contact-messages-gap: 41px;
   --contact-links-gap: 30px;
@@ -34,8 +34,8 @@
 }
 .contact__subtitle {
   margin: var(--contact-title-gap) 0 0;
-  font: var(--text-h2);
-  letter-spacing: var(--tracking-h2);
+  font: var(--text-body-medium);
+  letter-spacing: var(--tracking-body);
   color: var(--gray-02);
 }
 
@@ -97,7 +97,7 @@
   .panel--contact {
     --contact-top: 60px;
     --contact-title-gap: 11px;
-    --contact-fields-gap: 55px;
+    --contact-fields-gap: 79px;
     --contact-privacy-gap: 28px;
     --contact-messages-gap: 31px;
     --contact-bottom: 6px;
