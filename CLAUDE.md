@@ -51,7 +51,10 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
    * Tamaños: `M` = 36 px de alto y `L` = 60 px. Tipos: `Dark` y `Clear`.
    * Estados: Default, Hover, Pressed y Disabled.
 * Al implementar, leer el nodo con `get_design_context`. No reconstruir a ojo.
-* Nav (Beta en desktop y mobile, Bottom con Legal): TODO link del frame.
+* Panel de contacto (`M/Panel/Contact`, 8 estados en mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1548-2783
+* Paneles de texto (`M/Panel/Legal`, privacy, legal y 3 estados de cookies, mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1553-3260
+* Nav de abajo (`M/Nav/Bottom`): propiedad "Show tagline" para ocultar el texto: https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1190-2502
+* Nav de arriba (Beta en desktop y mobile): TODO link del frame.
 
 ### Reglas que no se rompen
 
@@ -59,45 +62,69 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 * Una sola pill, la de `A/Button`. Están descartados para siempre los botones unidos (Joined) y los conectores (Union); no reintroducirlos. Tampoco las pills viejas.
 * Breakpoints: 390 / 768 / 1440. Desktop usa 12 columnas, tablet 12 y mobile 10 (a propósito).
 * Módulos de proyecto: solo margen lateral, sin padding vertical. El espacio entre módulos lo pone un spacer en código.
-* Superficies flotantes (modales, cookies, lightbox): oscuras, con `ink`, nunca blancas. El blur sale del estilo `Surface/Blur 20`.
+* Superficies flotantes: el panel de contacto y el lightbox, oscuros, con `ink`, nunca blancos. Los paneles de texto (legal notice, privacy policy, cookies) son claros. El blur sale del estilo `Surface/Blur 20`.
 * Primera grid del hero: siempre centrada en la altura del viewport.
 * Wordmark: "MasMásMenos", con acento en la segunda más. Hay un único logo animado en la nav.
 * No agregar componentes ni variantes que no existan en Figma.
 
-## Paneles laterales (cookies, privacy, terms, contacto)
+## Paneles laterales (cookies, privacy policy, legal notice, contacto)
 Figma manda en medidas, colores y tipografía. Esta sección manda en comportamiento.
 
-* Desktop: cookies `1477:8038` · contacto `1453:16773` · ambos abiertos `1491:10504`
-* Mobile: contacto `1453:16732` · cookies `1483:2574` · ambos abiertos `1491:10754`
+* Componentes: `M/Panel/Contact` (`1548:2783`), `M/Panel/Legal` (`1553:3260`), `M/Nav/Bottom` (`1190:2502`).
+* Desktop: cookies `1477:8038` · contacto `1453:16773` · legal notice `1483:2446` · privacy policy `1483:2501` · privacy + contacto abiertos `1491:10504`
+* Mobile: contacto `1453:16732` · cookies sin responder `1483:2574`, con Yes `1491:10114`, con No `1491:10157` · legal notice `1483:2605` · privacy policy `1483:2636` · privacy + contacto abiertos `1491:10754`
 
 ### Estructura
 
-* Hay dos slots. El izquierdo es informativo (cookies, privacy policy, terms; más adelante project info). El derecho es contacto.
+* Hay dos slots. El izquierdo es informativo (cookies, privacy policy, legal notice; más adelante project info). El derecho es contacto.
 * Cada panel se abre y se cierra por separado. Pueden estar abiertos los dos a la vez.
+* El contenido de "terms" vive dentro de legal notice. No hay panel de terms aparte.
 
 ### Layout
 
 * El panel empuja el contenido, no lo tapa. El área de contenido es el viewport menos los paneles abiertos.
-* Las imágenes no se escalan: se recortan. El contenedor se achica como una máscara y la imagen mantiene su tamaño y queda centrada.
-* La nav vive dentro del área de contenido y sigue sus bordes (a confirmar con Rocío).
-* Desktop con los dos paneles abiertos: se ocultan la tagline y el reloj. Umbral de ancho: PENDIENTE.
+* Las imágenes se escalan para entrar en el espacio que queda. No se recortan.
+* La nav vive dentro del área de contenido que se empuja.
+* Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo. Umbral de ancho: PENDIENTE.
 
-### Cierre
+### Cierre y reemplazo
 
 * Con un solo panel abierto: se cierra con su ✕ o con un clic fuera del panel.
-* Con dos paneles abiertos: un clic fuera cierra el último que se abrió y, con otro clic fuera, se cierra el otro. Es una pila: el último en abrir es el primero en cerrar. Cada ✕ cierra su propio panel.
+* Con dos paneles abiertos: un clic fuera cierra el último que se abrió y, con otro clic fuera, se cierra el otro. Cada ✕ cierra su propio panel.
+* Si se abre un panel en un slot ya ocupado (por ejemplo cookies y después privacy), el nuevo reemplaza al abierto, con animación. Cuál y cuánto dura: PENDIENTE.
 
 ### Mobile
 
 * Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
-* Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde.
-* Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar. PENDIENTE: confirmar si lo que se toca es el borde asomado.
+* Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde. El toque en ese borde pasa de un panel al otro.
+* Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar.
+
+### Paneles de texto (legal notice, privacy policy, cookies)
+
+* Legal notice y privacy policy son un solo template (`M/Panel/Legal`): header fijo y área que scrollea. Solo cambia el texto.
+* Los degradados con blur arriba y abajo del área que scrollea aparecen solo si el texto necesita scrollear, en mobile y desktop.
+* Los tres pills del footer, en este orden: legal notice, privacy policy, cookie policy. Cada uno abre su panel. El link "privacy policy" del formulario abre el mismo panel de privacy.
+* Los textos legales viven en el repo, no en Figma. Fuente: `textos-legales-masmasmenos.md`. Hay versión en inglés y en español.
+
+### Cookies
+
+* El título depende de la respuesta. Sin responder (primera visita): "Cookies: are you ok?". Con Yes: "You're ok with cookies!". Con No, thanks: "You preferred not to use cookies.".
+* Al reabrirlo desde el pill se muestra la respuesta guardada.
+* Los botones Yes y No, thanks: el elegido en Pressed y el otro en Default. No se usa Disabled, para que se pueda cambiar la respuesta.
+* Yes o No, thanks cierra el panel sin pedir confirmación.
+* Al cambiar la respuesta aparece "Saved." y el panel se cierra. Cuánto tarda: PENDIENTE.
+
+### Formulario de contacto
+
+* El botón Send arranca apagado y se prende solo con email válido, mensaje escrito y la privacidad tildada.
+* Solo hay error inline en el email inválido, y aparece al salir del campo. Con el campo vacío o sin tildar la privacidad no se muestra error: Send queda apagado.
+* Sent: los dos campos se colapsan y aparece el mensaje de confirmación, dentro del mismo panel. Tiempo y easing: PENDIENTE.
+* El panel de desktop es el mismo que el de mobile.
 
 ### Pendientes de los paneles
 
-* Transición: duración y easing, sin definir. No inventar valores.
+* Transición de apertura y cierre: duración y easing, sin definir. No inventar valores.
 * Escape, foco y roles aria, sin definir. El lightbox ya usa `role="dialog"`, cierra con Escape y devuelve el foco; decidir si estos paneles hacen lo mismo.
-* Si se abre un panel del slot izquierdo con otro del mismo slot abierto (por ejemplo cookies y después privacy): sin definir.
 * Medidas: ancho de cada panel y de la franja mobile, leerlas de Figma.
 
 ## Definido
@@ -105,18 +132,25 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Pill de la hora (`Pill`): "SP" = Spain. Es el país de la hora que muestra.
 * La pill no cambia con el idioma: es siempre la hora de España.
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
-* Formulario de contacto en mobile: el diseño está hecho. Leerlo de Figma (panel de contacto mobile `1453:16732`).
+* Botones: padding vertical de 4 px arriba y 4 px abajo.
+* Botones `Dark`, estado Disabled: fondo `ink` y texto `black`, en todas las variantes.
+* Home beta, desktop: tres imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío). El texto "Coming soon" va solo en la pieza del medio.
+* Home beta, mobile: una sola pieza, siempre con "Coming soon".
+* Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
+* Reloj de la nav de arriba: el ícono marca la hora real.
+* Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
+* Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
-* Transiciones entre fotos: comportamiento sin explicar todavía. No inventar.
-* Hover y tiempos de la nav; padding vertical de los botones. Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición, padding 4 px arriba y 6 px abajo. Son propuestas sin aprobar, no reglas.
-* Links reales de Legal: los pasa Rocío. No inventar URLs.
+* Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
+* Texto de los legales: dirección completa, servicio del formulario y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
 
-* Falta la política de privacidad.
+* Los textos legales (privacy, legal, cookies) están redactados en `textos-legales-masmasmenos.md`, con datos pendientes. No salir al aire con [PENDIENTE] a la vista.
 * README desactualizado.
 * Capturas de QA publicadas en la raíz (sacarlas).
 * El texto dice ".xyz" donde debería decir ".com".
