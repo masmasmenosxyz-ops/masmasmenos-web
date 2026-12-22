@@ -176,7 +176,7 @@ html[data-left-panel] .nav-beta__time { right: 18.5%; }
 }
 
 @media (max-width: 1023.98px) {
-  html[data-left-panel] .nav-beta__time { right: 121px; }
+  html[data-left-panel] .nav-beta__time { right: auto; }
 }
 
 @media (max-width: 767.98px) {
