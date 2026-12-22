@@ -42,6 +42,9 @@ function initNavBottom(nav) {
     if (e.key === 'Escape' && nav.hasAttribute('data-open')) setOpen(false, { focus: true });
   });
 
+  // Cuando se cierra un panel, la lista se colapsa con él
+  document.addEventListener('panel:close', () => setOpen(false));
+
   document.addEventListener('pointerdown', (e) => {
     // Leer un panel no cierra la lista: en Figma sigue abierta al lado del panel.
     if (e.target.closest('[data-panel]')) return;

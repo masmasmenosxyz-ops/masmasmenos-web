@@ -10,12 +10,17 @@ let closeTimer = 0; // cierre del panel de cookies después de "Saved."
 /* ---------- Abrir, reemplazar y cerrar ---------- */
 
 // Hay un solo panel por slot: abrir uno reemplaza al que estaba. Con null se cierra.
-function showPanel(panel) {
+// Al cerrarse avisa con el evento "panel:close", para que la nav de abajo colapse la lista de legales.
+function showPanel(panel, { keepNav = false } = {}) {
+  const wasOpen = panels.some((p) => !p.hidden);
   clearTimeout(closeTimer);
   panels.forEach((p) => { p.hidden = p !== panel; });
   openers.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.panelOpen === panel?.id)));
   root.toggleAttribute('data-left-panel', Boolean(panel));
-  if (!panel) return;
+  if (!panel) {
+    if (wasOpen && !keepNav) document.dispatchEvent(new CustomEvent('panel:close'));
+    return;
+  }
   panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
 }
 
@@ -26,7 +31,10 @@ document.addEventListener('click', (e) => {
     return;
   }
   // Con la ✕ o con un clic fuera del panel
-  if (e.target.closest('[data-panel-close]') || !e.target.closest('[data-panel]')) showPanel(null);
+  if (e.target.closest('[data-panel-close]') || !e.target.closest('[data-panel]')) {
+    // El ⋮ ya abre o cierra la lista por su cuenta
+    showPanel(null, { keepNav: Boolean(e.target.closest('[data-legal-toggle]')) });
+  }
 });
 
 /* ---------- Degradados: solo si queda texto por scrollear hacia ese lado ---------- */
