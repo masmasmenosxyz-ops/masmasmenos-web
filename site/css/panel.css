@@ -184,7 +184,7 @@ html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time)
 }
 
 /* Entre los dos paneles la nav no entra: la reemplaza el logo vertical (frame 1581:3423). Transición: PENDIENTE. */
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 768px) and (max-width: 1160.98px) {
   html[data-left-panel][data-right-panel] :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
   html[data-left-panel][data-right-panel] .strip-logo {
     display: block;
