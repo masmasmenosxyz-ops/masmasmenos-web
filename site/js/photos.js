@@ -6,6 +6,8 @@
 
 const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
 const HOLD_MAX = 6000;
+const GAP = 1000;                       // ms que se busca dejar entre el cambio de una pieza y el de otra
+const FIRST = 2000;                     // ms hasta el primer cambio al cargar, en una pieza al azar
 const HOLD_MOBILE = 4000;               // en mobile, con una sola pieza, siempre el mismo
 const STEP = 60;                        // ms por cada tamaño de celda
 const EXIT = 200;                       // ms en que las últimas celdas desaparecen una por una
@@ -30,6 +32,7 @@ const slots = [...(trio?.querySelectorAll('.home-slot') ?? [])].map((el, index) 
   label: el.querySelector('.home-slot__label'),
   current: index, // número de foto que muestra
   timer: 0,       // próximo cambio
+  nextAt: 0,      // y en qué momento es
   run: null,      // cambio en curso: { from, to, t0, swapped, grid, raf }
 }));
 const photos = slots.map(({ media, label }) => ({ img: media?.querySelector(':scope > img'), text: label?.textContent }));
@@ -363,10 +366,24 @@ function nextFor(slot) {
   return order.find((photo) => !shown.includes(photo)) ?? order[0];
 }
 
-function schedule(slot) {
+// Al azar, pero que se note: salen más seguido los tiempos cortos y los largos que los del medio,
+// y se busca uno que no coincida con el cambio de otra pieza.
+function randomHold(slot) {
+  const now = performance.now();
+  const others = slots.filter((other) => other !== slot && isVisible(other)).map(({ nextAt }) => nextAt);
+  let best = { gap: -1 };
+  for (let i = 0; i < 20 && best.gap < GAP; i++) {
+    const hold = HOLD_MIN + ((1 - Math.cos(Math.PI * Math.random())) / 2) * (HOLD_MAX - HOLD_MIN);
+    const gap = Math.min(...others.map((at) => Math.abs(now + hold - at)));
+    if (gap > best.gap) best = { hold, gap };
+  }
+  return best.hold;
+}
+
+function schedule(slot, hold = mobile.matches ? HOLD_MOBILE : randomHold(slot)) {
   clearTimeout(slot.timer);
   if (document.hidden) return;
-  const hold = mobile.matches ? HOLD_MOBILE : HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN);
+  slot.nextAt = performance.now() + hold;
   slot.timer = setTimeout(change, hold, slot);
 }
 
@@ -408,7 +425,10 @@ async function init() {
     slots.forEach((slot) => (slot.run ? finish(slot) : schedule(slot)));
   });
 
-  slots.forEach(schedule);
+  // Desde 768px, al cargar una pieza cambia enseguida y las otras arrancan con su propio tiempo
+  const first = mobile.matches ? null : slots[Math.floor(Math.random() * slots.length)];
+  if (first) schedule(first, FIRST);
+  slots.filter((slot) => slot !== first).forEach((slot) => schedule(slot));
 }
 
 // Si una foto no carga, el home queda quieto con las que haya
