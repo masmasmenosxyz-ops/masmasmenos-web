@@ -88,7 +88,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * La nav vive dentro del área de contenido que se empuja.
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
 * El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
-* Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo. Entre 768 y 1023 px, además, se oculta la nav entera.
+* Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo.
+* Entre 768 y 1160 px con los dos paneles abiertos, el logo vertical reemplaza a la nav de arriba y a la de abajo, en la columna del medio (`1581:3423`). No se ven los botones de menú, de enviar ni ⋮. Al cerrar un panel vuelve la nav normal. Con uno solo, la nav no cambia. Transición: PENDIENTE.
 
 ### Cierre y reemplazo
 

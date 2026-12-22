@@ -43,8 +43,11 @@
     </nav>
   </header>
 
-  <!-- Mobile con un panel abierto: el logo girado en la franja que queda libre -->
-  <img class="strip-logo" src="assets/logo/plus-masmenos.svg" alt="" width="186" height="23">
+  <!-- El logo girado que reemplaza a la nav: mobile con un panel abierto (signo) y de 768 a 1160px con los dos (palabra) -->
+  <picture>
+    <source media="(max-width: 767.98px)" srcset="assets/logo/plus-masmenos.svg">
+    <img class="strip-logo" src="assets/logo/masmasmenos.svg" alt="" width="186" height="23">
+  </picture>
 
   <!-- Home beta: M/Home/Slot x3. En mobile se ve solo la pieza con data-main.
        Imagen o video: reemplazar el <img> de .home-slot__media por otro <img> o por un <video>.
