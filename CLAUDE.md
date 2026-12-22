@@ -135,7 +135,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Pill de la hora (`Pill`): "SP" = Spain. Es el país de la hora que muestra.
 * La pill no cambia con el idioma: es siempre la hora de España.
 * Idioma de los textos legales: inglés por ahora, sin selector. El español queda guardado en la página.
-* El NIE no se sube a GitHub (el repo es público) hasta el lanzamiento. Mientras tanto va una marca de pendiente.
+* Los textos legales van con "Barcelona" como dirección y sin NIE.
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
@@ -150,7 +150,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: NIE (al lanzar), títulos y botones de cookies en español, dirección completa y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: títulos y botones de cookies en español y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
