@@ -115,6 +115,8 @@
   .home__text--bottom { grid-row: 3; padding-bottom: var(--home-nav); }
   .home__text--bottom::before { flex: 0 1 var(--home-gap-bottom); }
   .home__text--bottom::after { display: none; }
+  /* La lista de legales abierta cae encima del texto: se oculta y vuelve al cerrarla */
+  .home:has(~ .nav-bottom[data-open]) .home__text--bottom { visibility: hidden; }
 }
 
 /* Entre los dos paneles no entran a escala: quedan tres tiras verticales, recortadas al centro (frame 1571:3261) */
