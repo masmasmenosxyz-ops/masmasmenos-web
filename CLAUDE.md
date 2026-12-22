@@ -86,6 +86,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Las imágenes se escalan para entrar en el espacio que queda. No se recortan.
 * La nav vive dentro del área de contenido que se empuja.
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
+* El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
 * Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo. Entre 768 y 1023 px, además, se oculta la nav entera.
 
 ### Cierre y reemplazo
@@ -104,7 +105,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 ### Paneles de texto (legal notice, privacy policy, cookies)
 
-* Legal notice y privacy policy son un solo template (`M/Panel/Legal`): header fijo y área que scrollea. Solo cambia el texto.
+* Legal notice y privacy policy son un solo template (`M/Panel/Legal`). Solo cambia el texto.
 * Los degradados con blur arriba y abajo del área que scrollea aparecen solo si el texto necesita scrollear, en mobile y desktop.
 * Los tres pills del footer, en este orden: legal notice, privacy policy, cookie policy. Cada uno abre su panel. El link "privacy policy" del formulario abre el mismo panel de privacy.
 * Los textos legales viven en el repo, no en Figma. Fuente: `textos-legales-masmasmenos.md`. Hay versión en inglés y en español.
