@@ -96,6 +96,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Con un solo panel abierto: se cierra con su ✕ o con un clic fuera del panel.
 * Con dos paneles abiertos: un clic fuera cierra el último que se abrió y, con otro clic fuera, se cierra el otro. Cada ✕ cierra su propio panel.
 * Si se abre un panel en un slot ya ocupado (por ejemplo cookies y después privacy), el nuevo reemplaza al abierto, con animación. Cuál y cuánto dura: PENDIENTE.
+* El botón ⋮ no cuenta como clic fuera: abre o cierra la lista de legales y los paneles abiertos quedan como están.
 * Al cerrarse un panel, la lista de legales de la nav de abajo se colapsa.
 
 ### Mobile
