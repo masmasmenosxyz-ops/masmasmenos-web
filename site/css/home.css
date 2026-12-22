@@ -2,7 +2,7 @@
  * M/Home/Slot: las piezas de imagen del home beta.
  * Desde 768px, tres piezas lado a lado; por debajo, solo la que lleva data-main.
  * El contenido (imagen o video) vive en el HTML, dentro de .home-slot__media: se cambia ahí, sin tocar este archivo.
- * No son clicables. Sin transiciones: el hover y el cambio de imágenes son del PR de animaciones.
+ * No llevan link ni cursor de link. Las fotos cambian solas o con un clic: js/photos.js. El hover va sin transición (PENDIENTE).
  */
 
 .home {
@@ -41,6 +41,10 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Mosaico del cambio de fotos (photos.js): tapa la foto mientras cambia */
+.home-slot__mosaic { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home-slot__mosaic[hidden] { display: none; }
 
 /* La bajada y el texto de abajo: solo por debajo de 1024px. En desktop están en la nav. */
 .home__text { display: none; }

@@ -17,6 +17,7 @@ npm run dev          # http://localhost:3000
 - `js/nav.js`: hora de la pill y apertura de Legal. `?legal=open` lo abre al cargar.
 - `css/home.css`: las piezas de imagen del home. La imagen o el video de cada una se cambia en `index.html`, dentro de `.home-slot__media`. Los archivos de `assets/home/` son provisorios. También ubica la tagline y el texto de abajo por debajo de 1024px; desde 1024px los dos están en la nav (`nav.css`). El copy está repetido en `index.html`: si cambia, cambiarlo en los dos lugares.
 - `css/form.css`: átomos del formulario de contacto (`.field`, `.checkbox`, `.form-message`, `.form-privacy`). Los estados están en `botones.html`.
+- `js/photos.js`: cambio de fotos de las piezas del home, cada 4 segundos o con un clic. Las fotos y sus labels salen de `index.html` y rotan en ese orden: para cambiarlas no hay que tocar el script. Con `prefers-reduced-motion` cambian sin animación. Por ahora solo funciona con imágenes, no con videos.
 - `css/panel.css` y `js/panel.js`: paneles de legal notice, privacy policy y cookies. Cualquier elemento con `data-panel-open="privacy-policy"` abre ese panel.
 - `css/contact.css` y `js/contact.js`: panel de contacto y formulario. `js/contact-transport.js` envía a Formspree, al mismo formulario que la beta: los envíos desde localhost y los previews son reales.
 - Los textos legales están en `index.html`, en inglés y en español; se ve el idioma que indique el `lang` de `<html>`. Las marcas [PENDING] / [PENDIENTE] no pueden salir publicadas.

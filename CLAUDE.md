@@ -152,11 +152,14 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
-* Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío).
+* Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos.
 * Home beta, "Coming soon": desde 768 px va solo en la pieza del medio; en mobile, siempre.
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
 * Home beta, desktop con los dos paneles abiertos: no se ven ni el label ni "Coming soon". Con uno solo se mantienen.
-* Home beta: las piezas no son clicables, sin link ni cursor de link.
+* Home beta, cambio de fotos: las tres piezas cambian a la vez, solas cada 4 segundos (contados desde que termina el cambio anterior) o con un clic en cualquiera. No cambian con hover. Por ahora rotan entre sí las tres fotos que hay, y en mobile pasan las tres por la única pieza. Orden final: PENDIENTE.
+* Home beta, animación del cambio de fotos (sale de `Transición fotos.html`, de Rocío): un mosaico de celdas con signos (+ − . _) y letras de "MÁS MÁS MENOS" cubre la foto, de celdas chicas a grandes (5 a 28 px). A mitad pasa a los colores de la foto nueva con un barrido irregular, vuelve a celdas chicas y se deshace. Dura 0,92 s. Los colores de las celdas salen de las fotos. Con `prefers-reduced-motion` la foto cambia sin animación.
+* Home beta, cambio de fotos con paneles: siguen cambiando solas. Un clic en una pieza con un panel abierto solo cierra el panel.
+* Home beta: las piezas no llevan link ni cursor de link. El clic solo cambia las fotos: va con el cursor normal, sin foco de teclado ni aviso al lector de pantalla.
 * Nav: versión mobile hasta 1023 px y versión desktop desde 1024 px.
 * Home beta, tablet vertical (768 a 1023 px, `1575:3347`): tres piezas, con la nav mobile arriba y, abajo, el texto rotante apilado a la izquierda y el botón ⋮. El texto rotante todavía no está implementado.
 * Reloj de la nav de arriba: el ícono marca la hora real.
