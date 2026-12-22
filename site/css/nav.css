@@ -50,7 +50,7 @@
 
 .nav-beta__time {
   position: absolute;
-  right: 266px;
+  right: 200px;
   top: 8px;
 }
 
@@ -59,17 +59,17 @@
   right: 60px;
   top: 40px;
   display: flex;
-  gap: 5px;
+  gap: 2px;
 }
 
 @media (max-width: 1023.98px) {
   .nav-beta { height: 80px; }
   .nav-beta__logo { left: 12px; top: 30px; }
   .nav-beta__logo .logo--desktop { display: none; }
-  .nav-beta__logo .logo--mobile { display: block; width: 135px; }
+  .nav-beta__logo .logo--mobile { display: block; width: 185.7px; }
   .nav-beta__tagline { display: none; }
-  .nav-beta__time { right: 121px; top: 4px; }
-  .nav-beta__actions { right: 12px; top: 20px; gap: 4px; }
+  .nav-beta__time { right: auto; left: calc(50% + 12px); top: 0; }
+  .nav-beta__actions { right: 12px; top: 20px; }
   /* El botón de menú queda solo con el icono */
   .nav-beta__menu { width: var(--btn-h); padding: 0; }
   .nav-beta__menu .btn__label {

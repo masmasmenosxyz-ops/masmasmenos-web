@@ -56,7 +56,7 @@
   --layout-gutter-desktop: 12px;
 
   /* Botón */
-  --radius-button: 30px;
+  --radius-button: 4px;              /* radio de todas las variantes de A/Button en Figma (la variable size/button-radius quedó en 30) */
   --radius-card: 4px;
   --button-h-m: 36px;
   --button-h-l: 60px;
