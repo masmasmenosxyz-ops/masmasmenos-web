@@ -98,6 +98,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ### Mobile
 
 * Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
+* Con cualquier panel abierto, la nav de abajo (botón ⋮ incluido) se oculta. Animación: PENDIENTE.
 * Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde. El toque en ese borde pasa de un panel al otro.
 * Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar.
 
