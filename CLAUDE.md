@@ -103,7 +103,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ### Paneles de texto (legal notice, privacy policy, cookies)
 
 * Legal notice y privacy policy son un solo template (`M/Panel/Legal`): header fijo y área que scrollea. Solo cambia el texto.
-* Padding de arriba de los paneles: 80 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies).
+* Padding de arriba de los paneles: 100 px en desktop, igual en todos, incluido contacto. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies).
 * Los degradados con blur arriba y abajo del área que scrollea aparecen solo si el texto necesita scrollear, en mobile y desktop.
 * Los tres pills del footer, en este orden: legal notice, privacy policy, cookie policy. Cada uno abre su panel. El link "privacy policy" del formulario abre el mismo panel de privacy.
 * Los textos legales viven en el repo, no en Figma. Fuente: `textos-legales-masmasmenos.md`. Hay versión en inglés y en español.
@@ -150,7 +150,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: NIE (al lanzar), títulos y botones de cookies en español, dirección completa, servicio del formulario y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: NIE (al lanzar), títulos y botones de cookies en español, dirección completa y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
