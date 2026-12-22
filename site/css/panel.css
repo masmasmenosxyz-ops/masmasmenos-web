@@ -51,8 +51,8 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
 }
 .panel__title {
   margin: 0;
-  font: var(--text-h1);
-  letter-spacing: var(--tracking-h1);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
   color: var(--ink);
 }
 .panel__subtitle {
