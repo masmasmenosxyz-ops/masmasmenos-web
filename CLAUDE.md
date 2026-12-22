@@ -83,9 +83,11 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ### Layout
 
 * El panel empuja el contenido, no lo tapa. El área de contenido es el viewport menos los paneles abiertos.
-* Las imágenes se escalan para entrar en el espacio que queda. No se recortan.
+* Las imágenes se escalan para entrar en el espacio que queda. No se recortan. Excepciones: la tira de mobile (ver "Mobile") y las tres tiras de tablet.
+* Entre 768 y 1023 px con los dos paneles abiertos, las tres piezas del home quedan como tiras verticales recortadas, de 471 px de alto (`1571:3261`).
 * La nav vive dentro del área de contenido que se empuja.
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
+* El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
 * Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo. Entre 768 y 1023 px, además, se oculta la nav entera.
 
 ### Cierre y reemplazo
@@ -98,13 +100,14 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ### Mobile
 
 * Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
+* Con un panel abierto, la pieza del home queda como una tira recortada pegada al borde, junto al logo vertical, sin label ni "Coming soon".
 * Con cualquier panel abierto, la nav de abajo (botón ⋮ incluido) se oculta. Animación: PENDIENTE.
 * Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde. El toque en ese borde pasa de un panel al otro.
 * Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar.
 
 ### Paneles de texto (legal notice, privacy policy, cookies)
 
-* Legal notice y privacy policy son un solo template (`M/Panel/Legal`): header fijo y área que scrollea. Solo cambia el texto.
+* Legal notice y privacy policy son un solo template (`M/Panel/Legal`). Solo cambia el texto.
 * Los degradados con blur arriba y abajo del área que scrollea aparecen solo si el texto necesita scrollear, en mobile y desktop.
 * Los tres pills del footer, en este orden: legal notice, privacy policy, cookie policy. Cada uno abre su panel. El link "privacy policy" del formulario abre el mismo panel de privacy.
 * Los textos legales viven en el repo, no en Figma. Fuente: `textos-legales-masmasmenos.md`. Hay versión en inglés y en español.
@@ -143,13 +146,17 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Pill de la hora (`Pill`): "SP" = Spain. Es el país de la hora que muestra.
 * La pill no cambia con el idioma: es siempre la hora de España.
 * Idioma de los textos legales: inglés por ahora, sin selector. El español queda guardado en la página.
-* El NIE no se sube a GitHub (el repo es público) hasta el lanzamiento. Mientras tanto va una marca de pendiente.
+* Los textos legales van con "Barcelona" como dirección y sin NIE.
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
-* Home beta, desktop: tres imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío). El texto "Coming soon" va solo en la pieza del medio.
-* Home beta, mobile: una sola pieza, siempre con "Coming soon".
+* Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío).
+* Home beta, "Coming soon": desde 768 px va solo en la pieza del medio; en mobile, siempre.
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
+* Home beta, desktop con los dos paneles abiertos: no se ven ni el label ni "Coming soon". Con uno solo se mantienen.
+* Home beta: las piezas no son clicables, sin link ni cursor de link.
+* Nav: versión mobile hasta 1023 px y versión desktop desde 1024 px.
+* Home beta, tablet vertical (768 a 1023 px, `1575:3347`): tres piezas, con la nav mobile arriba y, abajo, el texto rotante apilado a la izquierda y el botón ⋮. El texto rotante todavía no está implementado.
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
 * Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
@@ -162,7 +169,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: NIE (al lanzar), títulos y botones de cookies en español, dirección completa y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: títulos y botones de cookies en español y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Piezas del home: duración y easing del hover, texto alternativo de cada imagen y textos reales de los labels ("MEM Branding" es provisorio).
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
