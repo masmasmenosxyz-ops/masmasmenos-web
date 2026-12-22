@@ -133,7 +133,8 @@
   .home__text--top br { display: none; }
 
   .home-slot:not([data-main]) { display: none; }
-  .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); }
+  /* En celulares bajos la pieza se achica en proporción y queda a la izquierda, con el mismo margen de siempre */
+  .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); margin-left: 0; }
 
   /*
    * Con un panel abierto la pieza no se escala: queda una tira recortada junto al logo vertical,
