@@ -7,7 +7,7 @@
 
 .panel {
   --panel-pad-x: 12px;
-  --panel-header-top: 80px;          /* pedido de Rocío; Figma todavía tiene 120 */
+  --panel-header-top: 100px;         /* pedido de Rocío, igual que contacto; Figma todavía tiene 120 */
   --panel-header-gap: 60px;          /* del header al área que scrollea */
   --panel-block-gap: 24px;
   --panel-title-gap: 4px;
