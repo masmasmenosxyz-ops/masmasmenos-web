@@ -47,8 +47,9 @@
 .field.is-hover { --field-line: var(--gray-04); --field-placeholder: var(--gray-01); }
 
 .field[aria-invalid="true"] { --field-line: var(--error-border); }
+/* En foco el texto va en blanco también antes de escribir: Default gray-02, Hover gray-01, Focus white */
 .field:focus,
-.field.is-focus { --field-line: var(--gray-03); }
+.field.is-focus { --field-line: var(--gray-03); --field-placeholder: var(--white); }
 
 .field:disabled { opacity: 0.5; cursor: not-allowed; }
 
