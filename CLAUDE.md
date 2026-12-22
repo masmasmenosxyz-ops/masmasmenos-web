@@ -152,6 +152,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
+* Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
 * Tagline y texto de abajo con paneles: por debajo de 768 px se ocultan con cualquier panel abierto; desde 768 px, solo con los dos. Excepción: entre 1024 y 1381 px la tagline de la nav también se oculta con uno solo, porque no entra.
 * Texto de abajo con la lista de legales abierta (⋮), en mobile: se oculta y vuelve al cerrarla. Animación: PENDIENTE.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
