@@ -154,6 +154,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Home beta, mobile: una sola pieza, siempre con "Coming soon".
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
 * Reloj de la nav de arriba: el ícono marca la hora real.
+* Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
 * Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
@@ -161,12 +162,11 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: títulos y botones de cookies en español y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
 
-* Los textos legales (privacy, legal, cookies) están redactados en `textos-legales-masmasmenos.md`, con datos pendientes. No salir al aire con [PENDIENTE] a la vista.
 * README desactualizado.
 * Capturas de QA publicadas en la raíz (sacarlas).
 * El texto dice ".xyz" donde debería decir ".com".

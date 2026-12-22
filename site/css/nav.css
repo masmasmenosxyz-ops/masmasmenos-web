@@ -14,13 +14,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(var(--fade-to), transparent, var(--white));
+  --fade-start: 0%;
+  background-image: linear-gradient(var(--fade-to), transparent var(--fade-start), var(--white));
 }
 .surface-fade > i {
   position: absolute;
   inset: 0;
-  --from: calc(100% * var(--k0));
-  --to: calc(100% * var(--k1));
+  --from: calc(var(--fade-start) + (100% - var(--fade-start)) * var(--k0));
+  --to: calc(var(--fade-start) + (100% - var(--fade-start)) * var(--k1));
   -webkit-backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
   backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
   -webkit-mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
@@ -117,7 +118,8 @@
   height: var(--nb-closed-h);
   --fade-to: to bottom;
 }
-.nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); }
+/* Con la lista de legales abierta, el fade arranca a la mitad del alto (decisión de Rocío, 22-dic) */
+.nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); --fade-start: 50%; }
 
 .nav-bottom__inner {
   position: absolute;
