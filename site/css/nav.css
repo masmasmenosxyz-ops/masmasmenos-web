@@ -68,7 +68,7 @@
   .nav-beta__logo .logo--desktop { display: none; }
   .nav-beta__logo .logo--mobile { display: block; width: 135px; }
   .nav-beta__tagline { display: none; }
-  .nav-beta__time { right: auto; left: calc(50% + 12px); top: 0; }
+  .nav-beta__time { right: auto; left: calc(50% - 3px); top: 25.8px; }
   .nav-beta__actions { right: 12px; top: 21.8px; }
   /* El botón de menú queda solo con el icono */
   .nav-beta__menu { width: var(--btn-h); padding: 0; }

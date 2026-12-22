@@ -92,9 +92,9 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 20px;
-  padding: 0 6px;
+  gap: var(--pill-gap);
+  height: var(--pill-h);
+  padding: 0 var(--pill-px);
   border-radius: var(--radius-button);
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px);
