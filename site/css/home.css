@@ -77,6 +77,12 @@
   .home { --home-clear: 80px; }
 }
 
+/* Entre los dos paneles no entran a escala: quedan tres tiras verticales, recortadas al centro (frame 1571:3261) */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html[data-left-panel][data-right-panel] .home__trio { --media-gap: 4px; max-width: none; }
+  html[data-left-panel][data-right-panel] .home-slot { height: min(471px, var(--slot-max-h)); aspect-ratio: auto; }
+}
+
 @media (max-width: 767.98px) {
   .home-slot:not([data-main]) { display: none; }
   .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); }
