@@ -5,10 +5,13 @@ const root = document.documentElement;
 const panels = [...document.querySelectorAll('[data-panel]')];
 const openers = [...document.querySelectorAll('[data-panel-open]')];
 
+let closeTimer = 0; // cierre del panel de cookies después de "Saved."
+
 /* ---------- Abrir, reemplazar y cerrar ---------- */
 
 // Hay un solo panel por slot: abrir uno reemplaza al que estaba. Con null se cierra.
 function showPanel(panel) {
+  clearTimeout(closeTimer);
   panels.forEach((p) => { p.hidden = p !== panel; });
   openers.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.panelOpen === panel?.id)));
   root.toggleAttribute('data-left-panel', Boolean(panel));
@@ -46,6 +49,8 @@ document.querySelectorAll('[data-panel-scroll]').forEach((s) => {
 // Misma clave que la beta, para respetar lo que cada visitante ya eligió.
 const CONSENT_KEY = 'masmasmenos.analytics-consent.v1';
 const SAVED = { granted: '“Yes” Saved.', denied: '“No, thanks” Saved.' };
+const SAVED_CLOSE_MS = 2000;  // cuánto se ve "Saved." antes de que el panel se cierre solo
+const FIRST_VISIT_MS = 5000;  // cuánto tarda en abrirse solo si todavía no hay respuesta
 const cookies = document.getElementById('cookie-policy');
 
 function readConsent() {
@@ -76,9 +81,21 @@ if (cookies) {
       consent = value;
       try { localStorage.setItem(CONSENT_KEY, value); } catch { /* sin storage, vale para esta visita */ }
       renderConsent(value);
-      // Al cambiar la respuesta se ve "Saved." y el panel queda abierto:
-      // cuánto tarda en cerrarse solo está PENDIENTE en CLAUDE.md.
-      if (!changed) showPanel(null);
+      if (!changed) { showPanel(null); return; }
+      // Al cambiar la respuesta se llega a leer "Saved." antes de cerrar
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => showPanel(null), SAVED_CLOSE_MS);
     });
   });
+
+  // Primera visita: se abre solo. Si hay otro panel abierto espera, para no reemplazar lo que se está leyendo.
+  // En los iframes de botones.html no se abre.
+  let seen = false;
+  new MutationObserver(() => { seen ||= !cookies.hidden; }).observe(cookies, { attributeFilter: ['hidden'] });
+  const askOnFirstVisit = () => {
+    if (consent !== null || seen) return;
+    if (panels.some((p) => !p.hidden)) { setTimeout(askOnFirstVisit, FIRST_VISIT_MS); return; }
+    showPanel(cookies);
+  };
+  if (window === window.top) setTimeout(askOnFirstVisit, FIRST_VISIT_MS);
 }
