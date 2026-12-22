@@ -151,12 +151,11 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: títulos y botones de cookies en español y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
 
-* Los textos legales (privacy, legal, cookies) están redactados en `textos-legales-masmasmenos.md`, con datos pendientes. No salir al aire con [PENDIENTE] a la vista.
 * README desactualizado.
 * Capturas de QA publicadas en la raíz (sacarlas).
 * El texto dice ".xyz" donde debería decir ".com".
