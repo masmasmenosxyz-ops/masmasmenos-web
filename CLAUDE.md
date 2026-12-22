@@ -133,7 +133,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * La pill no cambia con el idioma: es siempre la hora de España.
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
-* Botones `Dark`, estado Disabled: fondo `ink` y texto `black`, en todas las variantes.
+* Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
 * Home beta, desktop: tres imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío). El texto "Coming soon" va solo en la pieza del medio.
 * Home beta, mobile: una sola pieza, siempre con "Coming soon".
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
