@@ -4,14 +4,32 @@
  * porque la bajada centrada de 471px ya no entra entre el logo y los botones.
  */
 
-/* Superficie compartida: blur + velo blanco muy leve (Surface/Fade de Figma) */
+/*
+ * Fade de las navs (decidido por Rocío, 22-dic): en todo el alto de la nav, desde el borde
+ * de adentro hasta el borde de la pantalla, el blur va de 0 a --surface-blur y el blanco de 0 a 100 %.
+ * Invertido entre las dos navs: --fade-to apunta al borde de la pantalla.
+ * El blur progresivo se arma con cuatro capas (1/8, 1/4, 1/2 y 1 del máximo), cada una con su máscara.
+ */
 .surface-fade {
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   pointer-events: none;
+  background-image: linear-gradient(var(--fade-to), transparent, var(--white));
 }
+.surface-fade > i {
+  position: absolute;
+  inset: 0;
+  --from: calc(100% * var(--k0));
+  --to: calc(100% * var(--k1));
+  -webkit-backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  -webkit-mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
+}
+.surface-fade > i:nth-child(1) { --b: 0.125; --k0: 0;    --k1: 0.25; }
+.surface-fade > i:nth-child(2) { --b: 0.25;  --k0: 0.25; --k1: 0.5; }
+.surface-fade > i:nth-child(3) { --b: 0.5;   --k0: 0.5;  --k1: 0.75; }
+.surface-fade > i:nth-child(4) { --b: 1;     --k0: 0.75; --k1: 1; }
 
 /* ---------- M/Nav/Beta ---------- */
 
@@ -22,7 +40,7 @@
   height: 91px;
 }
 .nav-beta .surface-fade {
-  background-image: linear-gradient(to top, rgb(255 255 255 / 0) 6.5%, rgb(255 255 255 / 0.1) 94.7%);
+  --fade-to: to top;
 }
 
 .nav-beta__logo {
@@ -94,7 +112,7 @@
 .nav-bottom .surface-fade {
   top: auto;
   height: var(--nb-closed-h);
-  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0) 6.5%, rgb(255 255 255 / 0.1) 94.7%);
+  --fade-to: to bottom;
 }
 .nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); }
 
