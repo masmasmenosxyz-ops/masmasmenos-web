@@ -34,12 +34,12 @@ export function openPanel(panel) {
 }
 
 // Al cerrarse un panel avisa con el evento "panel:close", para que la nav de abajo colapse la lista de legales.
-export function closePanel(panel, { keepNav = false } = {}) {
+export function closePanel(panel) {
   if (!stack.includes(panel)) return;
   if (panel.dataset.panel === 'left') clearTimeout(closeTimer);
   stack = stack.filter((p) => p !== panel);
   render();
-  if (!keepNav) document.dispatchEvent(new CustomEvent('panel:close'));
+  document.dispatchEvent(new CustomEvent('panel:close'));
 }
 
 // Seleccionar texto dentro de un panel y soltar afuera no cuenta como clic afuera
@@ -59,10 +59,10 @@ document.addEventListener('click', (e) => {
     else if (mobile.matches && panel.hasAttribute('data-back')) openPanel(panel);
     return;
   }
-  // Un clic afuera cierra el último que se abrió. El ⋮ ya abre o cierra la lista por su cuenta.
-  if (stack.length && !(pressedInPanel && e.detail > 0)) {
-    closePanel(stack.at(-1), { keepNav: Boolean(e.target.closest('[data-legal-toggle]')) });
-  }
+  // El ⋮ solo abre o cierra la lista de legales: no cuenta como clic afuera
+  if (e.target.closest('[data-legal-toggle]')) return;
+  // Un clic afuera cierra el último que se abrió
+  if (stack.length && !(pressedInPanel && e.detail > 0)) closePanel(stack.at(-1));
 });
 
 /* ---------- Degradados: solo si queda texto por scrollear hacia ese lado ---------- */
