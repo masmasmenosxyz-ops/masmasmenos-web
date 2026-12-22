@@ -181,8 +181,21 @@ html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time)
 
 @media (max-width: 1023.98px) {
   html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: auto; }
-  /* Entre los dos paneles la nav no entra: se oculta */
+}
+
+/* Entre los dos paneles la nav no entra: la reemplaza el logo vertical (frame 1581:3423). Transición: PENDIENTE. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
   html[data-left-panel][data-right-panel] :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
+  html[data-left-panel][data-right-panel] .strip-logo {
+    display: block;
+    position: fixed;
+    top: 211.4px;                    /* 26px + los 185.4px de largo del logo */
+    left: calc(50% - 14px);          /* como en Figma: 436px en el frame de 900 */
+    width: 185.4px;
+    height: auto;
+    transform: rotate(-90deg);
+    transform-origin: 0 0;
+  }
 }
 
 @media (max-width: 767.98px) {
