@@ -97,7 +97,7 @@
   gap: 4px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 40px;
+  border-radius: var(--radius-button);
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -107,4 +107,4 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.pill__icon { width: 11px; height: 11px; flex: none; }
+.pill__icon { width: 14px; height: 14px; flex: none; }
