@@ -38,6 +38,8 @@
   --gray-03: #848282;
   --gray-04: #696969;
   --glass: #efefefcc;
+  --error: #ff7171;
+  --error-border: #6f2727;
 
   /* Tipo */
   --font-sans: "Inter Tight", Helvetica, Arial, sans-serif;
@@ -68,6 +70,13 @@
   /* Padding vertical de Figma (space/button-padding-top y 4px abajo). */
   --button-pt: 4px;
   --button-pb: 4px;
+
+  /* Formulario (A/Field, A/Checkbox) */
+  --field-h: 60px;
+  --field-h-multi: 156px;
+  --field-px: 26px;
+  --field-py: 21px;
+  --checkbox-size: 14px;
 
   /* Panel de texto (M/Panel/Legal) */
   --panel-margin: 6px;               /* separación con el borde del viewport */

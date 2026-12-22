@@ -44,3 +44,15 @@
 .tp-notes ul { margin: 0; padding-left: 18px; max-width: 760px; }
 .tp-notes li { margin-bottom: 6px; }
 .tp-notes b { font-weight: 500; }
+
+.tp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(328px, 100%), 1fr));
+  gap: 32px 24px;
+  padding: 24px 12px;
+  border-radius: var(--radius-card);
+  background: var(--dark-ink);
+}
+.tp-form__state { max-width: 328px; }
+.tp-form h3 { margin: 0 0 12px; font: inherit; color: var(--gray-03); }
+.tp-form .field + .field { margin-top: 5px; }
