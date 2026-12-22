@@ -81,7 +81,18 @@
 /* Entre los dos paneles no entran a escala: quedan tres tiras verticales, recortadas al centro (frame 1571:3261) */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   html[data-left-panel][data-right-panel] .home__trio { --media-gap: 4px; max-width: none; }
-  html[data-left-panel][data-right-panel] .home-slot { height: min(471px, var(--slot-max-h)); aspect-ratio: auto; }
+  /* Centradas en el alto; en ventanas bajas empiezan debajo del logo vertical, con el mismo aire que en mobile, y se acortan */
+  html[data-left-panel][data-right-panel] .home {
+    --strip-h: min(471px, var(--slot-max-h));
+    --strip-top: max(250px, (100dvh - var(--strip-h)) / 2);
+    grid-template-rows: none;
+    align-content: start;
+    padding-top: var(--strip-top);
+  }
+  html[data-left-panel][data-right-panel] .home-slot {
+    height: min(var(--strip-h), 100dvh - var(--strip-top) - var(--panel-margin));
+    aspect-ratio: auto;
+  }
 }
 
 @media (max-width: 767.98px) {
