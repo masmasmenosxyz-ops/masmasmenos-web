@@ -2,13 +2,9 @@
 
 Mismas secciones que los paneles de Figma (Legal notice, Privacy policy, Cookie policy), en español e inglés. Lo marcado [PENDIENTE] falta un dato. No es asesoramiento legal: antes de lanzar, que lo revise una gestoría o un abogado.
 
-El NIE no se sube a GitHub hasta el lanzamiento: mientras tanto va una marca de pendiente.
-
 ## Antes de publicar, confirmar
 
 * Nombre completo tal como figura en el alta y condición de trabajador/a autónomo/a.
-* NIE: completarlo al lanzar.
-* Domicilio: hoy solo dice Barcelona. La ley pide el domicilio (o la dirección de un establecimiento): hace falta calle y número, o una dirección profesional.
 * Correo: provisional masmasmenos.xyz@gmail.com. Cambiarlo luego por uno del dominio .com.
 * Conservación: 12 meses desde el último contacto. Es una propuesta; confirmarla.
 * Google Analytics: los meses de conservación del texto tienen que coincidir con lo configurado en la propiedad de Analytics.
@@ -21,7 +17,7 @@ El NIE no se sube a GitHub hasta el lanzamiento: mientras tanto va una marca de 
 Quién gestiona este sitio y las reglas para usarlo.
 
 **Titular**
-Rocío Gómez, trabajadora autónoma, con el nombre comercial másmasmenos. NIE: [PENDIENTE: NIE]. Domicilio: Barcelona, España [PENDIENTE: calle y número]. Correo: masmasmenos.xyz@gmail.com.
+Rocío Gómez, trabajadora autónoma, con el nombre comercial másmasmenos. Domicilio: Barcelona, España. Correo: masmasmenos.xyz@gmail.com.
 
 **Actividad**
 Servicios de branding, UX y diseño web. Datos de registro: no aplica (persona física).
@@ -46,7 +42,7 @@ Se aplica la ley española. Las disputas se resuelven en los juzgados y tribunal
 Cómo tratamos los datos que nos envías.
 
 **Responsable**
-Rocío Gómez (másmasmenos), [PENDIENTE: NIE], Barcelona, España [PENDIENTE: calle y número], masmasmenos.xyz@gmail.com.
+Rocío Gómez (másmasmenos), Barcelona, España, masmasmenos.xyz@gmail.com.
 
 **Para qué**
 Para responder a los mensajes que envías por el formulario de contacto.
@@ -90,7 +86,7 @@ Puedes cambiarla cuando quieras desde "cookie policy". Si retiras el consentimie
 Who runs this site and the rules for using it.
 
 **Owner**
-Rocío Gómez, self-employed, trading as másmasmenos. NIE (Spanish foreigner ID): [PENDING: NIE]. Address: Barcelona, Spain [PENDING: street and number]. Email: masmasmenos.xyz@gmail.com.
+Rocío Gómez, self-employed, trading as másmasmenos. Address: Barcelona, Spain. Email: masmasmenos.xyz@gmail.com.
 
 **Activity**
 Branding, UX and web design services. Registry data: not applicable (individual).
@@ -115,7 +111,7 @@ Spanish law applies. Disputes go to the courts of Barcelona, unless the law says
 How we handle the data you send us.
 
 **Who is responsible**
-Rocío Gómez (másmasmenos), [PENDING: NIE], Barcelona, Spain [PENDING: street and number], masmasmenos.xyz@gmail.com.
+Rocío Gómez (másmasmenos), Barcelona, Spain, masmasmenos.xyz@gmail.com.
 
 **What for**
 To answer the messages you send through the contact form.

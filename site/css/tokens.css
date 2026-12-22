@@ -63,6 +63,10 @@
   /* Botón */
   --radius-button: 4px;              /* radio de todas las variantes de A/Button en Figma (la variable size/button-radius quedó en 30) */
   --radius-card: 4px;
+  /* Pill de la hora (Clock): valores fijos de Figma, sin variable propia (aprobado por Rocío 22/12) */
+  --pill-h: 24px;
+  --pill-px: 8px;
+  --pill-gap: 4px;
   --button-h-m: 36px;
   --button-h-l: 60px;
   --button-px-m: 14px;
