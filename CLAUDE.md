@@ -160,6 +160,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Home beta, tablet vertical (768 a 1023 px, `1575:3347`): tres piezas, con la nav mobile arriba y, abajo, el texto rotante apilado a la izquierda y el botón ⋮. El texto rotante todavía no está implementado.
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
+* Home beta, mobile: la tagline, la imagen y el texto de abajo son un solo bloque, siempre centrado en el alto del viewport, sea cual sea. La página del home no scrollea.
 * Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
 * Tagline y texto de abajo con paneles: por debajo de 768 px se ocultan con cualquier panel abierto; desde 768 px, solo con los dos. Excepción: entre 1024 y 1381 px la tagline de la nav también se oculta con uno solo, porque no entra.
 * Texto de abajo con la lista de legales abierta (⋮), en mobile: se oculta y vuelve al cerrarla. Animación: PENDIENTE.
