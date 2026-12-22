@@ -2,9 +2,7 @@
 import { closePanel } from './panel.js';
 import { sendMessage } from './contact-transport.js';
 
-// PENDIENTE: cuánto se ve "Sent" antes de que el panel se cierre solo (lo define Rocío).
-// Con null no se cierra solo.
-const SENT_CLOSE_MS = null;
+const SENT_CLOSE_MS = 3000; // cuánto se ve "Sent" antes de que el panel se cierre solo
 
 const LABELS = { idle: 'Send', sending: 'Sending...', sent: 'Sent', error: 'Try again' };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/;
@@ -19,6 +17,7 @@ const failure = form.querySelector('[data-contact-failure]');
 const sent = form.querySelector('[data-contact-sent]');
 
 let state = 'idle';
+let sentTimer = 0;
 
 const emailOk = () => email.validity.valid && EMAIL.test(email.value.trim());
 const complete = () => emailOk() && message.value.trim() !== '' && privacy.checked;
@@ -65,7 +64,24 @@ form.addEventListener('submit', async (e) => {
     return;
   }
   setState('sent');
-  if (SENT_CLOSE_MS !== null) setTimeout(() => closePanel(panel), SENT_CLOSE_MS);
+  if (!panel.hidden) closeAfterSent();
 });
+
+function closeAfterSent() {
+  sentTimer = setTimeout(() => closePanel(panel), SENT_CLOSE_MS);
+}
+
+// Al cerrarse en Sent (solo o a mano) el formulario queda vacío para la próxima vez; tras un error no se toca nada.
+// Si el envío terminó con el panel cerrado, Sent se ve al reabrirlo.
+let wasHidden = panel.hidden;
+new MutationObserver(() => {
+  if (panel.hidden === wasHidden) return;
+  wasHidden = panel.hidden;
+  if (state !== 'sent') return;
+  clearTimeout(sentTimer);
+  if (!panel.hidden) { closeAfterSent(); return; }
+  form.reset();
+  setState('idle');
+}).observe(panel, { attributeFilter: ['hidden'] });
 
 setState('idle'); // el navegador puede restaurar los campos al recargar

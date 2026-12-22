@@ -27,7 +27,7 @@ function render() {
 // Abre un panel adelante de todo. Si su slot ya está ocupado, reemplaza al que estaba.
 export function openPanel(panel) {
   const wasOpen = stack.includes(panel);
-  clearTimeout(closeTimer);
+  if (panel.dataset.panel === 'left') clearTimeout(closeTimer);
   stack = [...stack.filter((p) => p.dataset.panel !== panel.dataset.panel), panel];
   render();
   if (!wasOpen) panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
@@ -36,7 +36,7 @@ export function openPanel(panel) {
 // Al cerrarse un panel avisa con el evento "panel:close", para que la nav de abajo colapse la lista de legales.
 export function closePanel(panel, { keepNav = false } = {}) {
   if (!stack.includes(panel)) return;
-  clearTimeout(closeTimer);
+  if (panel.dataset.panel === 'left') clearTimeout(closeTimer);
   stack = stack.filter((p) => p !== panel);
   render();
   if (!keepNav) document.dispatchEvent(new CustomEvent('panel:close'));
