@@ -1,0 +1,157 @@
+# másmasmenos-web
+Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. Se publica automáticamente desde la rama `main`. La beta publicada hoy está en la raíz del repo: una landing "coming soon" de una pantalla que anuncia el lanzamiento para enero de 2027. No se toca. El sitio nuevo vive en `site/` (se levanta con `npm run dev` en localhost:3000).
+## Quién decide qué
+
+* Rocío Gómez (art director) decide diseño y alcance. Claude Code implementa.
+* Si un pedido es ambiguo, preguntar antes de ejecutar. No inventar contexto.
+* Idioma: español, con spanglish si ella lo usa. No corregirlo.
+
+## Reglas de trabajo (Git)
+
+* Nunca commitear ni pushear directo a `main`: todo cambio va en una rama y un PR.
+* Un PR por bloque de diseño (nav, botones, paneles, footer…), no PRs gigantes.
+* No mergear sin aprobación explícita de Rocío. Merge a `main` = publicar.
+* No subir al repo páginas de prueba ni capturas de QA a la raíz. Si hace falta una página de prueba (ej. `botones.html`), avisar antes: puede quedar pública.
+* No guardar contraseñas, tokens ni datos de clientes en el repo.
+* Antes de dar algo por terminado: abrirlo y probarlo (desktop y mobile).
+* Todo lo marcado PENDIENTE en este archivo no se implementa hasta que Rocío lo defina. Si falta una regla de comportamiento, preguntar; no inventar.
+
+## Cuándo abrir un PR nuevo
+- Antes de empezar un pedido, decir en una línea si va en el PR actual o en uno nuevo, y por qué.
+- Proponer un PR nuevo cuando: se termina un bloque de diseño (nav, paneles, footer…);
+  el pedido toca un componente distinto del que tiene el PR abierto; el PR actual ya
+  mezcla más de un tema; o hay cambios que Rocío puede querer aprobar por separado.
+- Proponer partir el PR si pasa de un bloque de diseño o se vuelve difícil de revisar.
+- Los cambios al `CLAUDE.md` que no vienen con una implementación van en un PR chico aparte.
+- Nunca abrir ni mergear un PR sin que Rocío lo apruebe. Solo proponer.
+
+## Despliegue
+- Vercel (proyecto masmasmenos-web, equipo masmasmenos) genera un preview por cada PR.
+- masmasmenos.com no está conectado a Vercel y no se debe conectar sin aprobación de Rocío.
+
+## Cómo se mantiene este archivo
+
+* Este archivo es la única fuente de las reglas de comportamiento. Las decisiones se piensan en Design Companion, pero lo que vale para el código es lo que está acá.
+* Cuando Rocío pase una regla nueva o cambiada, registrarla en este archivo en el mismo PR que la implementa (o en un PR chico aparte si todavía no se implementa).
+* Al registrar una regla: ponerla en la sección que corresponda y, si estaba como PENDIENTE, moverla a "Definido". No dejar copias de la misma regla en dos lugares.
+* Al terminar de editar el archivo, mostrar el diff a Rocío antes de commitear.
+
+## Diseño
+### Fuente de verdad
+
+* Figma manda en medidas, colores y tipografía. Archivo `masmasmenos.com` (file key `AG4nWBB8iEYpJkiO8SQs7L`, página "WIP Web nueva"). Si el código y Figma difieren, vale Figma. `tokens.md` está desactualizado: no usarlo.
+* Este archivo manda en comportamiento. No hay notas ni anotaciones dentro de los frames de Figma.
+* Colores, espaciados y tipografías salen de las variables de Figma (`Primitives`, `Layout`) con sus mismos nombres en los tokens CSS. No hardcodear valores.
+* Si falta algo en Figma o hay una duda de diseño, preguntar; no deducir.
+
+### Frames cerrados
+
+* Botones (`A/Button`, todas las variantes y estados): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=574-361
+   * Variantes: `CTA-Desktop`, `CTA-Mobile`, `Link-*`, `Icon-only`, `Icon-Label`, `Pill`.
+   * Tamaños: `M` = 36 px de alto y `L` = 60 px. Tipos: `Dark` y `Clear`.
+   * Estados: Default, Hover, Pressed y Disabled.
+* Al implementar, leer el nodo con `get_design_context`. No reconstruir a ojo.
+* Panel de contacto (`M/Panel/Contact`, 8 estados en mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1548-2783
+* Paneles de texto (`M/Panel/Legal`, privacy, legal y 3 estados de cookies, mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1553-3260
+* Nav de abajo (`M/Nav/Bottom`): propiedad "Show tagline" para ocultar el texto: https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1190-2502
+* Nav de arriba (Beta en desktop y mobile): TODO link del frame.
+
+### Reglas que no se rompen
+
+* Tipografía: Inter Tight. Usar solo los estilos `Typography/*` de Figma (H1, H2, body). No crear estilos de texto nuevos ni tamaños sueltos.
+* Una sola pill, la de `A/Button`. Están descartados para siempre los botones unidos (Joined) y los conectores (Union); no reintroducirlos. Tampoco las pills viejas.
+* Breakpoints: 390 / 768 / 1440. Desktop usa 12 columnas, tablet 12 y mobile 10 (a propósito).
+* Módulos de proyecto: solo margen lateral, sin padding vertical. El espacio entre módulos lo pone un spacer en código.
+* Superficies flotantes: el panel de contacto y el lightbox, oscuros, con `ink`, nunca blancos. Los paneles de texto (legal notice, privacy policy, cookies) son claros. El blur sale del estilo `Surface/Blur 20`.
+* Primera grid del hero: siempre centrada en la altura del viewport.
+* Wordmark: "MasMásMenos", con acento en la segunda más. Hay un único logo animado en la nav.
+* No agregar componentes ni variantes que no existan en Figma.
+
+## Paneles laterales (cookies, privacy policy, legal notice, contacto)
+Figma manda en medidas, colores y tipografía. Esta sección manda en comportamiento.
+
+* Componentes: `M/Panel/Contact` (`1548:2783`), `M/Panel/Legal` (`1553:3260`), `M/Nav/Bottom` (`1190:2502`).
+* Desktop: cookies `1477:8038` · contacto `1453:16773` · legal notice `1483:2446` · privacy policy `1483:2501` · privacy + contacto abiertos `1491:10504`
+* Mobile: contacto `1453:16732` · cookies sin responder `1483:2574`, con Yes `1491:10114`, con No `1491:10157` · legal notice `1483:2605` · privacy policy `1483:2636` · privacy + contacto abiertos `1491:10754`
+
+### Estructura
+
+* Hay dos slots. El izquierdo es informativo (cookies, privacy policy, legal notice; más adelante project info). El derecho es contacto.
+* Cada panel se abre y se cierra por separado. Pueden estar abiertos los dos a la vez.
+* El contenido de "terms" vive dentro de legal notice. No hay panel de terms aparte.
+
+### Layout
+
+* El panel empuja el contenido, no lo tapa. El área de contenido es el viewport menos los paneles abiertos.
+* Las imágenes se escalan para entrar en el espacio que queda. No se recortan.
+* La nav vive dentro del área de contenido que se empuja.
+* Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo. Umbral de ancho: PENDIENTE.
+
+### Cierre y reemplazo
+
+* Con un solo panel abierto: se cierra con su ✕ o con un clic fuera del panel.
+* Con dos paneles abiertos: un clic fuera cierra el último que se abrió y, con otro clic fuera, se cierra el otro. Cada ✕ cierra su propio panel.
+* Si se abre un panel en un slot ya ocupado (por ejemplo cookies y después privacy), el nuevo reemplaza al abierto, con animación. Cuál y cuánto dura: PENDIENTE.
+
+### Mobile
+
+* Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
+* Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde. El toque en ese borde pasa de un panel al otro.
+* Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar.
+
+### Paneles de texto (legal notice, privacy policy, cookies)
+
+* Legal notice y privacy policy son un solo template (`M/Panel/Legal`): header fijo y área que scrollea. Solo cambia el texto.
+* Los degradados con blur arriba y abajo del área que scrollea aparecen solo si el texto necesita scrollear, en mobile y desktop.
+* Los tres pills del footer, en este orden: legal notice, privacy policy, cookie policy. Cada uno abre su panel. El link "privacy policy" del formulario abre el mismo panel de privacy.
+* Los textos legales viven en el repo, no en Figma. Fuente: `textos-legales-masmasmenos.md`. Hay versión en inglés y en español.
+
+### Cookies
+
+* El título depende de la respuesta. Sin responder (primera visita): "Cookies: are you ok?". Con Yes: "You're ok with cookies!". Con No, thanks: "You preferred not to use cookies.".
+* Al reabrirlo desde el pill se muestra la respuesta guardada.
+* Los botones Yes y No, thanks: el elegido en Pressed y el otro en Default. No se usa Disabled, para que se pueda cambiar la respuesta.
+* Yes o No, thanks cierra el panel sin pedir confirmación.
+* Al cambiar la respuesta aparece "Saved." y el panel se cierra. Cuánto tarda: PENDIENTE.
+
+### Formulario de contacto
+
+* El botón Send arranca apagado y se prende solo con email válido, mensaje escrito y la privacidad tildada.
+* Solo hay error inline en el email inválido, y aparece al salir del campo. Con el campo vacío o sin tildar la privacidad no se muestra error: Send queda apagado.
+* Sent: los dos campos se colapsan y aparece el mensaje de confirmación, dentro del mismo panel. Tiempo y easing: PENDIENTE.
+* El panel de desktop es el mismo que el de mobile.
+
+### Pendientes de los paneles
+
+* Transición de apertura y cierre: duración y easing, sin definir. No inventar valores.
+* Escape, foco y roles aria, sin definir. El lightbox ya usa `role="dialog"`, cierra con Escape y devuelve el foco; decidir si estos paneles hacen lo mismo.
+* Medidas: ancho de cada panel y de la franja mobile, leerlas de Figma.
+
+## Definido
+
+* Pill de la hora (`Pill`): "SP" = Spain. Es el país de la hora que muestra.
+* La pill no cambia con el idioma: es siempre la hora de España.
+* Menú: queda deshabilitado en la beta hasta nuevo aviso.
+* Botones: padding vertical de 4 px arriba y 4 px abajo.
+* Botones `Dark`, estado Disabled: fondo `ink` y texto `black`, en todas las variantes.
+* Home beta, desktop: tres imágenes o videos que cambian con una animación (PENDIENTE: la define Rocío). El texto "Coming soon" va solo en la pieza del medio.
+* Home beta, mobile: una sola pieza, siempre con "Coming soon".
+* Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
+* Reloj de la nav de arriba: el ícono marca la hora real.
+* Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
+* Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
+
+## Pendiente de decidir (no implementar hasta que Rocío lo defina)
+
+* Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
+* Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
+* Texto de los legales: dirección completa, servicio del formulario y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
+
+## Pendientes conocidos del repo
+
+* Los textos legales (privacy, legal, cookies) están redactados en `textos-legales-masmasmenos.md`, con datos pendientes. No salir al aire con [PENDIENTE] a la vista.
+* README desactualizado.
+* Capturas de QA publicadas en la raíz (sacarlas).
+* El texto dice ".xyz" donde debería decir ".com".
+* Pendiente de Rocío: revisar y mergear el PR 1 (nav y botones) y decidir qué se lanza en enero.
