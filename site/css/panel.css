@@ -176,8 +176,8 @@ html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: 18.5%; }
 @media (max-width: 1381.98px) {
   html:is([data-left-panel], [data-right-panel]) .nav-beta__tagline { display: none; }
 }
-/* Con los dos abiertos se ocultan la bajada y el reloj */
-html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time) { display: none; }
+/* Con los dos abiertos se ocultan la bajada, el reloj y el texto de abajo */
+html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time, .nav-bottom__text) { display: none; }
 
 @media (max-width: 1023.98px) {
   html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: 121px; }

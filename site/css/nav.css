@@ -114,6 +114,20 @@
 .nav-bottom[data-open] .nav-bottom__close { display: block; }
 .nav-bottom [data-legal-toggle][aria-expanded="true"]:not(:active) { --btn-bg: var(--gray-00); }
 
+/* Texto de abajo (propiedad "Show tagline"). Por debajo de 1024px va en el home, sobre el ⋮ (home.css). */
+.nav-bottom__text {
+  position: absolute;
+  left: 50%;
+  bottom: var(--nb-pad-bottom);
+  margin: 0;
+  transform: translateX(-50%);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nav-bottom__text em { font-style: normal; color: var(--gray-03); }
+
 .legal {
   display: flex;
   flex-direction: column;
@@ -137,5 +151,6 @@
     --nb-closed-h: 76px;
     --nb-open-h: 187px;
   }
+  .nav-bottom__text { display: none; }
 }
 

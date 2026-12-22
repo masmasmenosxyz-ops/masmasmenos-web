@@ -52,6 +52,9 @@
        PENDIENTE (Rocío): imágenes o videos reales (las de ahora son provisorias, de Figma),
        el alt de cada imagen (hoy vacío) y el texto de cada label ("MEM Branding" es provisorio). -->
   <main class="home">
+    <!-- Por debajo de 1024px los dos textos van acá, arriba y abajo de las piezas.
+         Desde 1024px la bajada está en M/Nav/Beta y el texto de abajo en M/Nav/Bottom: si cambia el copy, cambiarlo en los dos lugares. -->
+    <p class="home__text home__text--top"><span>A studio focused on <br>360° branding, creative direction, website design &amp; development. <em>2-3 Week deliveries.</em></span></p>
     <div class="home__trio">
       <figure class="home-slot">
         <div class="home-slot__media">
@@ -73,6 +76,7 @@
         <figcaption class="pill home-slot__label">MEM Branding</figcaption>
       </figure>
     </div>
+    <p class="home__text home__text--bottom"><span>More <em>character,</em><br>Más <em>engagement,</em><br>Less <em>drama.</em></span></p>
   </main>
 
   <!-- M/Nav/Bottom -->
@@ -89,6 +93,8 @@
         <svg class="btn__icon nav-bottom__close" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
       </button>
     </div>
+    <!-- Estático: la rotación de palabras es del PR de animaciones -->
+    <p class="nav-bottom__text">More <em>character</em>, Más <em>engagement</em>, Less <em>drama</em>.</p>
   </footer>
 
   <!-- M/Panel/Legal · slot izquierdo. Legal notice y privacy policy son el mismo template; solo cambia el texto.

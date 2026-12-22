@@ -15,7 +15,7 @@ npm run dev          # http://localhost:3000
 - `css/button.css`: `.btn` + `.btn--dark|--clear` + `.btn--m|--l` (+ `.btn--icon` para el cuadrado). Estados reales con `:hover`, `:active` y `disabled`; las clases `.is-hover`, `.is-pressed` e `.is-disabled` los fuerzan para la página de prueba.
 - `css/nav.css`: nav de arriba y de abajo. Por debajo de 1024px usa el layout mobile.
 - `js/nav.js`: hora de la pill y apertura de Legal. `?legal=open` lo abre al cargar.
-- `css/home.css`: las piezas de imagen del home. La imagen o el video de cada una se cambia en `index.html`, dentro de `.home-slot__media`. Los archivos de `assets/home/` son provisorios.
+- `css/home.css`: las piezas de imagen del home. La imagen o el video de cada una se cambia en `index.html`, dentro de `.home-slot__media`. Los archivos de `assets/home/` son provisorios. También ubica la tagline y el texto de abajo por debajo de 1024px; desde 1024px los dos están en la nav (`nav.css`). El copy está repetido en `index.html`: si cambia, cambiarlo en los dos lugares.
 - `css/form.css`: átomos del formulario de contacto (`.field`, `.checkbox`, `.form-message`, `.form-privacy`). Los estados están en `botones.html`.
 - `css/panel.css` y `js/panel.js`: paneles de legal notice, privacy policy y cookies. Cualquier elemento con `data-panel-open="privacy-policy"` abre ese panel.
 - `css/contact.css` y `js/contact.js`: panel de contacto y formulario. `js/contact-transport.js` envía a Formspree, al mismo formulario que la beta: los envíos desde localhost y los previews son reales.

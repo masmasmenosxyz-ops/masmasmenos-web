@@ -42,6 +42,10 @@
   object-fit: cover;
 }
 
+/* La bajada y el texto de abajo: solo por debajo de 1024px. En desktop están en la nav. */
+.home__text { display: none; }
+.home__text em { font-style: normal; color: var(--gray-03); }
+
 /* Propiedad "Coming soon": la pieza que incluye este elemento lo muestra */
 .home-slot__soon {
   position: absolute;
@@ -73,17 +77,59 @@
   .home-slot:hover .home-slot__label { visibility: visible; }
 }
 
+/*
+ * Tablet y mobile (frames 1575:3347 y 1453:17078): los textos van a la izquierda, arriba y abajo de las piezas.
+ * Las piezas siguen centradas en el viewport. Si falta alto, primero se achica el aire entre texto y pieza y después la pieza.
+ */
 @media (max-width: 1023.98px) {
-  .home { --home-clear: 80px; }
+  .home {
+    --home-nav: 80px;
+    --home-text-h: 63px;             /* tres líneas de H2 */
+    --home-gap-min: 12px;
+    --home-gap-top: 100px;
+    --home-gap-bottom: 100px;
+    --home-clear: calc(var(--home-nav) + var(--home-text-h) + var(--home-gap-min));
+
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .home__trio { grid-row: 2; }
+
+  .home__text {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin: 0;
+    padding: 0 var(--layout-margin-tablet);
+    font: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+    color: var(--ink);
+  }
+  .home__text::before,
+  .home__text::after { content: ""; min-height: var(--home-gap-min); }
+  .home__text > span { flex: none; max-width: 369px; }
+
+  .home__text--top { grid-row: 1; justify-content: flex-end; padding-top: var(--home-nav); }
+  .home__text--top::before { display: none; }
+  .home__text--top::after { flex: 0 1 var(--home-gap-top); }
+
+  .home__text--bottom { grid-row: 3; padding-bottom: var(--home-nav); }
+  .home__text--bottom::before { flex: 0 1 var(--home-gap-bottom); }
+  .home__text--bottom::after { display: none; }
 }
 
 /* Entre los dos paneles no entran a escala: quedan tres tiras verticales, recortadas al centro (frame 1571:3261) */
 @media (min-width: 768px) and (max-width: 1023.98px) {
+  html[data-left-panel][data-right-panel] .home { --home-clear: var(--home-nav); }
+  html[data-left-panel][data-right-panel] .home__text { display: none; }
   html[data-left-panel][data-right-panel] .home__trio { --media-gap: 4px; max-width: none; }
   html[data-left-panel][data-right-panel] .home-slot { height: min(471px, var(--slot-max-h)); aspect-ratio: auto; }
 }
 
 @media (max-width: 767.98px) {
+  .home { --home-gap-top: 24px; --home-gap-bottom: 20px; }
+  .home__text > span { max-width: 334px; }
+  .home__text--top br { display: none; }
+
   .home-slot:not([data-main]) { display: none; }
   .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); }
 
@@ -92,6 +138,7 @@
    * que muestra el borde izquierdo de la imagen a su tamaño normal (frames 1488:2615 y 1483:2605).
    */
   html:is([data-left-panel], [data-right-panel]) .home {
+    --home-clear: var(--home-nav);
     --strip-h: min(var(--slot-max-h), (100vw - 2 * var(--media-gap)) * 5 / 4);
     --strip-top: max(204px, (100dvh - var(--strip-h)) / 2);
     display: block;
@@ -112,6 +159,6 @@
     width: calc(var(--strip-h) * 4 / 5);
     height: var(--strip-h);
   }
-  html:is([data-left-panel], [data-right-panel]) :is(.home-slot__label, .home-slot__soon) { display: none; }
+  html:is([data-left-panel], [data-right-panel]) :is(.home-slot__label, .home-slot__soon, .home__text) { display: none; }
   html[data-left-panel][data-right-panel] .home { display: none; }
 }
