@@ -59,6 +59,7 @@
   --layout-margin-desktop: 10px;
   --layout-gutter-mobile: 8px;
   --layout-gutter-desktop: 12px;
+  --media-gap: 6px;                  /* entre las piezas del home y en sus costados */
 
   /* Botón */
   --radius-button: 30px;

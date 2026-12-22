@@ -1,0 +1,111 @@
+/*
+ * M/Home/Slot: las piezas de imagen del home beta.
+ * Desde 768px, tres piezas lado a lado; por debajo, solo la que lleva data-main.
+ * El contenido (imagen o video) vive en el HTML, dentro de .home-slot__media: se cambia ahí, sin tocar este archivo.
+ * No son clicables. Sin transiciones: el hover y el cambio de imágenes son del PR de animaciones.
+ */
+
+.home {
+  --home-clear: 91px;                /* alto de la nav, que las piezas dejan libre arriba y abajo */
+  --slot-max-h: calc(100dvh - 2 * var(--home-clear));
+
+  display: grid;
+  align-items: center;
+  height: 100dvh;
+}
+
+/* M/Module/Trio: ocupa el área que dejan los paneles. En pantallas bajas se achica para entrar a lo alto, sin recortar. */
+.home__trio {
+  display: flex;
+  gap: var(--media-gap);
+  width: 100%;
+  max-width: calc(3 * var(--slot-max-h) * 4 / 5 + 4 * var(--media-gap));
+  margin: 0 auto;
+  padding: 0 var(--media-gap);
+}
+
+.home-slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.home-slot__media { position: absolute; inset: 0; }
+.home-slot__media > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Propiedad "Coming soon": la pieza que incluye este elemento lo muestra */
+.home-slot__soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  white-space: nowrap;
+  color: var(--white);
+}
+
+/* Label del tipo de proyecto: la misma pill de la hora */
+.home-slot__label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+@media (min-width: 768px) {
+  .home-slot__label { visibility: hidden; }
+  .home-slot.is-hover .home-slot__label { visibility: visible; }
+
+  /* Con los dos paneles abiertos no hay label ni "Coming soon" */
+  html[data-left-panel][data-right-panel] :is(.home-slot__label, .home-slot__soon) { display: none; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .home-slot:hover .home-slot__label { visibility: visible; }
+}
+
+@media (max-width: 1023.98px) {
+  .home { --home-clear: 80px; }
+}
+
+@media (max-width: 767.98px) {
+  .home-slot:not([data-main]) { display: none; }
+  .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); }
+
+  /*
+   * Con un panel abierto la pieza no se escala: queda una tira recortada junto al logo vertical,
+   * que muestra el borde izquierdo de la imagen a su tamaño normal (frames 1488:2615 y 1483:2605).
+   */
+  html:is([data-left-panel], [data-right-panel]) .home {
+    --strip-h: min(var(--slot-max-h), (100vw - 2 * var(--media-gap)) * 5 / 4);
+    --strip-top: max(204px, (100dvh - var(--strip-h)) / 2);
+    display: block;
+  }
+  html:is([data-left-panel], [data-right-panel]) .home__trio { max-width: none; }
+  html:is([data-left-panel], [data-right-panel]) .home-slot {
+    position: absolute;
+    top: var(--strip-top);
+    left: var(--media-gap);
+    width: 31px;
+    height: min(var(--strip-h), 100dvh - var(--strip-top) - var(--panel-margin));
+    aspect-ratio: auto;
+  }
+  html[data-left-panel] .home-slot { left: auto; right: var(--media-gap); }
+  html:is([data-left-panel], [data-right-panel]) .home-slot__media {
+    right: auto;
+    bottom: auto;
+    width: calc(var(--strip-h) * 4 / 5);
+    height: var(--strip-h);
+  }
+  html:is([data-left-panel], [data-right-panel]) :is(.home-slot__label, .home-slot__soon) { display: none; }
+  html[data-left-panel][data-right-panel] .home { display: none; }
+}
