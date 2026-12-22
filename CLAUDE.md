@@ -123,8 +123,9 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Solo hay error inline en el email inválido, y aparece al salir del campo. Con el campo vacío o sin tildar la privacidad no se muestra error: Send queda apagado.
 * Botón Send: `Clear` L, no `Dark`. Send prendido y "Try again" van en Clear Default.
 * Sending: los campos y el checkbox quedan deshabilitados, con lo que la persona escribió a la vista y atenuado.
-* Sent: los dos campos se colapsan y aparece el mensaje de confirmación, dentro del mismo panel. Pasado un tiempo, el panel se cierra solo. Tiempos y easing: PENDIENTE.
+* Sent: los dos campos se colapsan y aparece el mensaje de confirmación, dentro del mismo panel. A los 3 segundos el panel se cierra solo. Easing y duración de las animaciones: PENDIENTE.
 * Error: los campos vuelven a estar habilitados y conservan lo escrito. "Try again" vuelve a intentar el envío.
+* Al reabrir el panel: después de Sent aparece vacío; después de Error conserva lo escrito.
 * El envío va a Formspree, al mismo formulario que la beta. Anti-spam: el filtro de Formspree. No sumar campos extra (honeypot) sin aprobación de Rocío.
 * El panel se abre con el botón del ícono de enviar de la nav.
 * Hit us up: https://www.instagram.com/masmasmenos.xyz/ y https://www.behance.net/RocioGomez
@@ -134,7 +135,6 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Transición de apertura y cierre: duración y easing, sin definir. No inventar valores.
 * Escape, foco y roles aria, sin definir. El lightbox ya usa `role="dialog"`, cierra con Escape y devuelve el foco; decidir si estos paneles hacen lo mismo.
-* Qué se ve al reabrir el panel de contacto después de Sent o Error, sin definir.
 * Medidas: ancho de cada panel y de la franja mobile, leerlas de Figma.
 
 ## Definido
