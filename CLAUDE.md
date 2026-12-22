@@ -84,7 +84,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * El panel empuja el contenido, no lo tapa. El área de contenido es el viewport menos los paneles abiertos.
 * Las imágenes se escalan para entrar en el espacio que queda. No se recortan. Excepciones: la tira de mobile (ver "Mobile") y las tres tiras de tablet.
-* Entre 768 y 1023 px con los dos paneles abiertos, las tres piezas del home quedan como tiras verticales recortadas, de 471 px de alto (`1571:3261`).
+* Entre 768 y 1023 px con los dos paneles abiertos, las tres piezas del home quedan como tiras verticales recortadas, de 471 px de alto (`1571:3261`). Van centradas en el alto; en ventanas bajas empiezan debajo del logo vertical y se acortan.
 * La nav vive dentro del área de contenido que se empuja.
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
 * El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
