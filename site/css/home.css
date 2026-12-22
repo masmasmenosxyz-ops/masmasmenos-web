@@ -55,8 +55,9 @@
   color: var(--white);
 }
 
-/* Label del tipo de proyecto: la misma pill de la hora */
+/* Label del tipo de proyecto: la misma pill de la hora, de 20px de alto */
 .home-slot__label {
+  --pill-h: 20px;
   position: absolute;
   right: 10px;
   bottom: 10px;
