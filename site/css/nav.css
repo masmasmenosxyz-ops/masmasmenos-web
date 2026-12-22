@@ -5,33 +5,31 @@
  */
 
 /*
- * Superficie compartida: misma lógica que el degradado de los paneles de texto.
- * Hacia el borde de la pantalla el color de fondo va de 0 a 100 y el blur crece por capas,
- * sin línea de corte. --fade-to apunta al borde: arriba en la nav de arriba, abajo en la de abajo.
+ * Fade de las navs, según el componente Fade de Figma (instancias 1473:2330 y 1190:2405):
+ * blur progresivo de 0 a --surface-blur, más un velo blanco en degradado.
+ * El blur progresivo se arma con cuatro capas (1/8, 1/4, 1/2 y 1 del máximo), cada una
+ * con su máscara, a lo largo de la rampa que define Figma:
+ *   --fade-to: hacia dónde crece el blur; --ramp: largo de la rampa (100% = alto de la nav).
  */
 .surface-fade {
-  --fade-to: to top;
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(var(--fade-to), color-mix(in srgb, var(--white) 0%, transparent), color-mix(in srgb, var(--white) 10%, transparent) 20%, color-mix(in srgb, var(--white) 35%, transparent) 40%, color-mix(in srgb, var(--white) 65%, transparent) 60%, color-mix(in srgb, var(--white) 90%, transparent) 80%, var(--white));
 }
-.surface-fade::before,
-.surface-fade::after {
-  content: "";
+.surface-fade > i {
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-  -webkit-mask-image: linear-gradient(var(--fade-to), transparent, #000 60%);
-  mask-image: linear-gradient(var(--fade-to), transparent, #000 60%);
+  --from: calc(var(--ramp) * var(--k0));
+  --to: calc(var(--ramp) * var(--k1));
+  -webkit-backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  -webkit-mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
 }
-.surface-fade::after {
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  -webkit-mask-image: linear-gradient(var(--fade-to), transparent 30%, #000);
-  mask-image: linear-gradient(var(--fade-to), transparent 30%, #000);
-}
+.surface-fade > i:nth-child(1) { --b: 0.125; --k0: 0;    --k1: 0.25; }
+.surface-fade > i:nth-child(2) { --b: 0.25;  --k0: 0.25; --k1: 0.5; }
+.surface-fade > i:nth-child(3) { --b: 0.5;   --k0: 0.5;  --k1: 0.75; }
+.surface-fade > i:nth-child(4) { --b: 1;     --k0: 0.75; --k1: 1; }
 
 /* ---------- M/Nav/Beta ---------- */
 
@@ -40,6 +38,11 @@
   inset: 0 0 auto 0;
   z-index: 20;
   height: 91px;
+}
+.nav-beta .surface-fade {
+  --fade-to: to top;
+  --ramp: 57.7%;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--white) 20%, transparent) 29.6%, color-mix(in srgb, var(--white) 0%, transparent) 87.9%);
 }
 
 .nav-beta__logo {
@@ -112,6 +115,8 @@
   top: auto;
   height: var(--nb-closed-h);
   --fade-to: to bottom;
+  --ramp: 185%;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--white) 0.6%, transparent), color-mix(in srgb, var(--white) 10%, transparent) 94%);
 }
 .nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); }
 

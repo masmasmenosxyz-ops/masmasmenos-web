@@ -59,6 +59,9 @@
   --radius-button: 4px;              /* radio de todas las variantes de A/Button en Figma (la variable size/button-radius quedó en 30) */
   --radius-card: 4px;
   /* Pill de la hora (Clock): valores fijos de Figma, sin variable propia (aprobado por Rocío 22/12) */
+  /* Blur progresivo del Fade de las navs (Figma: Background blur progresivo, 20) */
+  --surface-blur: 20px;
+
   --pill-h: 24px;
   --pill-px: 8px;
   --pill-gap: 4px;
