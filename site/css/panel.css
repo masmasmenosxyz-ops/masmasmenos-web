@@ -7,7 +7,7 @@
 
 .panel {
   --panel-pad-x: 12px;
-  --panel-header-top: 40px;          /* pedido de Rocío, desktop y mobile; Figma todavía tiene 120 / 66 / 60 */
+  --panel-header-top: 80px;          /* pedido de Rocío; Figma todavía tiene 120 */
   --panel-header-gap: 60px;          /* del header al área que scrollea */
   --panel-block-gap: 24px;
   --panel-title-gap: 4px;
@@ -50,8 +50,6 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
 }
 .panel__title {
   margin: 0;
-  padding: 0 40px;                   /* un título largo baja a dos líneas en vez de pisar la ✕ */
-  text-wrap: balance;
   font: var(--text-h2);
   letter-spacing: var(--tracking-h2);
   color: var(--ink);
@@ -161,12 +159,13 @@ html[data-left-panel] .nav-beta__time { right: 18.5%; }
   .panel {
     --panel-w: calc(100% - var(--panel-margin) - var(--panel-strip));
     --panel-pad-x: 6px;
+    --panel-header-top: 66px;
     --panel-header-gap: 40px;
     top: 6px;
     bottom: 6px;
   }
   .panel__close { top: 14px; right: 14px; }
-  .panel--cookies { --panel-pad-x: 18px; }
+  .panel--cookies { --panel-pad-x: 18px; --panel-header-top: 60px; }
   .panel__footer { padding: 17px 6px 6px; }
 
   /* Queda una franja: la nav se esconde y el logo va girado */
