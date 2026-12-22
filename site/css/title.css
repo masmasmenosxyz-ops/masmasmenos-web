@@ -1,0 +1,21 @@
+/*
+ * Entrada del título del home (js/title.js).
+ * Durante la entrada, el texto real queda transparente en su lugar y .title-layer dibuja las letras encima.
+ */
+
+.title-opening :is(.nav-beta__tagline, .home__text--top) { -webkit-text-fill-color: transparent; }
+.title-opening .home__text--top { position: relative; }
+
+.title-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-text-fill-color: currentColor;
+  pointer-events: none;
+  user-select: none;
+}
+.title-letter {
+  position: absolute;
+  text-align: center;
+  white-space: pre;
+}
