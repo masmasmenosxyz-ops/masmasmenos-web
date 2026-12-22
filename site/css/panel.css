@@ -72,7 +72,9 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
   padding: 0 var(--panel-pad-x) 20px;
 }
 .panel__scroll::-webkit-scrollbar { display: none; }
-.panel__scroll:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -2px; }
+.panel__scroll:focus-visible { outline: none; }
+/* En el contenedor, para que la máscara del texto no la desvanezca */
+.panel__scroll-area:has(.panel__scroll:focus-visible) { outline: 1.5px solid var(--ink); outline-offset: -2px; }
 
 .panel__block + .panel__block { margin-top: var(--panel-block-gap); }
 .panel__block-title {
@@ -87,26 +89,48 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
   overflow-wrap: break-word;
 }
 
-/* Degradados con blur: solo si hay texto escondido hacia ese lado (lo decide panel.js) */
+/*
+ * El texto se desvanece y se blurea hacia los bordes, sin línea de corte:
+ * la máscara lleva el texto a transparente y el blur crece por capas hasta el borde.
+ * panel.js pone --fade-top y --fade-bottom según lo que queda por scrollear (0 = sin degradado).
+ */
+.panel__scroll-area { --fade-top: 0px; --fade-bottom: 0px; }
+.panel__scroll {
+  --fade-mask:
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.1) 20%, rgb(0 0 0 / 0.35) 40%, rgb(0 0 0 / 0.65) 60%, rgb(0 0 0 / 0.9) 80%, #000) top / 100% var(--fade-top) no-repeat,
+    linear-gradient(#000, #000) 0 var(--fade-top) / 100% calc(100% - var(--fade-top) - var(--fade-bottom)) no-repeat,
+    linear-gradient(to top, transparent, rgb(0 0 0 / 0.1) 20%, rgb(0 0 0 / 0.35) 40%, rgb(0 0 0 / 0.65) 60%, rgb(0 0 0 / 0.9) 80%, #000) bottom / 100% var(--fade-bottom) no-repeat;
+  -webkit-mask: var(--fade-mask);
+  mask: var(--fade-mask);
+}
 .panel__fade {
+  --fade-to: to bottom;
   position: absolute;
   inset: auto 0 0 0;
-  height: 61px;
-  visibility: hidden;
+  height: var(--fade-bottom);
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(239 239 239 / 0) 6.5%, rgb(239 239 239 / 0.1) 94.7%);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
-  mask-image: linear-gradient(to bottom, transparent, #000 60%);
 }
 .panel__fade--top {
+  --fade-to: to top;
   inset: 0 0 auto 0;
-  height: 40px;
-  transform: scaleY(-1);
+  height: var(--fade-top);
 }
-.panel__scroll-area[data-more-above] .panel__fade--top,
-.panel__scroll-area[data-more-below] .panel__fade--bottom { visibility: visible; }
+.panel__fade::before,
+.panel__fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(var(--fade-to), transparent, #000 60%);
+  mask-image: linear-gradient(var(--fade-to), transparent, #000 60%);
+}
+.panel__fade::after {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(var(--fade-to), transparent 30%, #000);
+  mask-image: linear-gradient(var(--fade-to), transparent 30%, #000);
+}
 
 /* ---------- Cookies ---------- */
 

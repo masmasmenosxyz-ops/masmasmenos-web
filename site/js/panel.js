@@ -39,11 +39,16 @@ document.addEventListener('click', (e) => {
 
 /* ---------- Degradados: solo si queda texto por scrollear hacia ese lado ---------- */
 
+const FADE_MAX = 80; // px del degradado, sin pasar de un cuarto del área
+
 function updateFades(scroll) {
-  const area = scroll.parentElement;
-  const hidden = scroll.scrollHeight - scroll.clientHeight;
-  area.toggleAttribute('data-more-above', hidden > 1 && scroll.scrollTop > 1);
-  area.toggleAttribute('data-more-below', hidden > 1 && scroll.scrollTop < hidden - 1);
+  const max = Math.min(FADE_MAX, scroll.clientHeight / 4);
+  const above = Math.max(0, scroll.scrollTop);
+  const below = Math.max(0, scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop);
+  // Crece rápido con el scroll: no aparece de golpe y es suave aunque quede poco por scrollear
+  const size = (left) => `${left > 1 ? Math.min(left * 3, max) : 0}px`;
+  scroll.parentElement.style.setProperty('--fade-top', size(above));
+  scroll.parentElement.style.setProperty('--fade-bottom', size(below));
 }
 
 const resize = new ResizeObserver((entries) => entries.forEach((en) => updateFades(en.target)));
