@@ -1,9 +1,12 @@
 // Cambio de fotos del home: cada foto se cubre con un mosaico de signos, el mosaico pasa a los colores
 // de la siguiente y se deshace. Portado de "Transición fotos.html" (Rocío).
-// Las fotos salen del HTML: son las que haya dentro de cada .home-slot__media, y rotan entre las piezas
+// Las fotos salen del HTML: son las que haya dentro de cada .home-slot__media, y pasan por todas las piezas
 // junto con su label (por ahora solo imágenes, no videos). El orden es el del HTML. Sin dependencias.
+// Cada pieza va por su cuenta: su foto dura un tiempo al azar (en mobile, siempre el mismo). Con un clic cambia solo esa.
 
-const HOLD = 4000;                      // ms que se ve cada foto antes de cambiar sola
+const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
+const HOLD_MAX = 6000;
+const HOLD_MOBILE = 4000;               // en mobile, con una sola pieza, siempre el mismo
 const STEP = 60;                        // ms por cada tamaño de celda
 const EXIT = 200;                       // ms en que las últimas celdas desaparecen una por una
 const SIZES = [28, 20, 14, 10, 7, 5];   // px de cada celda
@@ -18,18 +21,20 @@ const TOTAL = 2 * GROW + EXIT;
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 767.98px)');
 const trio = document.querySelector('.home__trio');
 const slots = [...(trio?.querySelectorAll('.home-slot') ?? [])].map((el, index) => ({
   index,
+  el,
   media: el.querySelector('.home-slot__media'),
   label: el.querySelector('.home-slot__label'),
-  photo: el.querySelector('.home-slot__media > img'),
+  current: index, // número de foto que muestra
+  timer: 0,       // próximo cambio
+  run: null,      // cambio en curso: { from, to, t0, swapped, grid, raf }
 }));
+const photos = slots.map(({ media, label }) => ({ img: media?.querySelector(':scope > img'), text: label?.textContent }));
 
-let timer = 0;
-let raf = 0;
 let resizeTimer = 0;
-let run = null; // cambio en curso: { t0, swapped, parts: [{ slot, from, to, grid }] }
 
 /* ---------- Colores y celdas ---------- */
 
@@ -129,9 +134,9 @@ function gridFor(w, h) {
   return grid;
 }
 
-function colorsFor(grid, img) {
-  if (!grid.colors.has(img)) grid.colors.set(img, sample(img, grid.w, grid.h));
-  return grid.colors.get(img);
+function colorsFor(grid, photo) {
+  if (!grid.colors.has(photo)) grid.colors.set(photo, sample(photos[photo].img, grid.w, grid.h));
+  return grid.colors.get(photo);
 }
 
 // Los signos se dibujan una vez por tamaño y después se copian. El tono es el de la celda, 20% más claro
@@ -238,8 +243,9 @@ function drawFine({ ctx, dpr, index }, { w, h }, cells, size, gone, colorOf, now
   });
 }
 
-function draw({ slot, from, to, grid }, age, now) {
+function draw(slot, age, now) {
   const { ctx, dpr } = slot;
+  const { from, to, grid } = slot.run;
   const { w, h } = grid;
   const second = age >= GROW;
   const step = Math.min(SIZES.length - 1, Math.floor((second ? age - GROW : age) / STEP));
@@ -285,12 +291,10 @@ function draw({ slot, from, to, grid }, age, now) {
 const whenIdle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 50));
 
 function prepare() {
-  if (run || reduced.matches) return;
-  const pending = slots.flatMap(({ media }) => {
-    const { clientWidth: w, clientHeight: h } = media;
-    if (!w || !h) return [];
-    const grid = gridFor(w, h);
-    return slots.filter(({ photo }) => !grid.colors.has(photo)).map(({ photo }) => ({ grid, photo }));
+  if (reduced.matches || slots.some(({ run }) => run)) return; // finish() la vuelve a llamar
+  const pending = slots.filter(isVisible).flatMap(({ media }) => {
+    const grid = gridFor(media.clientWidth, media.clientHeight);
+    return photos.map((_, photo) => ({ grid, photo })).filter(({ photo }) => !grid.colors.has(photo));
   });
   if (!pending.length) {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -301,65 +305,80 @@ function prepare() {
   whenIdle(prepare);
 }
 
-// Se mueven los elementos (no el src): cada foto viaja con su alt y su label, y no se vuelve a cargar
-function rotatePhotos() {
-  const next = slots.map((_, i) => slots[(i + 1) % slots.length]).map(({ photo, label }) => ({ photo, text: label?.textContent }));
-  slots.forEach((slot, i) => {
-    slot.photo = next[i].photo;
-    slot.media.prepend(slot.photo);
-    if (slot.label) slot.label.textContent = next[i].text;
-  });
+// En mobile se ve una sola pieza, y con los dos paneles ninguna
+function isVisible({ media }) {
+  return media.clientWidth > 0 && media.clientHeight > 0;
 }
 
-function finish() {
-  cancelAnimationFrame(raf);
-  if (run) {
-    if (!run.swapped) rotatePhotos();
-    run.parts.forEach(({ slot }) => { slot.canvas.hidden = true; });
-    run = null;
-  }
-  schedule();
+// Cada foto viaja con su alt y su label
+function swap(slot) {
+  const { to } = slot.run;
+  slot.imgs[slot.current].replaceWith(slot.imgs[to]);
+  slot.current = to;
+  slot.run.swapped = true;
+  if (slot.label) slot.label.textContent = photos[to].text;
 }
 
-function frame(now) {
+function finish(slot) {
+  cancelAnimationFrame(slot.run.raf);
+  if (!slot.run.swapped) swap(slot);
+  slot.canvas.hidden = true;
+  slot.run = null;
+  schedule(slot);
+  whenIdle(prepare);
+}
+
+function frame(slot, now) {
+  const { run } = slot;
   const age = Math.max(0, now - run.t0);
-  if (age >= TOTAL) { finish(); return; }
+  if (age >= TOTAL) { finish(slot); return; }
   // A mitad de camino el mosaico tapa toda la pieza: ahí se cambia la foto de abajo
-  if (!run.swapped && age >= GROW) { rotatePhotos(); run.swapped = true; }
-  run.parts.forEach((part) => draw(part, age, now));
-  raf = requestAnimationFrame(frame);
+  if (!run.swapped && age >= GROW) swap(slot);
+  draw(slot, age, now);
+  run.raf = requestAnimationFrame((t) => frame(slot, t));
 }
 
-function change() {
-  if (run) return;
-  clearTimeout(timer);
-  const parts = reduced.matches ? [] : slots.flatMap((slot, i) => {
-    const { clientWidth: w, clientHeight: h } = slot.media;
-    if (!w || !h) return []; // piezas ocultas: en mobile se ve una sola
-    const part = { slot, from: slot.photo, to: slots[(i + 1) % slots.length].photo, grid: gridFor(w, h) };
-    colorsFor(part.grid, part.from);
-    colorsFor(part.grid, part.to);
-    slot.dpr = Math.min(devicePixelRatio || 1, 2);
-    slot.canvas.width = w * slot.dpr;
-    slot.canvas.height = h * slot.dpr;
-    slot.canvas.hidden = false;
-    return [part];
-  });
-  run = { t0: performance.now(), swapped: false, parts };
-  if (parts.length) frame(run.t0);
-  else finish();
+function change(slot) {
+  clearTimeout(slot.timer);
+  if (!isVisible(slot)) { schedule(slot); return; }
+  const { media, canvas } = slot;
+  slot.run = { from: slot.current, to: nextFor(slot), t0: performance.now(), swapped: false };
+  if (reduced.matches) { finish(slot); return; } // cambia sin animación
+  const { clientWidth: w, clientHeight: h } = media;
+  slot.run.grid = gridFor(w, h);
+  slot.dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = w * slot.dpr;
+  canvas.height = h * slot.dpr;
+  canvas.hidden = false;
+  frame(slot, slot.run.t0);
 }
 
-function schedule() {
-  clearTimeout(timer);
-  if (!document.hidden) timer = setTimeout(change, HOLD);
+/* ---------- Cuándo ---------- */
+
+// La que sigue en el orden del HTML, salteando las que ya se ven en otra pieza.
+// Si se están viendo todas, la que sigue: por un rato queda repetida.
+function nextFor(slot) {
+  const shown = slots.filter((other) => other !== slot && isVisible(other)).map(({ run, current }) => run?.to ?? current);
+  const order = photos.slice(1).map((_, i) => (slot.current + i + 1) % photos.length);
+  return order.find((photo) => !shown.includes(photo)) ?? order[0];
+}
+
+function schedule(slot) {
+  clearTimeout(slot.timer);
+  if (document.hidden) return;
+  const hold = mobile.matches ? HOLD_MOBILE : HOLD_MIN + Math.random() * (HOLD_MAX - HOLD_MIN);
+  slot.timer = setTimeout(change, hold, slot);
 }
 
 async function init() {
-  // En mobile las piezas ocultas no cargarían nunca su foto con loading="lazy"
-  slots.forEach(({ photo }) => { photo.loading = 'eager'; });
+  // Cada pieza tiene su copia de todas las fotos, porque dos piezas pueden mostrar la misma a la vez.
+  // Sin loading="lazy": en mobile las piezas ocultas no cargarían nunca la suya.
+  photos.forEach(({ img }) => { img.loading = 'eager'; });
+  slots.forEach((slot) => {
+    slot.imgs = photos.map(({ img }, photo) => (photo === slot.index ? img : img.cloneNode()));
+  });
   await Promise.all([
-    ...slots.map(({ photo }) => photo.decode()),
+    ...slots.flatMap(({ imgs }) => imgs.map((img) => img.decode())),
     document.fonts.load('600 20px "Inter Tight"').catch(() => {}),
   ]);
 
@@ -372,28 +391,25 @@ async function init() {
     slot.ctx = slot.canvas.getContext('2d');
     // Si la pieza cambia de tamaño a mitad del cambio (se abre un panel), queda directamente la foto nueva
     new ResizeObserver(() => {
-      const part = run?.parts.find((p) => p.slot === slot);
-      if (part && (part.grid.w !== slot.media.clientWidth || part.grid.h !== slot.media.clientHeight)) finish();
+      const grid = slot.run?.grid;
+      if (grid && (grid.w !== slot.media.clientWidth || grid.h !== slot.media.clientHeight)) finish(slot);
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(prepare, 200);
     }).observe(slot.media);
-  });
-
-  trio.addEventListener('click', (e) => {
-    if (!e.target.closest('.home-slot')) return;
-    // Con un panel abierto, ese clic es el clic afuera que lo cierra (panel.js)
-    if (root.matches('[data-left-panel], [data-right-panel]')) return;
-    change();
+    slot.el.addEventListener('click', () => {
+      // Con un panel abierto, ese clic es el clic afuera que lo cierra (panel.js)
+      if (slot.run || root.matches('[data-left-panel], [data-right-panel]')) return;
+      change(slot);
+    });
   });
 
   // Con la pestaña oculta no cambia
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && run) finish();
-    schedule();
+    slots.forEach((slot) => (slot.run ? finish(slot) : schedule(slot)));
   });
 
-  schedule();
+  slots.forEach(schedule);
 }
 
 // Si una foto no carga, el home queda quieto con las que haya
-if (slots.length > 1 && slots.every(({ media, photo }) => media && photo)) init().catch(() => {});
+if (photos.length > 1 && photos.every(({ img }) => img)) init().catch(() => {});
