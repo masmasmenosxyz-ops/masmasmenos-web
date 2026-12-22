@@ -80,7 +80,7 @@
 .btn.is-disabled {
   cursor: not-allowed;
 }
-.btn--dark:is(:disabled, [aria-disabled="true"], .is-disabled)  { --btn-bg: var(--ink);      --btn-fg: var(--black); }
+.btn--dark:is(:disabled, [aria-disabled="true"], .is-disabled)  { --btn-bg: var(--ink);      --btn-fg: var(--gray-04); }
 .btn--clear:is(:disabled, [aria-disabled="true"], .is-disabled) { --btn-bg: var(--gray-01);  --btn-fg: var(--gray-02); }
 
 /* Foco de teclado */

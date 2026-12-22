@@ -10,7 +10,6 @@ El NIE no se sube a GitHub hasta el lanzamiento: mientras tanto va una marca de 
 * NIE: completarlo al lanzar.
 * Domicilio: hoy solo dice Barcelona. La ley pide el domicilio (o la dirección de un establecimiento): hace falta calle y número, o una dirección profesional.
 * Correo: provisional masmasmenos.xyz@gmail.com. Cambiarlo luego por uno del dominio .com.
-* Formulario: nombre del servicio que envía los mensajes (en "quién lo recibe").
 * Conservación: 12 meses desde el último contacto. Es una propuesta; confirmarla.
 * Google Analytics: los meses de conservación del texto tienen que coincidir con lo configurado en la propiedad de Analytics.
 * Garantías de transferencia a EE. UU.: redactadas en general; que las valide quien revise.
@@ -56,7 +55,7 @@ Para responder a los mensajes que envías por el formulario de contacto.
 Tu consentimiento, que das al enviar el formulario y aceptar esta política. Puedes retirarlo cuando quieras.
 
 **Quién lo recibe**
-[PENDIENTE: servicio del formulario], Google (correo) y el proveedor de alojamiento del sitio (GitHub). No vendemos tus datos.
+Formspree, Google (correo) y el proveedor de alojamiento del sitio (GitHub). No vendemos tus datos.
 
 **Cuánto tiempo**
 Los guardamos hasta 12 meses después del último contacto, o más si la ley lo exige.
@@ -125,7 +124,7 @@ To answer the messages you send through the contact form.
 Your consent, given when you send the form and accept this policy. You can withdraw it at any time.
 
 **Who receives it**
-[PENDING: form service], Google (email) and the site's hosting provider (GitHub). We do not sell your data.
+Formspree, Google (email) and the site's hosting provider (GitHub). We do not sell your data.
 
 **How long**
 We keep it for up to 12 months after our last contact, or longer if the law requires.
