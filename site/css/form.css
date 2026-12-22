@@ -42,9 +42,9 @@
 .field::placeholder { color: var(--field-placeholder); opacity: 1; }
 
 @media (hover: hover) and (pointer: fine) {
-  .field:hover:not(:focus, :disabled) { --field-bg: var(--black); --field-placeholder: var(--gray-01); }
+  .field:hover:not(:focus, :disabled, [aria-invalid="true"]) { --field-line: var(--gray-04); --field-placeholder: var(--gray-01); }
 }
-.field.is-hover { --field-bg: var(--black); --field-placeholder: var(--gray-01); }
+.field.is-hover { --field-line: var(--gray-04); --field-placeholder: var(--gray-01); }
 
 .field[aria-invalid="true"] { --field-line: var(--error-border); }
 .field:focus,
@@ -84,6 +84,12 @@
   background: var(--white);
 }
 .checkbox:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Hover: también al pasar por el texto, que tilda igual. Con el checkbox tildado Figma no define hover. */
+@media (hover: hover) and (pointer: fine) {
+  .checkbox:hover:not(:checked, :disabled),
+  .form-privacy:has(.form-privacy__label:hover) .checkbox:not(:checked, :disabled) { border-color: var(--gray-01); }
+}
+.checkbox.is-hover { border-color: var(--gray-01); }
 /* Figma no define el foco del checkbox: se usa el mismo que los botones oscuros */
 .checkbox:focus-visible { outline: 1.5px solid var(--gray-03); outline-offset: 2px; }
 
