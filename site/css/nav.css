@@ -77,6 +77,9 @@
   }
 }
 
+/* Con contacto abierto el botón de enviar sigue en Default (frame 1453:16773) */
+.nav-beta [data-panel-open][aria-expanded="true"]:not(:hover, :active) { --btn-bg: var(--ink); --btn-fg: var(--white); }
+
 /* ---------- M/Nav/Bottom ---------- */
 
 .nav-bottom {

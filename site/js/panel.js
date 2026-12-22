@@ -1,39 +1,67 @@
-// Paneles de texto del slot izquierdo: legal notice, privacy policy y cookies. Sin dependencias.
-// Cualquier elemento con data-panel-open="<id del panel>" abre ese panel.
+// Paneles laterales. Hay dos slots: el izquierdo es informativo (legal notice, privacy policy, cookies)
+// y el derecho es contacto. Pueden estar abiertos los dos a la vez. Sin dependencias.
+// Cualquier elemento con data-panel-open="<id del panel>" abre ese panel; el slot sale de data-panel="left|right".
 
 const root = document.documentElement;
 const panels = [...document.querySelectorAll('[data-panel]')];
 const openers = [...document.querySelectorAll('[data-panel-open]')];
+const mobile = matchMedia('(max-width: 767.98px)');
 
 let closeTimer = 0; // cierre del panel de cookies después de "Saved."
+let stack = [];     // paneles abiertos, en orden: el último es el de adelante
 
 /* ---------- Abrir, reemplazar y cerrar ---------- */
 
-// Hay un solo panel por slot: abrir uno reemplaza al que estaba. Con null se cierra.
-// Al cerrarse avisa con el evento "panel:close", para que la nav de abajo colapse la lista de legales.
-function showPanel(panel, { keepNav = false } = {}) {
-  const wasOpen = panels.some((p) => !p.hidden);
-  clearTimeout(closeTimer);
-  panels.forEach((p) => { p.hidden = p !== panel; });
-  openers.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.panelOpen === panel?.id)));
-  root.toggleAttribute('data-left-panel', Boolean(panel));
-  if (!panel) {
-    if (wasOpen && !keepNav) document.dispatchEvent(new CustomEvent('panel:close'));
-    return;
-  }
-  panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
+function render() {
+  const front = stack.at(-1);
+  panels.forEach((p) => {
+    p.hidden = !stack.includes(p);
+    p.toggleAttribute('data-back', stack.length > 1 && stack.includes(p) && p !== front);
+  });
+  openers.forEach((b) => b.setAttribute('aria-expanded', String(stack.some((p) => p.id === b.dataset.panelOpen))));
+  ['left', 'right'].forEach((slot) => {
+    root.toggleAttribute(`data-${slot}-panel`, stack.some((p) => p.dataset.panel === slot));
+  });
 }
+
+// Abre un panel adelante de todo. Si su slot ya está ocupado, reemplaza al que estaba.
+export function openPanel(panel) {
+  const wasOpen = stack.includes(panel);
+  clearTimeout(closeTimer);
+  stack = [...stack.filter((p) => p.dataset.panel !== panel.dataset.panel), panel];
+  render();
+  if (!wasOpen) panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
+}
+
+// Al cerrarse un panel avisa con el evento "panel:close", para que la nav de abajo colapse la lista de legales.
+export function closePanel(panel, { keepNav = false } = {}) {
+  if (!stack.includes(panel)) return;
+  clearTimeout(closeTimer);
+  stack = stack.filter((p) => p !== panel);
+  render();
+  if (!keepNav) document.dispatchEvent(new CustomEvent('panel:close'));
+}
+
+// Seleccionar texto dentro de un panel y soltar afuera no cuenta como clic afuera
+let pressedInPanel = false;
+document.addEventListener('pointerdown', (e) => { pressedInPanel = Boolean(e.target.closest('[data-panel]')); });
 
 document.addEventListener('click', (e) => {
   const opener = e.target.closest('[data-panel-open]');
   if (opener) {
-    showPanel(document.getElementById(opener.dataset.panelOpen));
+    openPanel(document.getElementById(opener.dataset.panelOpen));
     return;
   }
-  // Con la ✕ o con un clic fuera del panel
-  if (e.target.closest('[data-panel-close]') || !e.target.closest('[data-panel]')) {
-    // El ⋮ ya abre o cierra la lista por su cuenta
-    showPanel(null, { keepNav: Boolean(e.target.closest('[data-legal-toggle]')) });
+  const panel = e.target.closest('[data-panel]');
+  if (panel) {
+    if (e.target.closest('[data-panel-close]')) closePanel(panel);
+    // Mobile, con los dos abiertos: tocar el borde que asoma pasa ese panel adelante
+    else if (mobile.matches && panel.hasAttribute('data-back')) openPanel(panel);
+    return;
+  }
+  // Un clic afuera cierra el último que se abrió. El ⋮ ya abre o cierra la lista por su cuenta.
+  if (stack.length && !(pressedInPanel && e.detail > 0)) {
+    closePanel(stack.at(-1), { keepNav: Boolean(e.target.closest('[data-legal-toggle]')) });
   }
 });
 
@@ -55,6 +83,8 @@ const resize = new ResizeObserver((entries) => entries.forEach((en) => updateFad
 document.querySelectorAll('[data-panel-scroll]').forEach((s) => {
   s.addEventListener('scroll', () => updateFades(s), { passive: true });
   resize.observe(s);
+  // El contenido puede cambiar de alto sin que cambie el área (mensajes del formulario)
+  new MutationObserver(() => updateFades(s)).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'data-state'] });
 });
 
 /* ---------- Cookies ---------- */
@@ -94,10 +124,10 @@ if (cookies) {
       consent = value;
       try { localStorage.setItem(CONSENT_KEY, value); } catch { /* sin storage, vale para esta visita */ }
       renderConsent(value);
-      if (!changed) { showPanel(null); return; }
+      if (!changed) { closePanel(cookies); return; }
       // Al cambiar la respuesta se llega a leer "Saved." antes de cerrar
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => showPanel(null), SAVED_CLOSE_MS);
+      closeTimer = setTimeout(() => closePanel(cookies), SAVED_CLOSE_MS);
     });
   });
 
@@ -107,8 +137,8 @@ if (cookies) {
   new MutationObserver(() => { seen ||= !cookies.hidden; }).observe(cookies, { attributeFilter: ['hidden'] });
   const askOnFirstVisit = () => {
     if (consent !== null || seen) return;
-    if (panels.some((p) => !p.hidden)) { setTimeout(askOnFirstVisit, FIRST_VISIT_MS); return; }
-    showPanel(cookies);
+    if (stack.length) { setTimeout(askOnFirstVisit, FIRST_VISIT_MS); return; }
+    openPanel(cookies);
   };
   if (window === window.top) setTimeout(askOnFirstVisit, FIRST_VISIT_MS);
 }

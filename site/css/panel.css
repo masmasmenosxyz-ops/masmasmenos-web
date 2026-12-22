@@ -1,7 +1,8 @@
 /*
- * M/Panel/Legal: panel de texto del slot izquierdo (legal notice, privacy policy, cookies).
- * El panel empuja el contenido: con uno abierto, <html data-left-panel> corre la nav y el <main>.
- * Desktop y tablet: 352px de ancho. Mobile (menos de 768px): casi todo el ancho, con una franja a la derecha.
+ * Paneles laterales. Base compartida y M/Panel/Legal (slot izquierdo); lo propio de contacto (slot derecho) está en contact.css.
+ * El panel empuja el contenido: <html data-left-panel> y <html data-right-panel> corren la nav y el <main>.
+ * Desktop y tablet: 352px de ancho. Mobile (menos de 768px): casi todo el ancho, con una franja del lado opuesto.
+ * Con los dos abiertos en mobile, el de atrás lleva data-back y asoma por el borde.
  * Sin transiciones: abrir, cerrar y reemplazar son instantáneos hasta el PR de animaciones.
  */
 
@@ -166,17 +167,22 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
 .strip-logo { display: none; }
 
 html[data-left-panel] { --area-left: calc(var(--panel-margin) + var(--panel-w)); }
-html[data-left-panel] :is(.nav-beta, .nav-bottom) { left: var(--area-left); }
-html[data-left-panel] main { margin-left: var(--area-left); }
-html[data-left-panel] .nav-beta__time { right: 18.5%; }
+html[data-right-panel] { --area-right: calc(var(--panel-margin) + var(--panel-w)); }
+html :is(.nav-beta, .nav-bottom) { left: var(--area-left, 0); right: var(--area-right, 0); }
+main { margin: 0 var(--area-right, 0) 0 var(--area-left, 0); }
+html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: 18.5%; }
 
 /* La bajada necesita el mismo ancho de siempre (1024px), ahora medido en el área que queda */
 @media (max-width: 1381.98px) {
-  html[data-left-panel] .nav-beta__tagline { display: none; }
+  html:is([data-left-panel], [data-right-panel]) .nav-beta__tagline { display: none; }
 }
+/* Con los dos abiertos se ocultan la bajada y el reloj */
+html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time) { display: none; }
 
 @media (max-width: 1023.98px) {
-  html[data-left-panel] .nav-beta__time { right: 121px; }
+  html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: 121px; }
+  /* PROVISORIO (umbral de ancho PENDIENTE): entre los dos paneles la nav no entra */
+  html[data-left-panel][data-right-panel] :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
 }
 
 @media (max-width: 767.98px) {
@@ -194,16 +200,33 @@ html[data-left-panel] .nav-beta__time { right: 18.5%; }
 
   /* Queda una franja: la nav se esconde y el logo va girado */
   html[data-left-panel] { --area-left: calc(100vw - var(--panel-strip)); }
-  html[data-left-panel] :is(.nav-beta, .nav-bottom) { visibility: hidden; }
-  html[data-left-panel] .nav-bottom .legal__item { visibility: hidden; }
-  html[data-left-panel] .strip-logo {
+  html[data-right-panel] { --area-right: calc(100vw - var(--panel-strip)); }
+  html[data-left-panel][data-right-panel] { --area-left: 0px; --area-right: 0px; }
+  html:is([data-left-panel], [data-right-panel]) .nav-beta,
+  html[data-left-panel] :is(.nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
+  /* Con contacto la nav de abajo queda en su lugar y el ⋮ asoma en la franja */
+  html[data-right-panel] .nav-bottom { right: 0; }
+
+  html:is([data-left-panel], [data-right-panel]) .strip-logo {
     display: block;
     position: fixed;
     top: 165px;                      /* 30px + los 135px de largo del logo */
-    left: calc(100vw - 31px);
+    left: 12px;
     width: 135px;
     height: auto;
     transform: rotate(-90deg);
     transform-origin: 0 0;
   }
+  html[data-left-panel] .strip-logo { left: calc(100vw - 31px); }
+  html[data-left-panel][data-right-panel] .strip-logo { display: none; }
+
+  /* Los dos abiertos: el de atrás asoma 34px, con 4px de aire. Tocarlo lo pasa adelante (panel.js). */
+  .panel[data-back] {
+    --peek-hidden: calc(100% - var(--panel-strip) + var(--panel-margin) + 4px);
+    z-index: 31;
+    clip-path: inset(0 var(--peek-hidden) 0 0 round var(--radius-card));
+    cursor: pointer;
+  }
+  .panel[data-back][data-panel="right"] { clip-path: inset(0 0 0 var(--peek-hidden) round var(--radius-card)); }
+  .panel[data-back] > * { visibility: hidden; }
 }

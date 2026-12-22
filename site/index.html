@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/button.css">
   <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/form.css">
   <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
   <!-- M/Nav/Beta -->
@@ -34,9 +36,9 @@
         <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
         <span class="btn__label">menu</span>
       </button>
-      <a class="btn btn--dark btn--m btn--icon" href="mailto:masmasmenos.xyz@gmail.com" aria-label="Escribinos un mail">
+      <button class="btn btn--dark btn--m btn--icon" type="button" data-panel-open="contact" aria-controls="contact" aria-expanded="false" aria-label="Get in touch">
         <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>
-      </a>
+      </button>
     </nav>
   </header>
 
@@ -64,7 +66,7 @@
   <!-- M/Panel/Legal · slot izquierdo. Legal notice y privacy policy son el mismo template; solo cambia el texto.
        Cada texto está en inglés y en español; se ve el que coincide con el lang de <html>.
        Las marcas [PENDING] / [PENDIENTE] son datos que faltan: no publicar con ellas a la vista. -->
-  <section class="panel" id="legal-notice" data-panel hidden>
+  <section class="panel" id="legal-notice" data-panel="left" hidden>
     <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
       <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
     </button>
@@ -150,7 +152,7 @@
     </div>
   </section>
 
-  <section class="panel" id="privacy-policy" data-panel hidden>
+  <section class="panel" id="privacy-policy" data-panel="left" hidden>
     <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
       <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
     </button>
@@ -237,7 +239,7 @@
   </section>
 
   <!-- Cookies: el título depende de la respuesta (data-consent: new | granted | denied). Los títulos solo están en inglés. -->
-  <section class="panel panel--cookies" id="cookie-policy" data-panel data-consent="new" hidden>
+  <section class="panel panel--cookies" id="cookie-policy" data-panel="left" data-consent="new" hidden>
     <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
       <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
     </button>
@@ -326,7 +328,57 @@
     </div>
   </section>
 
+  <!-- M/Panel/Contact · slot derecho. contact.js cambia data-state: idle, sending, sent o error. -->
+  <section class="panel panel--contact" id="contact" data-panel="right" hidden>
+    <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
+      <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+    </button>
+    <div class="panel__scroll-area">
+      <div class="panel__scroll contact" data-panel-scroll>
+        <header class="contact__header">
+          <h2 class="contact__title">Get in touch.</h2>
+          <p class="contact__subtitle">We’ll respond as soon as possible.</p>
+        </header>
+
+        <form class="contact__form" data-contact-form data-state="idle" novalidate>
+          <div class="contact__fields">
+            <label class="visually-hidden" for="contact-email">your email</label>
+            <input class="field" id="contact-email" name="email" type="email" placeholder="your email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="contact-email-error">
+            <label class="visually-hidden" for="contact-message">your message</label>
+            <textarea class="field field--multi" id="contact-message" name="message" placeholder="your message" required></textarea>
+          </div>
+          <div class="contact__sent" role="status" data-contact-sent></div>
+
+          <button class="btn btn--clear btn--l contact__send" type="submit" disabled data-contact-send>
+            <svg class="btn__icon" aria-hidden="true" data-contact-icon="sending" hidden><use href="assets/icons.svg#sending"></use></svg>
+            <svg class="btn__icon" aria-hidden="true" data-contact-icon="sent" hidden><use href="assets/icons.svg#send"></use></svg>
+            <span data-contact-label>Send</span>
+          </button>
+
+          <div class="form-privacy contact__privacy">
+            <input class="checkbox" type="checkbox" id="contact-privacy" name="privacy" required aria-labelledby="contact-privacy-text contact-privacy-link">
+            <span class="form-privacy__text"><label class="form-privacy__label" id="contact-privacy-text" for="contact-privacy">I accept the</label> <button class="form-privacy__link" id="contact-privacy-link" type="button" data-panel-open="privacy-policy" aria-controls="privacy-policy" aria-expanded="false">privacy policy</button></span>
+          </div>
+
+          <div class="contact__messages">
+            <p class="form-message" id="contact-email-error" data-contact-email-error></p>
+            <p class="form-message contact__failure" role="status" data-contact-failure></p>
+          </div>
+        </form>
+
+        <div class="contact__links">
+          <p class="contact__or">or <strong>Hit us up</strong></p>
+          <a class="btn btn--dark btn--l" href="https://www.instagram.com/masmasmenos.xyz/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn--dark btn--l" href="https://www.behance.net/RocioGomez" target="_blank" rel="noopener">Behance</a>
+        </div>
+      </div>
+      <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+      <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
   <script src="js/panel.js" type="module"></script>
+  <script src="js/contact.js" type="module"></script>
   <script src="js/nav.js" type="module"></script>
 </body>
 </html>

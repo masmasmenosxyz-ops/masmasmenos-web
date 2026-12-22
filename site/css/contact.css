@@ -1,0 +1,108 @@
+/*
+ * M/Panel/Contact: panel de contacto, slot derecho. El mismo en mobile y desktop; cambian solo las medidas.
+ * Estados del formulario en data-state: idle, sending, sent, error (los pone contact.js).
+ * Sin transiciones: el colapso de los campos y la aparición del mensaje son instantáneos hasta el PR de animaciones.
+ */
+
+.panel--contact {
+  --contact-top: 120px;
+  --contact-title-gap: 8px;
+  --contact-fields-gap: 117px;       /* de la bajada a los campos */
+  --contact-privacy-gap: 30px;
+  --contact-messages-gap: 41px;
+  --contact-links-gap: 30px;
+  --contact-bottom: 12px;
+
+  left: auto;
+  right: var(--panel-margin);
+  background: var(--dark-ink);
+  color: var(--white);
+}
+.panel--contact .panel__close { top: 16px; right: 16px; }
+
+.panel--contact .panel__scroll.contact {
+  display: flex;
+  flex-direction: column;
+  padding: var(--contact-top) var(--panel-pad-x) var(--contact-bottom);
+}
+
+.contact__header { flex: none; }
+.contact__title {
+  margin: 0;
+  font: var(--text-h1);
+  letter-spacing: var(--tracking-h1);
+}
+.contact__subtitle {
+  margin: var(--contact-title-gap) 0 0;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  color: var(--gray-02);
+}
+
+.contact__form {
+  flex: none;
+  margin-top: var(--contact-fields-gap);
+  text-align: left;
+}
+.contact__fields .field--multi { margin-top: 5px; }
+
+/* Sent: los dos campos se colapsan en una sola caja del mismo alto */
+.contact__sent {
+  display: none;
+  height: calc(var(--field-h) + 5px + var(--field-h-multi));
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 40px;
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  color: var(--gray-01);
+  text-align: center;
+}
+.contact__sent p { margin: 0; }
+.contact__sent strong { font: var(--text-body-medium); color: var(--white); }
+.contact__form[data-state="sent"] .contact__sent { display: flex; }
+.contact__form[data-state="sent"] :is(.contact__fields, .contact__privacy) { display: none; }
+
+.contact__send { width: 100%; margin-top: 6px; }
+.contact__send .btn__icon[hidden] { display: none; }
+/* Sending no se puede apretar, pero en Figma se ve como Clear Default */
+.contact__form[data-state="sending"] .contact__send { --btn-bg: var(--gray-00); --btn-fg: var(--ink); }
+.contact__send:focus-visible { outline-color: var(--gray-03); }
+
+.contact__privacy { margin: var(--contact-privacy-gap) 0 0 24px; }
+
+.contact__messages { padding: var(--contact-messages-gap) 36px 0; }
+.contact__messages p:empty { display: none; }
+.contact__failure span { color: var(--gray-02); }
+
+.contact__links {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: var(--contact-links-gap);
+}
+.contact__or { margin: 0 0 11px; color: var(--gray-02); }
+.contact__or strong {
+  display: block;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  color: var(--white);
+}
+
+@media (max-width: 767.98px) {
+  .panel--contact {
+    --contact-top: 60px;
+    --contact-title-gap: 11px;
+    --contact-fields-gap: 55px;
+    --contact-privacy-gap: 28px;
+    --contact-messages-gap: 31px;
+    --contact-bottom: 6px;
+  }
+  .panel--contact .panel__close { top: 14px; right: 14px; }
+  .contact__header { padding: 0 32px; }
+  .contact__privacy { margin-left: 26px; }
+}
