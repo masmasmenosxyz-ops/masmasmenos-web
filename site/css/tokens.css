@@ -43,6 +43,7 @@
   --font-sans: "Inter Tight", Helvetica, Arial, sans-serif;
   --text-body: 400 15px/18px var(--font-sans);
   --tracking-body: -0.02em;          /* -0.3px a 15px */
+  --text-body-medium: 500 15px/18px var(--font-sans);
   --text-h2: 500 20px/1.05 var(--font-sans);
   --tracking-h2: -0.04em;            /* -0.8px a 20px */
   --text-pill: 600 12px/18px var(--font-sans);
@@ -67,4 +68,9 @@
   /* Padding vertical de Figma (space/button-padding-top y 4px abajo). */
   --button-pt: 4px;
   --button-pb: 4px;
+
+  /* Panel de texto (M/Panel/Legal) */
+  --panel-margin: 6px;               /* separación con el borde del viewport */
+  --panel-w: 352px;
+  --panel-strip: 44px;               /* mobile: franja de contenido que queda a la vista */
 }

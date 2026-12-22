@@ -43,6 +43,8 @@ function initNavBottom(nav) {
   });
 
   document.addEventListener('pointerdown', (e) => {
+    // Leer un panel no cierra la lista: en Figma sigue abierta al lado del panel.
+    if (e.target.closest('[data-panel]')) return;
     if (nav.hasAttribute('data-open') && !nav.contains(e.target)) setOpen(false);
   });
 }

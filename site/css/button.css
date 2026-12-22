@@ -6,7 +6,7 @@
  * Estados: Default · Hover · Pressed · Disabled
  *   - reales: :hover (solo con puntero), :active, :disabled / [aria-disabled="true"]
  *   - forzados para la página de prueba: .is-hover, .is-pressed, .is-disabled
- *   - [aria-expanded="true"] se ve como Pressed (botón ⋮ de Legal abierto)
+ *   - [aria-expanded="true"] y [aria-pressed="true"] se ven como Pressed (pill del panel abierto, respuesta elegida en cookies)
  */
 
 .btn {
@@ -67,10 +67,12 @@
 /* Pressed */
 .btn--dark:active,
 .btn--dark.is-pressed,
-.btn--dark[aria-expanded="true"]  { --btn-bg: var(--black);  --btn-fg: var(--gray-03); }
+.btn--dark[aria-expanded="true"],
+.btn--dark[aria-pressed="true"]  { --btn-bg: var(--black);  --btn-fg: var(--gray-03); }
 .btn--clear:active,
 .btn--clear.is-pressed,
-.btn--clear[aria-expanded="true"] { --btn-bg: var(--gray-01); --btn-fg: var(--dark-ink); }
+.btn--clear[aria-expanded="true"],
+.btn--clear[aria-pressed="true"] { --btn-bg: var(--gray-01); --btn-fg: var(--dark-ink); }
 
 /* Disabled: gana a todo lo anterior */
 .btn:disabled,

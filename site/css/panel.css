@@ -1,0 +1,185 @@
+/*
+ * M/Panel/Legal: panel de texto del slot izquierdo (legal notice, privacy policy, cookies).
+ * El panel empuja el contenido: con uno abierto, <html data-left-panel> corre la nav y el <main>.
+ * Desktop y tablet: 352px de ancho. Mobile (menos de 768px): casi todo el ancho, con una franja a la derecha.
+ * Sin transiciones: abrir, cerrar y reemplazar son instantáneos hasta el PR de animaciones.
+ */
+
+.panel {
+  --panel-pad-x: 12px;
+  --panel-header-top: 120px;
+  --panel-header-gap: 60px;          /* del header al área que scrollea */
+  --panel-block-gap: 24px;
+  --panel-title-gap: 4px;
+
+  position: fixed;
+  top: 8px;
+  bottom: 8px;
+  left: var(--panel-margin);
+  z-index: 30;
+  width: var(--panel-w);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--gray-00);
+  text-align: center;
+}
+.panel[hidden] { display: none; }
+
+.panel__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+}
+
+/* Idioma: se ve solo el texto que coincide con <html lang> */
+.panel__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+html[lang="en"] .panel__body[lang="es"],
+html[lang="es"] .panel__body[lang="en"] { display: none; }
+
+.panel__header {
+  flex: none;
+  padding: var(--panel-header-top) var(--panel-pad-x) var(--panel-header-gap);
+}
+.panel__title {
+  margin: 0;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  color: var(--ink);
+}
+.panel__subtitle {
+  margin: 8px 0 0;
+  color: var(--gray-03);
+}
+
+.panel__scroll-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.panel__scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 var(--panel-pad-x) 20px;
+}
+.panel__scroll::-webkit-scrollbar { display: none; }
+.panel__scroll:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -2px; }
+
+.panel__block + .panel__block { margin-top: var(--panel-block-gap); }
+.panel__block-title {
+  margin: 0 0 var(--panel-title-gap);
+  font: var(--text-body-medium);
+  letter-spacing: var(--tracking-body);
+  color: var(--ink);
+}
+.panel__block-text {
+  margin: 0;
+  color: var(--gray-03);
+  overflow-wrap: break-word;
+}
+
+/* Degradados con blur: solo si hay texto escondido hacia ese lado (lo decide panel.js) */
+.panel__fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 61px;
+  visibility: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(239 239 239 / 0) 6.5%, rgb(239 239 239 / 0.1) 94.7%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+.panel__fade--top {
+  inset: 0 0 auto 0;
+  height: 40px;
+  transform: scaleY(-1);
+}
+.panel__scroll-area[data-more-above] .panel__fade--top,
+.panel__scroll-area[data-more-below] .panel__fade--bottom { visibility: visible; }
+
+/* ---------- Cookies ---------- */
+
+.panel--cookies {
+  --panel-block-gap: 30px;
+  --panel-title-gap: 8px;
+}
+.panel--cookies .panel__subtitle {
+  font: var(--text-body-medium);
+  color: var(--gray-04);
+}
+.panel__state { display: none; }
+.panel[data-consent="new"] .panel__state[data-state="new"],
+.panel[data-consent="granted"] .panel__state[data-state="granted"],
+.panel[data-consent="denied"] .panel__state[data-state="denied"] { display: block; }
+
+.panel__footer {
+  flex: none;
+  padding: 78px 12px 17px;
+}
+.panel__saved {
+  height: 18px;
+  margin: 0 0 10px;
+  font: var(--text-body-medium);
+  letter-spacing: var(--tracking-body);
+  color: var(--gray-03);
+}
+.panel__choices { display: flex; gap: 4px; }
+.panel__choices .btn { flex: 1; }
+
+/* ---------- El contenido empujado ---------- */
+
+.strip-logo { display: none; }
+
+html[data-left-panel] { --area-left: calc(var(--panel-margin) + var(--panel-w)); }
+html[data-left-panel] :is(.nav-beta, .nav-bottom) { left: var(--area-left); }
+html[data-left-panel] main { margin-left: var(--area-left); }
+html[data-left-panel] .nav-beta__time { right: 18.5%; }
+
+/* La bajada necesita el mismo ancho de siempre (1024px), ahora medido en el área que queda */
+@media (max-width: 1381.98px) {
+  html[data-left-panel] .nav-beta__tagline { display: none; }
+}
+
+@media (max-width: 1023.98px) {
+  html[data-left-panel] .nav-beta__time { right: 121px; }
+}
+
+@media (max-width: 767.98px) {
+  .panel {
+    --panel-w: calc(100% - var(--panel-margin) - var(--panel-strip));
+    --panel-pad-x: 6px;
+    --panel-header-top: 66px;
+    --panel-header-gap: 40px;
+    top: 6px;
+    bottom: 6px;
+  }
+  .panel__close { top: 14px; right: 14px; }
+  .panel--cookies { --panel-pad-x: 18px; --panel-header-top: 60px; }
+  .panel__footer { padding: 17px 6px 6px; }
+
+  /* Queda una franja: la nav se esconde y el logo va girado */
+  html[data-left-panel] { --area-left: calc(100vw - var(--panel-strip)); }
+  html[data-left-panel] :is(.nav-beta, .nav-bottom) { visibility: hidden; }
+  html[data-left-panel] .nav-bottom .legal__item { visibility: hidden; }
+  html[data-left-panel] .strip-logo {
+    display: block;
+    position: fixed;
+    top: 165px;                      /* 30px + los 135px de largo del logo */
+    left: calc(100vw - 31px);
+    width: 135px;
+    height: auto;
+    transform: rotate(-90deg);
+    transform-origin: 0 0;
+  }
+}

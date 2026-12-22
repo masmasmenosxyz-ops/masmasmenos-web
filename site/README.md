@@ -1,6 +1,6 @@
 # másmasmenos · sitio nuevo
 
-HTML, CSS y JS sin dependencias. Por ahora: la nav (M/Nav/Beta y M/Nav/Bottom) y los botones (A/Button).
+HTML, CSS y JS sin dependencias. Por ahora: la nav (M/Nav/Beta y M/Nav/Bottom), los botones (A/Button) y los paneles de texto (M/Panel/Legal).
 
 ```
 npm run dev          # http://localhost:3000
@@ -15,6 +15,8 @@ npm run dev          # http://localhost:3000
 - `css/button.css`: `.btn` + `.btn--dark|--clear` + `.btn--m|--l` (+ `.btn--icon` para el cuadrado). Estados reales con `:hover`, `:active` y `disabled`; las clases `.is-hover`, `.is-pressed` e `.is-disabled` los fuerzan para la página de prueba.
 - `css/nav.css`: nav de arriba y de abajo. Por debajo de 1024px usa el layout mobile.
 - `js/nav.js`: hora de la pill y apertura de Legal. `?legal=open` lo abre al cargar.
+- `css/panel.css` y `js/panel.js`: paneles de legal notice, privacy policy y cookies. Cualquier elemento con `data-panel-open="privacy-policy"` abre ese panel.
+- Los textos legales están en `index.html`, en inglés y en español; se ve el idioma que indique el `lang` de `<html>`. Las marcas [PENDING] / [PENDIENTE] no pueden salir publicadas.
 - `assets/icons.svg`: iconos exportados de Figma, con `currentColor`.
 
 El menú está deshabilitado porque el sitio es beta.

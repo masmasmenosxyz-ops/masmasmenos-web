@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/button.css">
   <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/panel.css">
 </head>
 <body>
   <!-- M/Nav/Beta -->
@@ -39,6 +40,9 @@
     </nav>
   </header>
 
+  <!-- Mobile con un panel abierto: el logo girado en la franja que queda libre -->
+  <img class="strip-logo" src="assets/logo/plus-masmenos.svg" alt="" width="186" height="23">
+
   <main></main>
 
   <!-- M/Nav/Bottom -->
@@ -46,16 +50,283 @@
     <div class="surface-fade" aria-hidden="true"></div>
     <div class="nav-bottom__inner">
       <ul class="legal" id="legal-links">
-        <li class="legal__item"><a class="btn btn--clear btn--m" href="#legal-notice">legal notice</a></li>
-        <li class="legal__item"><a class="btn btn--clear btn--m" href="#privacy-policy">privacy policy</a></li>
-        <li class="legal__item"><a class="btn btn--clear btn--m" href="#cookie-policy">cookie policy</a></li>
+        <li class="legal__item"><button class="btn btn--clear btn--m" type="button" data-panel-open="legal-notice" aria-controls="legal-notice" aria-expanded="false">legal notice</button></li>
+        <li class="legal__item"><button class="btn btn--clear btn--m" type="button" data-panel-open="privacy-policy" aria-controls="privacy-policy" aria-expanded="false">privacy policy</button></li>
+        <li class="legal__item"><button class="btn btn--clear btn--m" type="button" data-panel-open="cookie-policy" aria-controls="cookie-policy" aria-expanded="false">cookie policy</button></li>
       </ul>
       <button class="btn btn--clear btn--m btn--icon" type="button" data-legal-toggle aria-controls="legal-links" aria-expanded="false" aria-label="Abrir legales">
-        <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#more"></use></svg>
+        <svg class="btn__icon nav-bottom__more" aria-hidden="true"><use href="assets/icons.svg#more"></use></svg>
+        <svg class="btn__icon nav-bottom__close" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
       </button>
     </div>
   </footer>
 
+  <!-- M/Panel/Legal · slot izquierdo. Legal notice y privacy policy son el mismo template; solo cambia el texto.
+       Cada texto está en inglés y en español; se ve el que coincide con el lang de <html>.
+       Las marcas [PENDING] / [PENDIENTE] son datos que faltan: no publicar con ellas a la vista. -->
+  <section class="panel" id="legal-notice" data-panel hidden>
+    <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
+      <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+    </button>
+    <div class="panel__body" lang="en">
+      <header class="panel__header">
+        <h2 class="panel__title">Legal notice</h2>
+        <p class="panel__subtitle">Who runs this site and the rules for using it.</p>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Owner</h3>
+            <p class="panel__block-text">Rocío Gómez, self-employed, trading as másmasmenos. NIE (Spanish foreigner ID): [PENDING: NIE]. Address: Barcelona, Spain [PENDING: street and number]. Email: masmasmenos.xyz@gmail.com.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Activity</h3>
+            <p class="panel__block-text">Branding, UX and web design services. Registry data: not applicable (individual).</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Terms of use</h3>
+            <p class="panel__block-text">By browsing this site you accept these conditions. Content is provided to show our work and may change without notice.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Intellectual property</h3>
+            <p class="panel__block-text">Texts, images, logos and designs on this site belong to másmasmenos or their authors. You may not reproduce or reuse them without written permission. Client work is shown with permission.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Liability</h3>
+            <p class="panel__block-text">We try to keep the site accurate and available, but we do not guarantee it. We are not responsible for damages from using it or from external links.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">External links</h3>
+            <p class="panel__block-text">Links to other sites are provided for convenience. We do not control or endorse their content.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Governing law</h3>
+            <p class="panel__block-text">Spanish law applies. Disputes go to the courts of Barcelona, unless the law says otherwise.</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="panel__body" lang="es">
+      <header class="panel__header">
+        <h2 class="panel__title">Aviso legal</h2>
+        <p class="panel__subtitle">Quién gestiona este sitio y las reglas para usarlo.</p>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Titular</h3>
+            <p class="panel__block-text">Rocío Gómez, trabajadora autónoma, con el nombre comercial másmasmenos. NIE: [PENDIENTE: NIE]. Domicilio: Barcelona, España [PENDIENTE: calle y número]. Correo: masmasmenos.xyz@gmail.com.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Actividad</h3>
+            <p class="panel__block-text">Servicios de branding, UX y diseño web. Datos de registro: no aplica (persona física).</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Condiciones de uso</h3>
+            <p class="panel__block-text">Al navegar por este sitio aceptas estas condiciones. El contenido se ofrece para mostrar nuestro trabajo y puede cambiar sin aviso.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Propiedad intelectual</h3>
+            <p class="panel__block-text">Los textos, imágenes, logos y diseños de este sitio pertenecen a másmasmenos o a sus autores. No pueden reproducirse ni reutilizarse sin permiso por escrito. El trabajo de clientes se muestra con su permiso.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Responsabilidad</h3>
+            <p class="panel__block-text">Intentamos que el sitio sea exacto y esté disponible, pero no lo garantizamos. No respondemos por daños derivados de su uso o de enlaces externos.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Enlaces externos</h3>
+            <p class="panel__block-text">Los enlaces a otros sitios son por comodidad. No los controlamos ni respaldamos su contenido.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Ley aplicable</h3>
+            <p class="panel__block-text">Se aplica la ley española. Las disputas se resuelven en los juzgados y tribunales de Barcelona, salvo que la ley disponga otro fuero.</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="privacy-policy" data-panel hidden>
+    <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
+      <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+    </button>
+    <div class="panel__body" lang="en">
+      <header class="panel__header">
+        <h2 class="panel__title">Privacy policy</h2>
+        <p class="panel__subtitle">How we handle the data you send us.</p>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Who is responsible</h3>
+            <p class="panel__block-text">Rocío Gómez (másmasmenos), [PENDING: NIE], Barcelona, Spain [PENDING: street and number], masmasmenos.xyz@gmail.com.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">What for</h3>
+            <p class="panel__block-text">To answer the messages you send through the contact form.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Legal basis</h3>
+            <p class="panel__block-text">Your consent, given when you send the form and accept this policy. You can withdraw it at any time.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Who receives it</h3>
+            <p class="panel__block-text">[PENDING: form service], Google (email) and the site's hosting provider (GitHub). We do not sell your data.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">How long</h3>
+            <p class="panel__block-text">We keep it for up to 12 months after our last contact, or longer if the law requires.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">International transfers</h3>
+            <p class="panel__block-text">Some of these providers are in the US. Transfers use the safeguards the GDPR provides (an adequacy decision or standard contractual clauses).</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Your rights</h3>
+            <p class="panel__block-text">You can access, correct, delete, limit, object to and port your data by writing to masmasmenos.xyz@gmail.com. If you think we mishandle your data, you can complain to the Spanish data protection authority (AEPD, aepd.es).</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="panel__body" lang="es">
+      <header class="panel__header">
+        <h2 class="panel__title">Política de privacidad</h2>
+        <p class="panel__subtitle">Cómo tratamos los datos que nos envías.</p>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Responsable</h3>
+            <p class="panel__block-text">Rocío Gómez (másmasmenos), [PENDIENTE: NIE], Barcelona, España [PENDIENTE: calle y número], masmasmenos.xyz@gmail.com.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Para qué</h3>
+            <p class="panel__block-text">Para responder a los mensajes que envías por el formulario de contacto.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Base legal</h3>
+            <p class="panel__block-text">Tu consentimiento, que das al enviar el formulario y aceptar esta política. Puedes retirarlo cuando quieras.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Quién lo recibe</h3>
+            <p class="panel__block-text">[PENDIENTE: servicio del formulario], Google (correo) y el proveedor de alojamiento del sitio (GitHub). No vendemos tus datos.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Cuánto tiempo</h3>
+            <p class="panel__block-text">Los guardamos hasta 12 meses después del último contacto, o más si la ley lo exige.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Transferencias internacionales</h3>
+            <p class="panel__block-text">Algunos de estos proveedores están en EE. UU. Las transferencias se hacen con las garantías que prevé el RGPD (decisión de adecuación o cláusulas contractuales tipo).</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Tus derechos</h3>
+            <p class="panel__block-text">Puedes acceder a tus datos, rectificarlos, suprimirlos, limitarlos, oponerte a su tratamiento y pedir su portabilidad escribiendo a masmasmenos.xyz@gmail.com. Si crees que no tratamos bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cookies: el título depende de la respuesta (data-consent: new | granted | denied). Los títulos solo están en inglés. -->
+  <section class="panel panel--cookies" id="cookie-policy" data-panel data-consent="new" hidden>
+    <button class="btn btn--dark btn--m btn--icon panel__close" type="button" data-panel-close aria-label="Close">
+      <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+    </button>
+    <div class="panel__body" lang="en">
+      <header class="panel__header" lang="en">
+        <div class="panel__state" data-state="new">
+          <h2 class="panel__title">Cookies: are you ok?</h2>
+          <p class="panel__subtitle">We use google cookies and want to check if it’s ok with you.</p>
+        </div>
+        <div class="panel__state" data-state="granted">
+          <h2 class="panel__title">You’re ok with cookies!</h2>
+          <p class="panel__subtitle">You can still read through the info and change your preferences down below.</p>
+        </div>
+        <div class="panel__state" data-state="denied">
+          <h2 class="panel__title">You preferred not to use cookies.</h2>
+          <p class="panel__subtitle">We understand, you can still read through the info and change your preferences down below.</p>
+        </div>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Cookies &amp; analytics</h3>
+            <p class="panel__block-text">másmasmenos uses Google Analytics to measure visits and improve this site. Analytics runs only if you choose Yes.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">What we store</h3>
+            <p class="panel__block-text">_ga distinguishes visitors and _ga_&lt;ID&gt; maintains session state. Both last up to two years. Your Yes/No choice is saved in this browser until you change it or clear site data.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Your data</h3>
+            <p class="panel__block-text">When Analytics is on, Google may receive information about your visit, including the page URL, IP address and browser data. Event data is kept in our Analytics account for [PENDING: X months, same as in Analytics]. Google may process data outside the EEA, including the US, using the safeguards the law provides.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Your choice</h3>
+            <p class="panel__block-text">You can change it anytime through "cookie policy". Withdrawing consent stops Analytics and removes its cookies from this site. For questions or requests about your data: masmasmenos.xyz@gmail.com.</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="panel__body" lang="es">
+      <header class="panel__header" lang="en">
+        <div class="panel__state" data-state="new">
+          <h2 class="panel__title">Cookies: are you ok?</h2>
+          <p class="panel__subtitle">We use google cookies and want to check if it’s ok with you.</p>
+        </div>
+        <div class="panel__state" data-state="granted">
+          <h2 class="panel__title">You’re ok with cookies!</h2>
+          <p class="panel__subtitle">You can still read through the info and change your preferences down below.</p>
+        </div>
+        <div class="panel__state" data-state="denied">
+          <h2 class="panel__title">You preferred not to use cookies.</h2>
+          <p class="panel__subtitle">We understand, you can still read through the info and change your preferences down below.</p>
+        </div>
+      </header>
+      <div class="panel__scroll-area">
+        <div class="panel__scroll" data-panel-scroll tabindex="0">
+          <div class="panel__block">
+            <h3 class="panel__block-title">Cookies y analítica</h3>
+            <p class="panel__block-text">másmasmenos usa Google Analytics para medir las visitas y mejorar el sitio. La analítica solo funciona si eliges Sí.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Qué guardamos</h3>
+            <p class="panel__block-text">_ga distingue a los visitantes y _ga_&lt;ID&gt; mantiene el estado de la sesión. Ambas duran hasta dos años. Tu elección Sí/No se guarda en este navegador hasta que la cambies o borres los datos del sitio.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Tus datos</h3>
+            <p class="panel__block-text">Con Analytics activado, Google puede recibir información sobre tu visita: la URL de la página, la dirección IP y datos del navegador. Los datos de eventos se conservan en nuestra cuenta de Analytics [PENDIENTE: X meses, igual que en Analytics]. Google puede tratar datos fuera del EEE, incluido EE. UU., con las garantías previstas por la ley.</p>
+          </div>
+          <div class="panel__block">
+            <h3 class="panel__block-title">Tu elección</h3>
+            <p class="panel__block-text">Puedes cambiarla cuando quieras desde "cookie policy". Si retiras el consentimiento, la analítica se detiene y se eliminan sus cookies de este sitio. Para dudas o solicitudes sobre tus datos: masmasmenos.xyz@gmail.com.</p>
+          </div>
+        </div>
+        <div class="panel__fade panel__fade--top" aria-hidden="true"></div>
+        <div class="panel__fade panel__fade--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="panel__footer">
+      <p class="panel__saved" role="status" data-consent-saved></p>
+      <div class="panel__choices">
+        <button class="btn btn--dark btn--l" type="button" data-consent-choice="granted" aria-pressed="false">Yes</button>
+        <button class="btn btn--dark btn--l" type="button" data-consent-choice="denied" aria-pressed="false">No, thanks</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/panel.js" type="module"></script>
   <script src="js/nav.js" type="module"></script>
 </body>
 </html>

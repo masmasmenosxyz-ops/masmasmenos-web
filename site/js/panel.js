@@ -1,0 +1,84 @@
+// Paneles de texto del slot izquierdo: legal notice, privacy policy y cookies. Sin dependencias.
+// Cualquier elemento con data-panel-open="<id del panel>" abre ese panel.
+
+const root = document.documentElement;
+const panels = [...document.querySelectorAll('[data-panel]')];
+const openers = [...document.querySelectorAll('[data-panel-open]')];
+
+/* ---------- Abrir, reemplazar y cerrar ---------- */
+
+// Hay un solo panel por slot: abrir uno reemplaza al que estaba. Con null se cierra.
+function showPanel(panel) {
+  panels.forEach((p) => { p.hidden = p !== panel; });
+  openers.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.panelOpen === panel?.id)));
+  root.toggleAttribute('data-left-panel', Boolean(panel));
+  if (!panel) return;
+  panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
+}
+
+document.addEventListener('click', (e) => {
+  const opener = e.target.closest('[data-panel-open]');
+  if (opener) {
+    showPanel(document.getElementById(opener.dataset.panelOpen));
+    return;
+  }
+  // Con la ✕ o con un clic fuera del panel
+  if (e.target.closest('[data-panel-close]') || !e.target.closest('[data-panel]')) showPanel(null);
+});
+
+/* ---------- Degradados: solo si queda texto por scrollear hacia ese lado ---------- */
+
+function updateFades(scroll) {
+  const area = scroll.parentElement;
+  const hidden = scroll.scrollHeight - scroll.clientHeight;
+  area.toggleAttribute('data-more-above', hidden > 1 && scroll.scrollTop > 1);
+  area.toggleAttribute('data-more-below', hidden > 1 && scroll.scrollTop < hidden - 1);
+}
+
+const resize = new ResizeObserver((entries) => entries.forEach((en) => updateFades(en.target)));
+document.querySelectorAll('[data-panel-scroll]').forEach((s) => {
+  s.addEventListener('scroll', () => updateFades(s), { passive: true });
+  resize.observe(s);
+});
+
+/* ---------- Cookies ---------- */
+
+// Misma clave que la beta, para respetar lo que cada visitante ya eligió.
+const CONSENT_KEY = 'masmasmenos.analytics-consent.v1';
+const SAVED = { granted: '“Yes” Saved.', denied: '“No, thanks” Saved.' };
+const cookies = document.getElementById('cookie-policy');
+
+function readConsent() {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value in SAVED ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderConsent(value) {
+  cookies.dataset.consent = value ?? 'new';
+  cookies.querySelector('[data-consent-saved]').textContent = SAVED[value] ?? '';
+  cookies.querySelectorAll('[data-consent-choice]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.consentChoice === value));
+  });
+}
+
+if (cookies) {
+  let consent = readConsent();
+  renderConsent(consent);
+
+  cookies.querySelectorAll('[data-consent-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.consentChoice;
+      const changed = consent !== null && consent !== value;
+      consent = value;
+      try { localStorage.setItem(CONSENT_KEY, value); } catch { /* sin storage, vale para esta visita */ }
+      renderConsent(value);
+      // Al cambiar la respuesta se ve "Saved." y el panel queda abierto:
+      // cuánto tarda en cerrarse solo está PENDIENTE en CLAUDE.md.
+      if (!changed) showPanel(null);
+    });
+  });
+}

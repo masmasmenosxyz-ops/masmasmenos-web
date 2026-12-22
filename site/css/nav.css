@@ -105,6 +105,12 @@
   pointer-events: auto;
 }
 
+/* Con Legal abierto el ⋮ pasa a ✕, en Default (M/Nav/Bottom, Legal=Open) */
+.nav-bottom__close,
+.nav-bottom[data-open] .nav-bottom__more { display: none; }
+.nav-bottom[data-open] .nav-bottom__close { display: block; }
+.nav-bottom [data-legal-toggle][aria-expanded="true"]:not(:active) { --btn-bg: var(--gray-00); }
+
 .legal {
   display: flex;
   flex-direction: column;
