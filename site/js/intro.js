@@ -1,5 +1,5 @@
 // Entrada de los dos textos del home, el título y "More character…", cada uno en su versión de desktop (en las navs)
-// y la de tablet y mobile (en .home). Arrancan juntos, una vez por carga.
+// y la de tablet y mobile (en .home). Corre una vez por carga: primero el título y, un poco después, el de abajo.
 // Va en el <head> y sin defer: oculta los textos antes del primer pintado. Si este archivo no carga, se ven igual.
 //
 // El texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
@@ -7,9 +7,11 @@
 // Así no cambian el kerning ni los cortes de línea. Al terminar, la capa se borra.
 (() => {
   const TEXTS = '.nav-beta__tagline, .nav-bottom__text, .home__text';
+  const BOTTOM_TEXT = '.nav-bottom__text, .home__text--bottom';
   const SYMBOLS = ['+', '−', '_', '.'];
   const LETTER_SHARE = 1 / 3;        // chance de mostrar una letra de la misma palabra en vez de un signo, si hay alguna que entre (da cerca de 1 de cada 4)
   const START_DELAY = 500;           // ms entre que la página está lista y la primera letra
+  const BOTTOM_OFFSET = 500;         // ms que el texto de abajo arranca después del título
   const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto
   const FIRST_CHANGES = 8;           // signos por los que pasa la primera letra
   const LAST_CHANGES = 1;            // y la última: entre una y otra, la cantidad baja de a poco
@@ -75,6 +77,7 @@
   }
 
   function animate(element) {
+    const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_OFFSET : 0;
     const letters = readLetters(element);
     const layer = document.createElement('span');
     layer.className = 'intro-layer';
@@ -110,7 +113,7 @@
 
     const tick = (time) => {
       start ??= time;
-      const elapsed = time - start;
+      const elapsed = time - start - offset;
       if (elapsed >= DURATION) return finish();
       for (const letter of letters) {
         const local = elapsed - letter.delay;
