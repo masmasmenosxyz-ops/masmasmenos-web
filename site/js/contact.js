@@ -1,6 +1,7 @@
 // Formulario del panel de contacto: validación y estados hasta Send. No guarda lo que se escribe.
 import { closePanel } from './panel.js';
 import { sendMessage } from './contact-transport.js';
+import { fillRing, toSuccess } from './form-motion.js';
 
 const SENT_CLOSE_MS = 3000; // cuánto se ve "Sent" antes de que el panel se cierre solo
 
@@ -15,6 +16,8 @@ const label = form.querySelector('[data-contact-label]');
 const emailError = form.querySelector('[data-contact-email-error]');
 const failure = form.querySelector('[data-contact-failure]');
 const sent = form.querySelector('[data-contact-sent]');
+const fields = form.querySelector('.contact__fields');
+const rings = [...form.querySelectorAll('.ring__fill')];
 
 let state = 'idle';
 let sentTimer = 0;
@@ -41,7 +44,8 @@ function setState(next) {
   failure.innerHTML = next === 'error'
     ? 'Couldn’t send your message.<br><span>Try again, or write to masmasmenos.xyz@gmail.com.</span>' : '';
   sent.innerHTML = next === 'sent'
-    ? '<p><strong>Message sent. Thanks.</strong></p><p>We’ll reply to your email as soon as possible.</p>' : '';
+    ? '<p class="visually-hidden">Success!</p><p class="contact__success" aria-hidden="true">Success!</p><p><strong>Message sent. Thanks.</strong></p><p>We’ll reply to your email as soon as possible.</p>' : '';
+  fields.inert = next === 'sent'; // en Sent quedan solo como caja
   updateSend();
 }
 
@@ -57,13 +61,17 @@ form.addEventListener('submit', async (e) => {
   if (state === 'sending' || state === 'sent' || !complete()) return;
   const data = { email: email.value.trim(), message: message.value.trim() };
   setState('sending');
+  const sending = sendMessage(data);
+  const ring = fillRing(rings, sending);
   try {
-    await sendMessage(data);
+    await Promise.all([sending, ring.full]);
   } catch {
     setState('error');
     return;
   }
   setState('sent');
+  ring.stop();
+  toSuccess(email, sent.querySelector('.contact__success'));
   if (!panel.hidden) closeAfterSent();
 });
 

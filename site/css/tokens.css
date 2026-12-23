@@ -98,6 +98,7 @@
   --time-touch: 200ms;               /* respuestas chicas, y lo que se va */
   --time-move: 400ms;                /* algo que se corre o aparece en el lugar */
   --time-enter: 600ms;               /* lo que entra con calma */
+  --time-fill: 2000ms;               /* el anillo de Sending, de 0 a 100 % (Rocío, 23-dic) */
   --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
   --time-panel: 1000ms;              /* paneles que empujan, con su propia curva: arranca rápido y frena largo (Rocío, 23-dic) */
   --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);

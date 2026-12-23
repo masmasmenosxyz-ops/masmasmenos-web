@@ -1,7 +1,7 @@
 /*
  * M/Panel/Contact: panel de contacto, slot derecho. El mismo en mobile y desktop; cambian solo las medidas.
  * Estados del formulario en data-state: idle, sending, sent, error (los pone contact.js).
- * Sin transiciones: el colapso de los campos y la aparición del mensaje son instantáneos (PENDIENTE).
+ * Lo que se mueve al enviar (el anillo y el texto que pasa a "Success!") está en js/form-motion.js.
  */
 
 .panel--contact {
@@ -12,6 +12,8 @@
   --contact-messages-gap: 41px;
   --contact-links-gap: 30px;
   --contact-bottom: 12px;
+  --contact-drop: calc(var(--field-h) + var(--contact-fields-row-gap)); /* lo que baja el campo de arriba al enviar */
+  --contact-fields-row-gap: 5px;
 
   left: auto;
   right: var(--panel-margin);
@@ -47,26 +49,75 @@
   flex: none;
   text-align: left;
 }
-.contact__fields .field--multi { margin-top: 5px; }
+.contact__fields .field--multi { margin-top: var(--contact-fields-row-gap); }
 
-/* Sent: los dos campos se colapsan en una sola caja del mismo alto */
+/*
+ * Sent: la caja del campo de arriba baja y se mete en la de abajo. Su texto queda quieto donde estaba y se transforma
+ * en "Success!"; el resto del mensaje entra subiendo. Los campos no se reemplazan: son ellos los que quedan como caja.
+ */
+.contact__form { position: relative; }
+.contact__form[data-state="sent"] .field {
+  --field-fg: transparent;
+  opacity: 1;
+  overflow: hidden;
+  cursor: default;
+  transition: color var(--time-touch) var(--ease-base), -webkit-text-fill-color var(--time-touch) var(--ease-base),
+    opacity var(--time-touch) var(--ease-base);
+}
+.contact__form[data-state="sent"] .field:not(.field--multi) {
+  transform: translateY(var(--contact-drop));
+  transition: opacity var(--time-touch) var(--ease-base), transform var(--time-move) var(--ease-base);
+}
+.contact__form[data-state="sent"] .contact__privacy {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--time-touch) var(--ease-base), visibility var(--time-touch);
+}
+
 .contact__sent {
   display: none;
-  height: calc(var(--field-h) + 5px + var(--field-h-multi));
+  position: absolute;
+  inset: var(--contact-drop) 0 auto;
+  height: var(--field-h-multi);
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 0 40px;
-  border-radius: var(--radius-card);
-  background: var(--ink);
   color: var(--gray-01);
   text-align: center;
 }
-.contact__sent p { margin: 0; }
-.contact__sent strong { font: var(--text-body-medium); color: var(--white); }
 .contact__form[data-state="sent"] .contact__sent { display: flex; }
-.contact__form[data-state="sent"] :is(.contact__fields, .contact__privacy) { display: none; }
+.contact__sent p { margin: 0; animation: message-rise var(--time-enter) var(--ease-base) var(--time-touch) backwards; }
+.contact__sent strong { font: var(--text-body-medium); color: var(--white); }
+.contact__sent .contact__success {
+  position: absolute;
+  top: calc(var(--field-py) - var(--contact-drop)); /* donde estaba el texto del email */
+  left: var(--field-px);
+  right: var(--field-px);
+  overflow: hidden;
+  color: var(--white);
+  text-align: left;
+  white-space: pre;
+  animation: none;
+}
+
+/* El anillo de Sending: se llena desde arriba, en sentido horario (js/form-motion.js) */
+.ring { fill: none; stroke-width: 1.25; stroke-linecap: round; }
+.ring__track { stroke: var(--gray-02); }
+.ring__fill {
+  stroke: currentColor;
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 8px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__form[data-state="sent"] :is(.field, .field:not(.field--multi), .contact__privacy) { transition: none; }
+  .contact__sent p { animation: none; }
+  .ring__fill { stroke-dashoffset: 65; } /* quieto, con el arco de Figma */
+}
 
 .contact__send { width: 100%; margin-top: 6px; }
 .contact__send .btn__icon[hidden] { display: none; }
