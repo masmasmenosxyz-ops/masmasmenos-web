@@ -155,6 +155,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos.
 * Home beta, "Coming soon": desde 768 px va solo en la pieza del medio; en mobile, siempre.
 * Home beta, label del tipo de proyecto: en desktop aparece al hacer hover; en mobile está siempre visible.
+* Home beta, label que sigue al cursor (desde 1024 px y solo con mouse; referencia: https://annnimate.com/animations/custom-cursor): la label va centrada arriba del cursor, a 3 px de la punta, y lo sigue con retraso (0,53 s hasta alcanzarlo, frenando al final). Se inclina hacia el lado del movimiento según cuánto viene atrasada (1° cada 10 px, hasta 12°). Al entrar en una pieza crece desde cero en 0,35 s y se pasa un poco del tamaño final; al salir se achica en 0,18 s. Al pasar de una pieza a otra arranca otra vez desde cero con el texto nuevo. El cursor del sistema se sigue viendo. Va por debajo de las navs y los paneles. Con `prefers-reduced-motion` acompaña al cursor sin retraso, inclinación ni crecimiento. De 768 a 1023 px y en mobile, la label queda fija en la esquina.
 * Home beta, desktop con los dos paneles abiertos: no se ven ni el label ni "Coming soon". Con uno solo se mantienen.
 * Home beta, cambio de fotos: cada pieza cambia por su cuenta, a destiempo. Desde 768 px, cada foto dura un tiempo al azar, entre 3 y 6 segundos, con más tiempos cortos y largos que intermedios para que se note la diferencia, y se busca que haya al menos 1 segundo entre el cambio de una pieza y el de otra. Al cargar, una pieza al azar cambia a los 2 segundos. En mobile, siempre 4 segundos. Con un clic cambia solo esa pieza. No cambian con hover. Por ahora las tres fotos que hay pasan por todas las piezas, evitando repetir; con solo tres, seguido hay dos iguales a la vista. Orden final: PENDIENTE.
 * Home beta, animación del cambio de fotos (sale de `Transición fotos.html`, de Rocío): un mosaico de celdas con signos (+ − . _) y letras de "MÁS MÁS MENOS" cubre la foto, de celdas chicas a grandes (5 a 28 px). A mitad pasa a los colores de la foto nueva con un barrido irregular, vuelve a celdas chicas y se deshace. Dura 0,92 s. Los colores de las celdas salen de las fotos. Con `prefers-reduced-motion` la foto cambia sin animación.
@@ -179,7 +180,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
 * Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
-* Piezas del home: duración y easing del hover, texto alternativo de cada imagen y textos reales de los labels ("MEM Branding" es provisorio).
+* Piezas del home: texto alternativo de cada imagen y textos reales de los labels ("MEM Branding" es provisorio).
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
