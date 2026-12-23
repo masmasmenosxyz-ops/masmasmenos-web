@@ -331,7 +331,36 @@ function rename(slot) {
   slot.run.renamed = true;
   if (!slot.label || !names.length) return;
   slot.name = nextIn(names, slot.name, slots.filter((other) => other !== slot && isVisible(other)).map(({ name }) => name));
-  slot.label.textContent = names[slot.name];
+  crossfade(slot.label, names[slot.name]);
+}
+
+// El nombre viejo se va mientras entra el nuevo, y el pill acompaña el largo sin mover el borde derecho.
+// Los tiempos están en home.css.
+function crossfade(label, name) {
+  const before = label.textContent;
+  const from = label.getBoundingClientRect().width;
+  const next = document.createElement('span');
+  next.textContent = name;
+  label.replaceChildren(next);
+  if (reduced.matches || !from || before === name) return; // oculto o sin animación: cambia directo
+
+  const to = label.getBoundingClientRect().width;
+  const old = document.createElement('span');
+  old.textContent = before;
+  old.className = 'name-out';
+  old.setAttribute('aria-hidden', 'true');
+  next.className = 'name-in';
+  label.append(old);
+  label.style.width = `${from}px`;
+  label.getBoundingClientRect(); // para que el ancho arranque desde el anterior
+  label.style.width = `${to}px`;
+  const end = () => {
+    old.remove();
+    next.className = '';
+    label.style.width = '';
+  };
+  old.addEventListener('animationend', end);
+  old.addEventListener('animationcancel', end); // si se oculta a mitad de camino
 }
 
 function finish(slot) {
