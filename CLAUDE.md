@@ -147,7 +147,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: "Coming soon" mientras sigue al cursor, que usa un ease-out, porque la curva se reinicia con cada movimiento del mouse.
 * Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos. Los cambios de signos y letras van por pasos, sin curva.
-* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move` y `--time-enter`. No usar otras curvas ni tiempos sin que Rocío los apruebe.
+* Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
+* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
 * Con `prefers-reduced-motion` no se anima nada.
 
 ## Definido
@@ -183,8 +184,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Entrada de los textos, cuándo corre: una sola vez por carga, con las fuentes listas; no se repite al redimensionar ni al abrir paneles, y no tiene hover. Con `prefers-reduced-motion`, o si el JS falla, los textos se ven directo. No se mueven ni cambian sus cortes de línea, y los lectores de pantalla los leen enteros desde el inicio.
 * Texto de abajo con la lista de legales abierta (⋮), en mobile: se oculta y vuelve al cerrarla. Animación: PENDIENTE.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
-* Nav de abajo, botón de Legal: el + gira hasta quedar en cruz al abrir la lista y vuelve al cerrarla, en 0,2 s con la curva base.
-* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 0,4 s con la curva base. Al salir vuelve con la misma curva y duración, después de 80 ms. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
+* Nav de abajo, botón de Legal: el + gira hasta quedar en cruz al abrir la lista y vuelve al cerrarla, en 0,2 s con la curva base. Arranca 0,2 s después del clic; la lista aparece en el momento.
+* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 0,4 s con la curva base. Al salir espera 0,2 s y vuelve con la misma curva y duración, así al pasar de un botón a otro el anterior tarda en volver. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
 * Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
