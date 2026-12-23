@@ -23,6 +23,7 @@ const CHAR_INDEX = CHARS.map((ch) => GLYPHS.indexOf(ch));
 
 const GROW = SIZES.length * STEP;
 const TOTAL = 2 * GROW + EXIT;
+const RENAME = TOTAL / 2;               // ms en que cambia el nombre del label: a mitad de la animación
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,7 +38,7 @@ const slots = [...(trio?.querySelectorAll('.home-slot') ?? [])].map((el, index) 
   name: index,    // y número de nombre en el label
   timer: 0,       // próximo cambio
   nextAt: 0,      // y en qué momento es
-  run: null,      // cambio en curso: { from, to, t0, swapped, grid, raf }
+  run: null,      // cambio en curso: { from, to, t0, swapped, renamed, grid, raf }
 }));
 const photos = slots.map(({ media }) => ({ img: media?.querySelector(':scope > img') }));
 const names = (trio?.dataset.labels ?? '').split('|').map((name) => name.trim()).filter(Boolean);
@@ -318,7 +319,7 @@ function isVisible({ media }) {
   return media.clientWidth > 0 && media.clientHeight > 0;
 }
 
-// Cada foto viaja con su alt. El label cambia después, en finish()
+// Cada foto viaja con su alt. El label cambia un poco después, en rename()
 function swap(slot) {
   const { to } = slot.run;
   slot.imgs[slot.current].replaceWith(slot.imgs[to]);
@@ -326,15 +327,19 @@ function swap(slot) {
   slot.run.swapped = true;
 }
 
+function rename(slot) {
+  slot.run.renamed = true;
+  if (!slot.label || !names.length) return;
+  slot.name = nextIn(names, slot.name, slots.filter((other) => other !== slot && isVisible(other)).map(({ name }) => name));
+  slot.label.textContent = names[slot.name];
+}
+
 function finish(slot) {
   cancelAnimationFrame(slot.run.raf);
   if (!slot.run.swapped) swap(slot);
+  if (!slot.run.renamed) rename(slot);
   slot.canvas.hidden = true;
   slot.run = null;
-  if (slot.label && names.length) {
-    slot.name = nextIn(names, slot.name, slots.filter((other) => other !== slot && isVisible(other)).map(({ name }) => name));
-    slot.label.textContent = names[slot.name];
-  }
   schedule(slot);
   whenIdle(prepare);
 }
@@ -345,6 +350,7 @@ function frame(slot, now) {
   if (age >= TOTAL) { finish(slot); return; }
   // A mitad de camino el mosaico tapa toda la pieza: ahí se cambia la foto de abajo
   if (!run.swapped && age >= GROW) swap(slot);
+  if (!run.renamed && age >= RENAME) rename(slot);
   draw(slot, age, now);
   run.raf = requestAnimationFrame((t) => frame(slot, t));
 }
@@ -353,7 +359,7 @@ function change(slot) {
   clearTimeout(slot.timer);
   if (!isVisible(slot)) { schedule(slot); return; }
   const { media, canvas } = slot;
-  slot.run = { from: slot.current, to: nextFor(slot), t0: performance.now(), swapped: false };
+  slot.run = { from: slot.current, to: nextFor(slot), t0: performance.now(), swapped: false, renamed: false };
   changeWord(); // una palabra del texto de abajo cambia con la foto
   if (reduced.matches) { finish(slot); return; } // cambia sin animación
   const { clientWidth: w, clientHeight: h } = media;
