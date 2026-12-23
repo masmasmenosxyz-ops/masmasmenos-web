@@ -82,6 +82,20 @@
   .home-slot:hover .home-slot__label { visibility: visible; }
 }
 
+/* En desktop con mouse la label sigue al cursor (js/cursor-label.js) y la fija no se ve. Va por debajo de las navs y los paneles. */
+html[data-cursor-label] .home-slot .home-slot__label { visibility: hidden; }
+.cursor-label {
+  --pill-h: 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+.cursor-label[hidden] { display: none; }
+
 /*
  * Tablet y mobile (frames 1575:3347 y 1453:17078): los textos van a la izquierda, arriba y abajo de las piezas.
  * Las piezas siguen centradas en el viewport. Si falta alto, primero se achica el aire entre texto y pieza y después la pieza.
