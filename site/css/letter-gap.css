@@ -1,0 +1,14 @@
+/* Hover de los botones grandes con texto: las letras se abren alrededor del mouse (Figma 1596:11921). Lo mueve js/letter-gap.js */
+:root { --letter-gap: 9px; } /* el espacio de "Insta   gram" en Figma */
+
+.letter-gap { position: relative; display: inline-block; white-space: pre; }
+.letter-gap__letter {
+  display: inline-block;
+  transition: transform var(--time-touch) var(--ease-base);
+}
+/* La mitad para cada lado: el texto sigue centrado en el botón */
+.letter-gap__letter[data-side="left"] { transform: translateX(calc(var(--letter-gap) / -2)); }
+.letter-gap__letter[data-side="right"] { transform: translateX(calc(var(--letter-gap) / 2)); }
+@media (prefers-reduced-motion: reduce) {
+  .letter-gap__letter { transition: none; }
+}
