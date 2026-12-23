@@ -140,6 +140,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
+* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 200 ms con Easy Ease (`cubic-bezier(0.33, 0, 0.67, 1)`) y vuelve igual al salir. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
 * Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
