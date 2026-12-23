@@ -1,11 +1,13 @@
 // Logo de la nav: cada palabra de "MasMásMenos" puede verse como palabra o como signo (+ + −), los 8 estados de
 // Logo-Desktop en Figma (621:9896).
-//   Mobile: con cada cambio de foto pasa por 3 estados al azar, seguidos, y se queda en el último. Lo llama photos.js.
+//   Mobile: cambia todo el tiempo, por su cuenta y sin relación con las fotos. Queda fijo 3 s y pasa por entre 1 y 3 estados
+//   al azar, seguidos.
 //   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, vuelve a "MasMásMenos".
 // De un estado a otro, cada letra pasa por signos y otras letras del logo antes de quedar, de izquierda a derecha.
 // Las líneas del signo entran cuando las letras ya se fueron, y salen antes de que lleguen. Sin dependencias.
 
-const STEPS_MOBILE = 3;
+const STEPS_MAX = 3;        // mobile: cada cambio pasa por entre 1 y 3 estados
+const WAIT = 3000;          // ms que queda fijo en mobile entre un cambio y el siguiente
 const SPIN = 0.6;           // parte del paso que cada letra pasa cambiando; el resto es el desfase entre la primera y la última
 const CHANGE = 40;          // ms que dura cada signo o letra
 const LETTER_SHARE = 1 / 3; // chance de mostrar otra letra del logo en vez de un signo
@@ -30,9 +32,10 @@ const root = document.documentElement;
 const time = (token) => parseFloat(getComputedStyle(root).getPropertyValue(token));
 const MOVE = time('--time-move');          // ms que dura el paso de un estado a otro
 const HOLD_DESKTOP = time('--time-enter'); // ms que cada estado queda quieto, para que se llegue a leer
-const HOLD_MOBILE = time('--time-touch');  // y en mobile, donde los tres pasan seguidos
+const HOLD_MOBILE = time('--time-touch');  // y en mobile, donde pasan seguidos
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 767.98px)');
 const mobileNav = matchMedia('(max-width: 1023.98px)');
 const withMouse = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
 
@@ -62,6 +65,7 @@ let hovering = false;
 let seen = [];      // los últimos que pasaron, para no repetir enseguida
 let timer = 0;
 let frame = 0;
+let wait = 0;       // próximo cambio en mobile
 
 /* ---------- Dibujo ---------- */
 
@@ -159,19 +163,28 @@ function next() {
   if (hovering || left) {
     if (left) left--;
     const to = pick(STATES.filter((option) => !same(option, state) && !seen.some((old) => same(old, option))));
-    seen = [...seen, to].slice(1 - STEPS_MOBILE);
+    seen = [...seen, to].slice(-2);
     go(to);
   } else if (withMouse.matches && !same(state, rest())) {
     go(rest());
+  } else {
+    schedule();
   }
 }
 
 const isIdle = () => !timer && !frame;
 
-export function playLogo() {
-  if (!parts.length || reduced.matches || !link.getClientRects().length || getComputedStyle(link).visibility === 'hidden') return;
-  left = STEPS_MOBILE;
-  if (isIdle()) next();
+// Con un panel abierto la nav no se ve: ese cambio se saltea
+const isShown = () => link.getClientRects().length > 0 && getComputedStyle(link).visibility !== 'hidden';
+
+function schedule() {
+  clearTimeout(wait);
+  if (!mobile.matches || reduced.matches || document.hidden) return;
+  wait = setTimeout(() => {
+    if (!isShown()) { schedule(); return; }
+    left = 1 + Math.floor(Math.random() * STEPS_MAX);
+    next();
+  }, WAIT);
 }
 
 function reset() {
@@ -181,6 +194,7 @@ function reset() {
   hovering = false;
   state = rest();
   draw(state, state, 1, 0);
+  schedule();
 }
 
 if (parts.length) {
@@ -194,6 +208,8 @@ if (parts.length) {
     // Si está quieto entre un paso y otro, vuelve en el momento
     if (timer && !frame) { clearTimeout(timer); next(); }
   });
-  mobileNav.addEventListener('change', reset);
-  reduced.addEventListener('change', reset);
+  [mobile, mobileNav, reduced].forEach((query) => query.addEventListener('change', reset));
+  // Con la pestaña oculta no se anima; si estaba a mitad de un cambio, al volver lo termina
+  document.addEventListener('visibilitychange', () => { if (isIdle()) schedule(); });
+  schedule();
 }
