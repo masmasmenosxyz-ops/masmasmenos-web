@@ -69,7 +69,7 @@
   position: absolute;
   right: 10px;
   bottom: 10px;
-  animation: label-in 600ms cubic-bezier(0.33, 1, 0.68, 1) backwards; /* ease-out */
+  animation: label-in var(--time-enter) var(--ease-base) backwards;
 }
 @keyframes label-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -98,8 +98,8 @@
  * se achica y vuelve a crecer con los mismos tiempos. Va por debajo de las navs y los paneles.
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .home-slot__soon { transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-  html[data-cursor-soon] .home-slot__soon { transform: scale(0); transition: transform 180ms ease-in-out; }
+  .home-slot__soon { transition: transform var(--time-move) var(--ease-base); }
+  html[data-cursor-soon] .home-slot__soon { transform: scale(0); transition: transform var(--time-touch) var(--ease-base); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-slot__soon, html[data-cursor-soon] .home-slot__soon { transition: none; }

@@ -1,23 +1,37 @@
 // "Coming soon" que sigue al cursor sobre las piezas del home, solo en desktop con mouse. Sin dependencias.
-// Reproduce el movimiento de annnimate.com/animations/custom-cursor; los valores están medidos
-// cuadro por cuadro sobre el video de referencia que pasó Rocío:
+// Sale de annnimate.com/animations/custom-cursor, con los tiempos y la curva del sitio (css/tokens.css):
 //   - va centrado arriba del cursor y lo sigue con retraso;
 //   - se inclina según lo atrasado que viene, hacia el lado del movimiento;
-//   - al entrar en las piezas crece desde cero y se pasa un poco del tamaño final; al salir se achica.
+//   - al entrar en las piezas crece desde cero; al salir se achica.
 // Mientras el cursor está fuera de las piezas, "Coming soon" queda fijo en la del medio (home.css).
 
-const FOLLOW = 530;      // ms que tarda en alcanzar al cursor quieto
-const ENTER = 350;       // ms de la entrada
-const EXIT = 180;        // ms de la salida
+const root = document.documentElement;
+const token = (name) => getComputedStyle(root).getPropertyValue(name);
+
+const FOLLOW = parseFloat(token('--time-enter')); // ms que tarda en alcanzar al cursor quieto
+const ENTER = parseFloat(token('--time-move'));   // ms de la entrada
+const EXIT = parseFloat(token('--time-touch'));   // ms de la salida
 const TILT = 0.1;        // grados por cada px de retraso horizontal
 const TILT_MAX = 12;     // grados: tope para los movimientos muy bruscos
 const GAP = 3;           // px entre la punta del cursor y el texto
 
+// El seguimiento no usa la curva base: se reinicia con cada movimiento del mouse y, si arrancara suave, quedaría atrás.
 const easeFollow = (p) => 1 - (1 - p) ** 5;
-const easeEnter = (p) => 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2;
-const easeExit = (p) => (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2);
 
-const root = document.documentElement;
+// La curva base del CSS, evaluada acá: busca por bisección el punto de la curva que cae en el tiempo p
+const [x1, y1, x2, y2] = token('--ease-base').match(/-?[\d.]+/g).map(Number);
+const bezier = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+function easeBase(p) {
+  if (p <= 0 || p >= 1) return p;
+  let low = 0;
+  let high = 1;
+  for (let i = 0; i < 20; i++) {
+    const t = (low + high) / 2;
+    if (bezier(x1, x2, t) < p) low = t; else high = t;
+  }
+  return bezier(y1, y2, (low + high) / 2);
+}
+
 const desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const trio = document.querySelector('.home__trio');
@@ -46,7 +60,7 @@ function render(now) {
   follow.y = follow.from.y + (follow.to.y - follow.from.y) * e;
 
   const s = progress(now, scale.t0, scale.to ? ENTER : EXIT);
-  scale.value = scale.from + (scale.to - scale.from) * (scale.to ? easeEnter(s) : easeExit(s));
+  scale.value = scale.from + (scale.to - scale.from) * easeBase(s);
 
   const tilt = Math.max(-TILT_MAX, Math.min(TILT_MAX, (follow.to.x - follow.x) * TILT));
   // Medio ancho redondeado: quieto, el texto cae en píxeles enteros y queda nítido

@@ -92,4 +92,11 @@
   --panel-margin: 6px;               /* separación con el borde del viewport */
   --panel-w: 352px;
   --panel-strip: 44px;               /* mobile: franja de contenido que queda a la vista */
+
+  /* Animaciones: tiempos y curva aprobados por Rocío (23-dic). La curva es la del "Coming soon" animado en Figma (1590:11895). */
+  --ease-base: cubic-bezier(0.42, 0, 0, 1);
+  --time-touch: 200ms;               /* respuestas chicas, y lo que se va */
+  --time-move: 400ms;                /* algo que se corre o aparece en el lugar */
+  --time-enter: 600ms;               /* lo que entra con calma */
+  /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
 }
