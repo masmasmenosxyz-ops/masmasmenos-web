@@ -82,7 +82,7 @@
         <figcaption class="pill home-slot__label">MEM</figcaption>
       </figure>
     </div>
-    <p class="home__text home__text--bottom"><span>More <em>character,</em><br>Más <em>engagement,</em><br>Less <em>drama.</em></span></p>
+    <p class="home__text home__text--bottom"><span>More <em><span data-word>character</span>,</em><br>Más <em><span data-word>engagement</span>,</em><br>Less <em><span data-word>drama</span>.</em></span></p>
   </main>
 
   <!-- M/Nav/Bottom -->
@@ -98,8 +98,9 @@
         <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#more"></use></svg>
       </button>
     </div>
-    <!-- La rotación de palabras todavía no está -->
-    <p class="nav-bottom__text">More <em>character</em>, Más <em>engagement</em>, Less <em>drama</em>.</p>
+    <!-- Con cada cambio de foto cambia una palabra gris (js/bottom-words.js). data-words son las que rotan con la que está escrita,
+         también en la versión de tablet y mobile, que está en .home. -->
+    <p class="nav-bottom__text">More <em data-word data-words="soul | guts | edge | charm">character</em>, Más <em data-word data-words="impact | clarity | connection | momentum">engagement</em>, Less <em data-word data-words="noise | fluff | jargon | beige">drama</em>.</p>
   </footer>
 
   <!-- M/Panel/Legal · slot izquierdo. Legal notice y privacy policy son el mismo template; solo cambia el texto.

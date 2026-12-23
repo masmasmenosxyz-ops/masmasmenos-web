@@ -50,6 +50,10 @@
 .home__text { display: none; }
 .home__text em { font-style: normal; color: var(--gray-03); }
 
+/* Una letra de la palabra gris que se está reescribiendo (js/bottom-words.js): el signo va centrado en su lugar */
+.word-cell { display: inline-block; white-space: pre; }
+.word-cell > span { display: inline-block; position: relative; left: 50%; transform: translateX(-50%); }
+
 /* Propiedad "Coming soon": la pieza que incluye este elemento lo muestra */
 .home-slot__soon {
   position: absolute;
