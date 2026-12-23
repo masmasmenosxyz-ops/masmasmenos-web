@@ -345,9 +345,9 @@ function crossfade(label, name) {
   const to = label.getBoundingClientRect().width;
   const old = document.createElement('span');
   old.textContent = before;
-  old.className = 'is-leaving';
+  old.className = 'name-out';
   old.setAttribute('aria-hidden', 'true');
-  next.className = 'is-entering';
+  next.className = 'name-in';
   label.append(old);
   label.style.width = `${from}px`;
   label.getBoundingClientRect(); // para que el ancho arranque desde el anterior
