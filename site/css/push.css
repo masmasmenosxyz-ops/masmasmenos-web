@@ -110,7 +110,7 @@ html[data-right-panel] { --open-right: 1; }
 
 /*
  * Con los dos paneles, las piezas pasan de su proporción a tres tiras verticales de 471px, recortadas al centro (frame 1571:3261).
- * Van centradas en el alto; en ventanas bajas empiezan debajo del logo vertical, a 250px, y se acortan.
+ * Van siempre centradas en el alto: en ventanas bajas se acortan igual arriba y abajo, para no tocar el logo vertical (250px).
  */
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .nav-beta__logo { --logo-x: 12px; --logo-y: 30.8px; --logo-grow: 0.3756; /* de 135px a 185.7px */ }
@@ -119,14 +119,12 @@ html[data-right-panel] { --open-right: 1; }
     grid-template-columns: minmax(0, 1fr); /* los textos ocultos no ensanchan la columna del medio */
     --slot-gap: calc(var(--media-gap) - var(--turn) * 2px);
     --slot-h: min(var(--slot-max-h), (100vw - var(--area-left) - var(--area-right) - 4 * var(--slot-gap)) / 3 * 5 / 4);
-    --strip-top: max(250px, (100dvh - min(471px, 100dvh - 2 * var(--home-nav))) / 2);
-    --strip-h: min(471px, 100dvh - 2 * var(--home-nav), 100dvh - var(--strip-top) - var(--panel-margin));
+    --strip-h: clamp(0px, 100dvh - 2 * 250px, 471px);
   }
   .home__trio {
     gap: var(--slot-gap);
     padding: 0 var(--slot-gap);
     max-width: calc(3 * var(--slot-max-h) * 4 / 5 + 4 * var(--slot-gap) + var(--turn) * 100vw);
-    transform: translateY(calc(var(--turn) * (var(--strip-top) - (100dvh - var(--strip-h)) / 2)));
   }
   .home-slot { aspect-ratio: auto; height: calc((1 - var(--turn)) * var(--slot-h) + var(--turn) * var(--strip-h)); }
   :is(.home__text, .home-slot__soon) { opacity: var(--shown); }
@@ -165,24 +163,19 @@ html[data-right-panel] { --open-right: 1; }
 
   /*
    * La pieza se corre con el contenido hasta que queda a la vista una tira de 31px, a 6px del borde.
-   * Arranca donde termina el logo vertical, a 204px, o centrada si es más baja.
+   * Queda centrada en el alto. Si toca el logo vertical, que termina a 204px, se recorta igual arriba y abajo.
    */
   .home {
     --slot-w: calc(var(--slot-h) * 4 / 5);
     --slot-cut: calc(var(--slot-w) - 31px);
-    --text-gap-top: clamp(var(--home-gap-min), var(--home-gap), 24px);
-    --text-gap-bottom: clamp(var(--home-gap-min), var(--home-gap), 20px);
-    --slot-top: calc((100dvh - var(--slot-h) + var(--text-gap-top) - var(--text-gap-bottom)) / 2);
-    --strip-top: max(204px, (100dvh - var(--slot-h)) / 2);
+    --strip-cut: calc(var(--turn) * max(0px, 204px - (100dvh - var(--slot-h)) / 2));
   }
   .home-slot {
-    transform: translate(
-      calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut)),
-      calc(var(--turn) * (var(--strip-top) - var(--slot-top))));
+    transform: translateX(calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut)));
     clip-path: inset(
-      0
+      var(--strip-cut)
       calc(max(0, var(--side)) * var(--slot-cut))
-      calc(var(--turn) * max(0px, var(--strip-top) + var(--slot-h) + var(--panel-margin) - 100dvh))
+      var(--strip-cut)
       calc(max(0, -1 * var(--side)) * var(--slot-cut))
       round var(--radius-card));
   }
