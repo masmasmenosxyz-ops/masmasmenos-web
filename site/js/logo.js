@@ -2,20 +2,35 @@
 // Logo-Desktop en Figma (621:9896).
 //   Mobile: con cada cambio de foto pasa por 3 estados al azar, seguidos, y se queda en el último. Lo llama photos.js.
 //   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, vuelve a "MasMásMenos".
-// De un estado a otro, un frente recorre cada palabra de izquierda a derecha: detrás va quedando lo nuevo, adelante lo viejo.
-// Así el signo se dibuja mientras la palabra se borra, y al revés. Sin dependencias.
+// De un estado a otro, cada letra pasa por signos y otras letras del logo antes de quedar, de izquierda a derecha.
+// Las líneas del signo entran cuando las letras ya se fueron, y salen antes de que lleguen. Sin dependencias.
 
 const STEPS_MOBILE = 3;
+const SPIN = 0.6;           // parte del paso que cada letra pasa cambiando; el resto es el desfase entre la primera y la última
+const CHANGE = 40;          // ms que dura cada signo o letra
+const LETTER_SHARE = 1 / 3; // chance de mostrar otra letra del logo en vez de un signo
+const LETTER_MAX = 18;      // ancho máximo de esas letras: la M pisaría a la de al lado
+
+// Medidas de los estados en Figma: cuánto ocupa cada parte según lo que viene después
 const SIGN_WIDTH = 50;
-// Posición de cada parte según la anterior: medidas de los estados en Figma
+const STEM = { y: 0.45, height: 21.9 };
 const AFTER_WORD = { word: 51.742, sign: 52.5 };
 const AFTER_SIGN = { word: 52, sign: 52 };
 const MINUS_AFTER_SIGN = 50; // el − va pegado al + de antes
 
+// + − _ . con el grosor del logo, en una caja de 9 de ancho
+const SYMBOLS = [
+  'M0 12.5h9v2.4h-9zM3.3 9.2h2.4v9h-2.4z',
+  'M0 12.5h9v2.4h-9z',
+  'M0 19.3h9v2.4h-9z',
+  'M3 18.7h3v3h-3z',
+].map((d) => ({ d, center: 4.5 }));
+
 const root = document.documentElement;
 const time = (token) => parseFloat(getComputedStyle(root).getPropertyValue(token));
-const MOVE = time('--time-move');   // ms que dura el paso de un estado a otro
-const EVERY = time('--time-enter'); // ms entre que empieza un paso y el siguiente
+const MOVE = time('--time-move');          // ms que dura el paso de un estado a otro
+const HOLD_DESKTOP = time('--time-enter'); // ms que cada estado queda quieto, para que se llegue a leer
+const HOLD_MOBILE = time('--time-touch');  // y en mobile, donde los tres pasan seguidos
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = matchMedia('(max-width: 1023.98px)');
@@ -25,21 +40,26 @@ const link = document.querySelector('.nav-beta__logo');
 const parts = [...(link?.querySelectorAll('.logo__part') ?? [])].map((el) => {
   const letters = [...el.querySelectorAll('.logo__word path')].map((path) => {
     const { x, width } = path.getBBox();
-    return { path, center: x + width / 2, end: x + width };
+    const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'path'); // lo que se ve mientras cambia
+    glyph.style.visibility = 'hidden';
+    el.append(glyph);
+    return { path, glyph, d: path.getAttribute('d'), center: x + width / 2, width, step: -1 };
   });
   const [bar, stem] = el.querySelectorAll('.logo__sign rect');
-  return { el, letters, bar, stem, word: el.querySelector('.logo__word'), sign: el.querySelector('.logo__sign'), width: letters.at(-1).end };
+  return { el, letters, bar, stem, word: el.querySelector('.logo__word'), sign: el.querySelector('.logo__sign') };
 });
+const pool = parts.flatMap(({ letters }) => letters.filter(({ width }) => width < LETTER_MAX));
 
 // Un estado son tres valores: true si esa parte se ve como signo
 const STATES = Array.from({ length: 8 }, (_, n) => [4, 2, 1].map((bit) => Boolean(n & bit)));
 const same = (a, b) => a.every((sign, i) => sign === b[i]);
+const pick = (options) => options[Math.floor(Math.random() * options.length)];
 const rest = () => [mobileNav.matches, false, false];
 
 let state = rest(); // el que se ve o, a mitad de un paso, al que va
 let left = 0;       // pasos que faltan en mobile
 let hovering = false;
-let seen = [];      // estados que ya pasaron en esta tanda
+let seen = [];      // los últimos que pasaron, para no repetir enseguida
 let timer = 0;
 let frame = 0;
 
@@ -66,27 +86,53 @@ function positions([first, second, third]) {
   return [0, b, b + c];
 }
 
-function draw(from, to, progress) {
+// "inherit" y no "visible", para que se oculte con la nav cuando hay paneles abiertos
+const show = (element, visible) => { element.style.visibility = visible ? 'inherit' : 'hidden'; };
+
+// El signo se ve de start a end, de 0 a 1. El palo del + crece desde el centro cuando la línea ya pasó por ahí.
+function drawSign({ bar, stem }, start, end) {
+  bar.setAttribute('x', start * SIGN_WIDTH);
+  bar.setAttribute('width', (end - start) * SIGN_WIDTH);
+  if (!stem) return;
+  const size = Math.max(0, Math.min(1, end * 2 - 1, 1 - start * 2));
+  stem.setAttribute('height', STEM.height * size);
+  stem.setAttribute('y', STEM.y + (STEM.height * (1 - size)) / 2);
+}
+
+function draw(from, to, share, now) {
   const before = positions(from);
   const after = positions(to);
-  parts.forEach(({ el, letters, bar, stem, word, sign, width }, i) => {
-    el.style.transform = `translateX(${before[i] + (after[i] - before[i]) * progress}px)`;
-    word.style.visibility = sign.style.visibility = 'visible';
-    // Lo que se ve de signo va de start a end, de 0 a 1; el resto es palabra
-    const [start, end] = from[i] === to[i] ? [0, Number(to[i])] : to[i] ? [0, progress] : [progress, 1];
-    bar.setAttribute('x', start * SIGN_WIDTH);
-    bar.setAttribute('width', (end - start) * SIGN_WIDTH);
-    letters.forEach(({ path, center }) => {
-      const at = center / width;
-      path.style.visibility = at >= start && at < end ? 'hidden' : 'visible';
+  const moved = ease(share);
+  parts.forEach((part, i) => {
+    part.el.style.transform = `translateX(${before[i] + (after[i] - before[i]) * moved}px)`;
+    // Pisan los valores en reposo de nav.css: desde acá, lo que se ve lo decide cada letra y cada línea
+    show(part.word, true);
+    show(part.sign, true);
+    const changing = from[i] !== to[i] && share < 1;
+    const leaving = changing && from[i] ? Math.min(1, share / (1 - SPIN)) : 0; // hasta dónde se borró el signo viejo
+    if (!changing) drawSign(part, 0, Number(to[i]));
+    else if (to[i]) drawSign(part, 0, Math.max(0, (share - SPIN) / (1 - SPIN)));
+    else drawSign(part, leaving, 1);
+
+    part.letters.forEach((letter, n) => {
+      if (!changing) {
+        show(letter.glyph, false);
+        show(letter.path, !to[i]);
+        return;
+      }
+      const start = (n / part.letters.length) * (1 - SPIN);
+      const done = share >= start + SPIN;
+      const free = !from[i] || letter.center > SIGN_WIDTH || letter.center <= leaving * SIGN_WIDTH;
+      const spinning = share >= start && !done && free;
+      show(letter.glyph, spinning);
+      show(letter.path, !spinning && (done ? !to[i] : !from[i]));
+      const step = Math.floor(now / CHANGE);
+      if (!spinning || letter.step === step) return;
+      letter.step = step;
+      const { d, center } = pick(Math.random() < LETTER_SHARE ? pool : SYMBOLS);
+      letter.glyph.setAttribute('d', d);
+      letter.glyph.setAttribute('transform', `translate(${letter.center - center} 0)`);
     });
-    // El palo del + crece desde el centro cuando el frente ya pasó por ahí, y se va antes de que vuelva a pasar
-    if (stem) {
-      const grown = Math.max(0, Math.min(1, to[i] ? end * 2 - 1 : 1 - start * 2));
-      const size = from[i] === to[i] ? Number(to[i]) : grown;
-      stem.setAttribute('height', 21.9 * size);
-      stem.setAttribute('y', 0.45 + (21.9 * (1 - size)) / 2);
-    }
   });
 }
 
@@ -99,9 +145,11 @@ function go(to) {
   const tick = (now) => {
     start ??= now;
     const share = Math.min(1, (now - start) / MOVE);
-    draw(from, to, ease(share));
-    frame = share < 1 ? requestAnimationFrame(tick) : 0;
-    if (!frame) timer = setTimeout(next, hovering || left ? EVERY - MOVE : 0);
+    draw(from, to, share, now);
+    if (share < 1) { frame = requestAnimationFrame(tick); return; }
+    frame = 0;
+    const hold = hovering ? HOLD_DESKTOP : left ? HOLD_MOBILE : 0;
+    timer = setTimeout(next, hold);
   };
   frame = requestAnimationFrame(tick);
 }
@@ -110,8 +158,7 @@ function next() {
   timer = 0;
   if (hovering || left) {
     if (left) left--;
-    const fresh = STATES.filter((option) => !same(option, state) && !seen.some((old) => same(old, option)));
-    const to = fresh[Math.floor(Math.random() * fresh.length)];
+    const to = pick(STATES.filter((option) => !same(option, state) && !seen.some((old) => same(old, option))));
     seen = [...seen, to].slice(1 - STEPS_MOBILE);
     go(to);
   } else if (withMouse.matches && !same(state, rest())) {
@@ -133,7 +180,7 @@ function reset() {
   frame = timer = left = 0;
   hovering = false;
   state = rest();
-  draw(state, state, 1);
+  draw(state, state, 1, 0);
 }
 
 if (parts.length) {
