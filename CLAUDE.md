@@ -143,6 +143,13 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Escape, foco y roles aria, sin definir. El lightbox ya usa `role="dialog"`, cierra con Escape y devuelve el foco; decidir si estos paneles hacen lo mismo.
 * Medidas: ancho de cada panel y de la franja mobile, leerlas de Figma.
 
+## Animaciones
+
+* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: "Coming soon" mientras sigue al cursor, que usa un ease-out, porque la curva se reinicia con cada movimiento del mouse.
+* Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos. Los cambios de signos y letras van por pasos, sin curva.
+* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move` y `--time-enter`. No usar otras curvas ni tiempos sin que Rocío los apruebe.
+* Con `prefers-reduced-motion` no se anima nada.
+
 ## Definido
 
 * Pill de la hora (`Pill`): "SP" = Spain. Es el país de la hora que muestra.
@@ -154,14 +161,14 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
 * Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos.
 * Home beta, "Coming soon": desde 768 px va solo en la pieza del medio, centrado; en mobile, siempre, arriba a la izquierda de la pieza, a 16 px de los bordes (`1453:17078`).
-* Home beta, "Coming soon" que sigue al cursor (desde 1024 px y solo con mouse; referencia: https://annnimate.com/animations/custom-cursor): con el cursor fuera de las piezas queda fijo en la del medio. Al entrar en cualquiera de las tres, el fijo se esconde y el texto va centrado arriba del cursor, a 3 px de la punta, y lo sigue con retraso (0,53 s hasta alcanzarlo, frenando al final). Se inclina hacia el lado del movimiento según cuánto viene atrasado (1° cada 10 px, hasta 12°). Crece desde cero en 0,35 s, pasándose un poco del tamaño final, y al salir se achica en 0,18 s. Entre una pieza y otra no se corta. El cursor del sistema se sigue viendo. Va por debajo de las navs y los paneles. Con `prefers-reduced-motion` acompaña al cursor sin retraso, inclinación ni crecimiento.
+* Home beta, "Coming soon" que sigue al cursor (desde 1024 px y solo con mouse; referencia: https://annnimate.com/animations/custom-cursor): con el cursor fuera de las piezas queda fijo en la del medio. Al entrar en cualquiera de las tres, el fijo se esconde y el texto va centrado arriba del cursor, a 3 px de la punta, y lo sigue con retraso (0,6 s hasta alcanzarlo, frenando al final). Se inclina hacia el lado del movimiento según cuánto viene atrasado (1° cada 10 px, hasta 12°). Crece desde cero en 0,4 s, sin rebote, y al salir se achica en 0,2 s, con la curva base. Entre una pieza y otra no se corta. El cursor del sistema se sigue viendo. Va por debajo de las navs y los paneles. Con `prefers-reduced-motion` acompaña al cursor sin retraso, inclinación ni crecimiento.
 * Home beta, label del proyecto: en desktop aparece al hacer hover; en mobile está siempre visible. Va abajo a la derecha de la pieza.
-* Home beta, entrada del label: sube 10 px y pasa de opacidad 0 a 100 % en 0,6 s, con ease-out (`cubic-bezier(0.33, 1, 0.68, 1)`). En desktop, cada vez que aparece con el hover; en mobile, una vez al cargar.
+* Home beta, entrada del label: sube 10 px y pasa de opacidad 0 a 100 % en 0,6 s, con la curva base. En desktop, cada vez que aparece con el hover; en mobile, una vez al cargar.
 * Home beta, cambio de texto del label: arranca cuando terminó la animación de la foto y ya quedó la nueva. El texto va contra la derecha del pill, con su padding: el borde derecho no se mueve y el izquierdo acompaña el largo. Desaparece el primer tercio del nombre viejo y el resto se convierte en el nuevo, casi todo a la vez y en desorden, pasando por signos (+ − _ .) y letras mezcladas de los dos nombres (dos letras por cada signo). Dura entre 0,4 y 1 s, según el largo. Con `prefers-reduced-motion` cambia directo.
 * Home beta, nombres de los labels, por ahora: Adiós adiós, $360, MEM, Piso Pared, Nexia - Spectral Echoes. Sin la palabra "branding". Rotan en ese orden, aparte de las fotos, hasta que cada una tenga su nombre.
 * Home beta, desktop con los dos paneles abiertos: no se ven ni el label ni "Coming soon". Con uno solo se mantienen.
 * Home beta, cambio de fotos: cada pieza cambia por su cuenta, a destiempo. Desde 768 px, cada foto dura un tiempo al azar, entre 3 y 6 segundos, con más tiempos cortos y largos que intermedios para que se note la diferencia, y se busca que haya al menos 1 segundo entre el cambio de una pieza y el de otra. Al cargar, una pieza al azar cambia a los 2 segundos. En mobile, siempre 4 segundos. Con un clic cambia solo esa pieza. No cambian con hover. Por ahora las tres fotos que hay pasan por todas las piezas, evitando repetir; con solo tres, seguido hay dos iguales a la vista. Orden final: PENDIENTE.
-* Home beta, animación del cambio de fotos (sale de `Transición fotos.html`, de Rocío): un mosaico de celdas con signos (+ − . _) y letras de "MÁS MÁS MENOS" cubre la foto, de celdas chicas a grandes (5 a 28 px). A mitad pasa a los colores de la foto nueva con un barrido irregular, vuelve a celdas chicas y se deshace. Dura 0,92 s. Los colores de las celdas salen de las fotos. Con `prefers-reduced-motion` la foto cambia sin animación.
+* Home beta, animación del cambio de fotos (sale de `Transición fotos.html`, de Rocío): un mosaico de celdas con signos (+ − . _) y letras de "MÁS MÁS MENOS" cubre la foto, de celdas chicas a grandes (5 a 28 px). A mitad pasa a los colores de la foto nueva con un barrido irregular, vuelve a celdas chicas y se deshace. Dura 1 s. Los colores de las celdas salen de las fotos. Con `prefers-reduced-motion` la foto cambia sin animación.
 * Home beta, cambio de fotos con paneles: siguen cambiando solas. Un clic en una pieza con un panel abierto solo cierra el panel.
 * Home beta: las piezas no llevan link ni cursor de link. El clic solo cambia la foto: va con el cursor normal, sin foco de teclado ni aviso al lector de pantalla.
 * Nav: versión mobile hasta 1023 px y versión desktop desde 1024 px.
@@ -176,7 +183,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Entrada de los textos, cuándo corre: una sola vez por carga, con las fuentes listas; no se repite al redimensionar ni al abrir paneles, y no tiene hover. Con `prefers-reduced-motion`, o si el JS falla, los textos se ven directo. No se mueven ni cambian sus cortes de línea, y los lectores de pantalla los leen enteros desde el inicio.
 * Texto de abajo con la lista de legales abierta (⋮), en mobile: se oculta y vuelve al cerrarla. Animación: PENDIENTE.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
-* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 400 ms con un ease-out marcado (`cubic-bezier(0.16, 1, 0.3, 1)`). Al salir vuelve con la misma curva y duración, después de 80 ms. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
+* Nav de abajo, botón de Legal: el + gira hasta quedar en cruz al abrir la lista y vuelve al cerrarla, en 0,2 s con la curva base.
+* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 0,4 s con la curva base. Al salir vuelve con la misma curva y duración, después de 80 ms. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
 * Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
