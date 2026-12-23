@@ -99,5 +99,7 @@
   --time-move: 400ms;                /* algo que se corre o aparece en el lugar */
   --time-enter: 600ms;               /* lo que entra con calma */
   --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
+  --time-panel: 1000ms;              /* paneles que empujan, con su propia curva: arranca rápido y frena largo (Rocío, 23-dic) */
+  --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);
   /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
 }

@@ -1,0 +1,194 @@
+/*
+ * Paneles que empujan. Al abrir un panel, el panel entra desde su borde y corre la nav y el <main>;
+ * al cerrarlo, todo vuelve por el mismo camino. Va después de nav.css, home.css y panel.css.
+ *
+ * Lo que se anima son estos números, en <html>. El panel sale de los mismos números que el contenido, así van siempre pegados:
+ *   --open-left, --open-right   0 a 1: cuánto está abierto cada lado
+ *   --side                      -1 a 1: mobile, hacia qué lado está corrido el contenido (1 = a la derecha)
+ *   --turn                      0 a 1: giro del logo de la nav
+ *   --shown, --tagline-shown    1 a 0: lo que se oculta con los paneles
+ * panel.js pone data-left-panel y data-right-panel (qué lados están abiertos) y data-pushed (hacia dónde se corre en mobile).
+ */
+
+@property --open-left     { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --open-right    { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --side          { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --turn          { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --shown         { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --tagline-shown { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+html {
+  --move: var(--time-panel) var(--ease-panel);
+  /* Lo que se oculta se va enseguida, antes de que el logo lo cruce, y vuelve cuando el movimiento ya casi terminó */
+  --fade-out: calc(var(--time-panel) / 10);
+  --fade-in: calc(var(--time-panel) / 3) linear calc(var(--time-panel) / 2);
+  --shown-fade: var(--fade-in);
+  --tagline-fade: var(--fade-in);
+  transition:
+    --open-left var(--move), --open-right var(--move), --side var(--move), --turn var(--move),
+    --shown var(--shown-fade), --tagline-shown var(--tagline-fade);
+
+  --area-left: calc(var(--open-left) * (var(--panel-margin) + var(--panel-w)));
+  --area-right: calc(var(--open-right) * (var(--panel-margin) + var(--panel-w)));
+}
+
+html[data-left-panel] { --open-left: 1; }
+html[data-right-panel] { --open-right: 1; }
+
+/* ---------- El panel ---------- */
+
+.panel {
+  transform: translateX(calc((1 - var(--open-left)) * (-100% - var(--panel-margin))));
+  clip-path: inset(0 0 0 0 round var(--radius-card));
+  transition: clip-path var(--move), visibility 0s;
+}
+.panel[data-panel="right"] { transform: translateX(calc((1 - var(--open-right)) * (100% + var(--panel-margin)))); }
+/* Cerrado, se ve hasta que termina de salir */
+.panel[hidden] {
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, var(--time-panel);
+}
+.panel > * { transition: opacity calc(var(--time-panel) / 3); }
+
+/* Reemplazo en el mismo lado: el panel no se mueve, cambia el texto */
+.panel[data-swap] { transition: none; }
+.panel[data-swap="in"] { z-index: 31; animation: panel-swap var(--time-move) var(--ease-base); }
+.panel[data-swap="out"] { visibility: visible; }
+@keyframes panel-swap {
+  from { opacity: 0; }
+}
+
+/* ---------- El contenido, desde 768px ---------- */
+
+@media (min-width: 768px) {
+  html[data-left-panel][data-right-panel] { --shown: 0; --shown-fade: var(--fade-out) linear; }
+
+  :is(.nav-beta, .nav-bottom) { left: var(--area-left); right: var(--area-right); }
+  main { margin: 0 var(--area-right) 0 var(--area-left); }
+  :is(.nav-beta__time, .nav-bottom__text) { opacity: var(--shown); }
+}
+
+@media (min-width: 1024px) {
+  html[data-left-panel][data-right-panel] { --tagline-shown: 0; --tagline-fade: var(--fade-out) linear; }
+  .nav-beta__tagline { opacity: var(--tagline-shown); }
+  .nav-beta__time { right: calc(200px + min(1, var(--open-left) + var(--open-right)) * (18.5% - 200px)); }
+}
+/* La bajada necesita el mismo ancho de siempre (1024px), ahora medido en el área que queda */
+@media (min-width: 1024px) and (max-width: 1381.98px) {
+  html:is([data-left-panel], [data-right-panel]) { --tagline-shown: 0; --tagline-fade: var(--fade-out) linear; }
+}
+
+/*
+ * Entre los dos paneles la nav no entra: queda solo su logo, que gira y baja a la columna del medio (frame 1581:3423).
+ * Termina a 26px de arriba, con 185.4px de largo, y a 14px a la izquierda del centro, como en Figma.
+ */
+@media (min-width: 768px) and (max-width: 1160.98px) {
+  html[data-left-panel][data-right-panel] { --turn: 1; }
+  .nav-beta__logo {
+    --logo-x: 60px;                  /* de dónde sale: left y top de .nav-beta__logo */
+    --logo-y: 47px;
+    --logo-grow: 0;
+    transform-origin: 0 0;
+    /* A mitad de camino baja 16px de más, para no tocar el borde de arriba */
+    transform:
+      translate(
+        calc(var(--turn) * (50vw - 14px - var(--panel-margin) - var(--panel-w) - var(--logo-x))),
+        calc(var(--turn) * (211.4px - var(--logo-y)) + var(--turn) * (1 - var(--turn)) * 64px))
+      rotate(calc(var(--turn) * -90deg))
+      scale(calc(1 + var(--turn) * var(--logo-grow)));
+  }
+  :is(.nav-beta__actions, .nav-bottom__inner, .surface-fade) { opacity: var(--shown); }
+  html[data-left-panel][data-right-panel] :is(.nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .nav-bottom .legal__item) {
+    visibility: hidden;
+    transition: visibility 0s var(--fade-out);
+  }
+  /* Girado no es un link: tocarlo es un clic afuera del panel */
+  html[data-left-panel][data-right-panel] .nav-beta__logo { pointer-events: none; }
+}
+
+/*
+ * Con los dos paneles, las piezas pasan de su proporción a tres tiras verticales de 471px, recortadas al centro (frame 1571:3261).
+ * Van centradas en el alto; en ventanas bajas empiezan debajo del logo vertical, a 250px, y se acortan.
+ */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .nav-beta__logo { --logo-x: 12px; --logo-y: 30.8px; --logo-grow: 0.3756; /* de 135px a 185.7px */ }
+
+  .home {
+    grid-template-columns: minmax(0, 1fr); /* los textos ocultos no ensanchan la columna del medio */
+    --slot-gap: calc(var(--media-gap) - var(--turn) * 2px);
+    --slot-h: min(var(--slot-max-h), (100vw - var(--area-left) - var(--area-right) - 4 * var(--slot-gap)) / 3 * 5 / 4);
+    --strip-top: max(250px, (100dvh - min(471px, 100dvh - 2 * var(--home-nav))) / 2);
+    --strip-h: min(471px, 100dvh - 2 * var(--home-nav), 100dvh - var(--strip-top) - var(--panel-margin));
+  }
+  .home__trio {
+    gap: var(--slot-gap);
+    padding: 0 var(--slot-gap);
+    max-width: calc(3 * var(--slot-max-h) * 4 / 5 + 4 * var(--slot-gap) + var(--turn) * 100vw);
+    transform: translateY(calc(var(--turn) * (var(--strip-top) - (100dvh - var(--strip-h)) / 2)));
+  }
+  .home-slot { aspect-ratio: auto; height: calc((1 - var(--turn)) * var(--slot-h) + var(--turn) * var(--strip-h)); }
+  :is(.home__text, .home-slot__soon) { opacity: var(--shown); }
+}
+
+/* ---------- El contenido en mobile: se corre entero y queda una franja de 44px ---------- */
+
+@media (max-width: 767.98px) {
+  html:is([data-left-panel], [data-right-panel]) { --turn: 1; --shown: 0; --shown-fade: var(--fade-out) linear; }
+  html[data-pushed="left"] { --side: 1; }
+  html[data-pushed="right"] { --side: -1; }
+  /* Con los dos abiertos el contenido está tapado: se acomoda sin que se vea */
+  html[data-left-panel][data-right-panel] { transition: --open-left var(--move), --open-right var(--move); }
+
+  html { --push: calc(var(--side) * (100vw - var(--panel-strip) + 1px)); }
+
+  /* El logo de la nav baja por el margen mientras gira y termina a 30px de arriba (frames 1453:16732 y 1483:2636).
+     Con el panel izquierdo, además, el empuje lo lleva al otro lado. A mitad de camino baja 12px de más, para no tocar el borde de arriba. */
+  .nav-beta__logo {
+    transform-origin: 0 0;
+    transform:
+      translate(
+        max(0px, var(--push)),
+        calc(var(--turn) * 134.2px + var(--turn) * (1 - var(--turn)) * 48px))
+      rotate(calc(var(--turn) * -90deg));
+  }
+  html:is([data-left-panel], [data-right-panel]) .nav-beta__logo { pointer-events: none; }
+
+  :is(.nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home__text) { transform: translateX(var(--push)); }
+  :is(.nav-beta__actions, .nav-bottom__inner, .surface-fade, .home__text, .home-slot__soon, .home-slot__label) { opacity: var(--shown); }
+  .nav-beta__time { opacity: calc(2 * var(--shown) - 1); } /* se va antes: el formulario la empuja hacia el logo */
+  html:is([data-left-panel], [data-right-panel]) :is(.nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .nav-bottom .legal__item) {
+    visibility: hidden;
+    transition: visibility 0s var(--fade-out);
+  }
+
+  /*
+   * La pieza se corre con el contenido hasta que queda a la vista una tira de 31px, a 6px del borde.
+   * Arranca donde termina el logo vertical, a 204px, o centrada si es más baja.
+   */
+  .home {
+    --slot-w: calc(var(--slot-h) * 4 / 5);
+    --slot-cut: calc(var(--slot-w) - 31px);
+    --text-gap-top: clamp(var(--home-gap-min), var(--home-gap), 24px);
+    --text-gap-bottom: clamp(var(--home-gap-min), var(--home-gap), 20px);
+    --slot-top: calc((100dvh - var(--slot-h) + var(--text-gap-top) - var(--text-gap-bottom)) / 2);
+    --strip-top: max(204px, (100dvh - var(--slot-h)) / 2);
+  }
+  .home-slot {
+    transform: translate(
+      calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut)),
+      calc(var(--turn) * (var(--strip-top) - var(--slot-top))));
+    clip-path: inset(
+      0
+      calc(max(0, var(--side)) * var(--slot-cut))
+      calc(var(--turn) * max(0px, var(--strip-top) + var(--slot-h) + var(--panel-margin) - 100dvh))
+      calc(max(0, -1 * var(--side)) * var(--slot-cut))
+      round var(--radius-card));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, .panel, .panel > * { transition: none !important; }
+  .panel[data-swap="in"] { animation: none; }
+}

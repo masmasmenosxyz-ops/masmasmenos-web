@@ -22,6 +22,7 @@ npm run dev          # http://localhost:3000
 - `js/bottom-words.js`: palabras en gris del texto de abajo del home. Con cada cambio de foto, una de las tres se reescribe en otra. Las palabras salen de `data-words`, en `.nav-bottom__text` de `index.html`. Si cambia una de las originales, cambiarla también en `.home__text--bottom`.
 - `js/cursor-text.js`: en desktop con mouse, los textos que siguen al cursor: "Coming soon" sobre las piezas del home (sale del `.home-slot__soon` de `index.html`) e "In a bit!" sobre el menú deshabilitado (sale del `title` del botón). Los tiempos están arriba del archivo.
 - `css/panel.css` y `js/panel.js`: paneles de legal notice, privacy policy y cookies. Cualquier elemento con `data-panel-open="privacy-policy"` abre ese panel.
+- `css/push.css`: cómo se mueve todo cuando se abre o se cierra un panel: el panel que entra, el contenido empujado y el logo que gira. Todo sale de unas pocas variables animadas en `<html>`.
 - `css/contact.css` y `js/contact.js`: panel de contacto y formulario. `js/contact-transport.js` envía a Formspree, al mismo formulario que la beta: los envíos desde localhost y los previews son reales.
 - Los textos legales están en `index.html`, en inglés y en español; se ve el idioma que indique el `lang` de `<html>`. Las marcas [PENDING] / [PENDIENTE] no pueden salir publicadas.
 - `assets/icons.svg`: iconos exportados de Figma, con `currentColor`.

@@ -91,8 +91,8 @@
   .home-slot__label { visibility: hidden; animation-name: none; }
   .home-slot.is-hover .home-slot__label { visibility: visible; animation-name: label-in; }
 
-  /* Con los dos paneles abiertos no hay label ni "Coming soon" */
-  html[data-left-panel][data-right-panel] :is(.home-slot__label, .home-slot__soon) { display: none; }
+  /* Con los dos paneles abiertos no hay label. "Coming soon" se va con --shown (push.css) */
+  html[data-left-panel][data-right-panel] .home-slot__label { display: none; }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .home-slot:hover .home-slot__label { visibility: visible; animation-name: label-in; }
@@ -171,25 +171,6 @@
   .home:has(~ .nav-bottom[data-open]) .home__text--bottom { visibility: hidden; }
 }
 
-/* Entre los dos paneles no entran a escala: quedan tres tiras verticales, recortadas al centro (frame 1571:3261) */
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  html[data-left-panel][data-right-panel] .home { --home-clear: var(--home-nav); }
-  html[data-left-panel][data-right-panel] .home__text { display: none; }
-  html[data-left-panel][data-right-panel] .home__trio { --media-gap: 4px; max-width: none; }
-  /* Centradas en el alto; en ventanas bajas empiezan debajo del logo vertical, con el mismo aire que en mobile, y se acortan */
-  html[data-left-panel][data-right-panel] .home {
-    --strip-h: min(471px, var(--slot-max-h));
-    --strip-top: max(250px, (100dvh - var(--strip-h)) / 2);
-    grid-template-rows: none;
-    align-content: start;
-    padding-top: var(--strip-top);
-  }
-  html[data-left-panel][data-right-panel] .home-slot {
-    height: min(var(--strip-h), 100dvh - var(--strip-top) - var(--panel-margin));
-    aspect-ratio: auto;
-  }
-}
-
 @media (max-width: 767.98px) {
   /*
    * Tagline, pieza y texto de abajo son un solo bloque, centrado en el alto del viewport.
@@ -213,33 +194,4 @@
   .home-slot__soon { place-items: start; padding: 16px; }
   /* En celulares bajos la pieza se achica en proporción y queda a la izquierda, con el mismo margen de siempre */
   .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); margin-left: 0; }
-
-  /*
-   * Con un panel abierto la pieza no se escala: queda una tira recortada junto al logo vertical,
-   * que muestra el borde izquierdo de la imagen a su tamaño normal (frames 1488:2615 y 1483:2605).
-   */
-  html:is([data-left-panel], [data-right-panel]) .home {
-    --home-clear: var(--home-nav);
-    --strip-h: min(var(--slot-max-h), (100vw - 2 * var(--media-gap)) * 5 / 4);
-    --strip-top: max(204px, (100dvh - var(--strip-h)) / 2);
-    display: block;
-  }
-  html:is([data-left-panel], [data-right-panel]) .home__trio { max-width: none; }
-  html:is([data-left-panel], [data-right-panel]) .home-slot {
-    position: absolute;
-    top: var(--strip-top);
-    left: var(--media-gap);
-    width: 31px;
-    height: min(var(--strip-h), 100dvh - var(--strip-top) - var(--panel-margin));
-    aspect-ratio: auto;
-  }
-  html[data-left-panel] .home-slot { left: auto; right: var(--media-gap); }
-  html:is([data-left-panel], [data-right-panel]) .home-slot__media {
-    right: auto;
-    bottom: auto;
-    width: calc(var(--strip-h) * 4 / 5);
-    height: var(--strip-h);
-  }
-  html:is([data-left-panel], [data-right-panel]) :is(.home-slot__label, .home-slot__soon, .home__text) { display: none; }
-  html[data-left-panel][data-right-panel] .home { display: none; }
 }

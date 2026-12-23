@@ -1,7 +1,7 @@
 /*
  * M/Panel/Contact: panel de contacto, slot derecho. El mismo en mobile y desktop; cambian solo las medidas.
  * Estados del formulario en data-state: idle, sending, sent, error (los pone contact.js).
- * Sin transiciones: el colapso de los campos y la aparición del mensaje son instantáneos hasta el PR de animaciones.
+ * Sin transiciones: el colapso de los campos y la aparición del mensaje son instantáneos (PENDIENTE).
  */
 
 .panel--contact {

@@ -2,6 +2,7 @@
 // Logo-Desktop en Figma (621:9896).
 //   Mobile: cambia todo el tiempo, por su cuenta y sin relación con las fotos. Queda fijo 3 s y pasa por entre 1 y 3 estados
 //   al azar, seguidos.
+//   Con un panel abierto en mobile queda quieto, como estaba. Entre 768 y 1023px, con los dos paneles, pasa a "MasMásMenos".
 //   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, vuelve a "MasMásMenos".
 // De un estado a otro, cada letra pasa por signos y otras letras del logo antes de quedar, de izquierda a derecha.
 // Las líneas del signo entran cuando las letras ya se fueron, y salen antes de que lleguen. Sin dependencias.
@@ -57,7 +58,8 @@ const pool = parts.flatMap(({ letters }) => letters.filter(({ width }) => width 
 const STATES = Array.from({ length: 8 }, (_, n) => [4, 2, 1].map((bit) => Boolean(n & bit)));
 const same = (a, b) => a.every((sign, i) => sign === b[i]);
 const pick = (options) => options[Math.floor(Math.random() * options.length)];
-const rest = () => [mobileNav.matches, false, false];
+const bothPanels = () => root.matches('[data-left-panel][data-right-panel]');
+const rest = () => [mobile.matches || (mobileNav.matches && !bothPanels()), false, false];
 
 let state = rest(); // el que se ve o, a mitad de un paso, al que va
 let left = 0;       // pasos que faltan en mobile
@@ -90,7 +92,6 @@ function positions([first, second, third]) {
   return [0, b, b + c];
 }
 
-// "inherit" y no "visible", para que se oculte con la nav cuando hay paneles abiertos
 const show = (element, visible) => { element.style.visibility = visible ? 'inherit' : 'hidden'; };
 
 // El signo se ve de start a end, de 0 a 1. El palo del + crece desde el centro cuando la línea ya pasó por ahí.
@@ -174,14 +175,14 @@ function next() {
 
 const isIdle = () => !timer && !frame;
 
-// Con un panel abierto la nav no se ve: ese cambio se saltea
-const isShown = () => link.getClientRects().length > 0 && getComputedStyle(link).visibility !== 'hidden';
+// En mobile, con un panel abierto el logo está girado (css/push.css): ese cambio se saltea
+const isTurned = () => root.matches('[data-left-panel], [data-right-panel]');
 
 function schedule() {
   clearTimeout(wait);
   if (!mobile.matches || reduced.matches || document.hidden) return;
   wait = setTimeout(() => {
-    if (!isShown()) { schedule(); return; }
+    if (isTurned()) { schedule(); return; }
     left = 1 + Math.floor(Math.random() * STEPS_MAX);
     next();
   }, WAIT);
@@ -209,6 +210,14 @@ if (parts.length) {
     if (timer && !frame) { clearTimeout(timer); next(); }
   });
   [mobile, mobileNav, reduced].forEach((query) => query.addEventListener('change', reset));
+  // Entre 768 y 1023px el logo en reposo depende de los paneles
+  new MutationObserver(() => {
+    if (mobile.matches || !mobileNav.matches || same(state, rest())) return;
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    frame = timer = 0;
+    if (reduced.matches) reset(); else go(rest());
+  }).observe(root, { attributeFilter: ['data-left-panel', 'data-right-panel'] });
   // Con la pestaña oculta no se anima; si estaba a mitad de un cambio, al volver lo termina
   document.addEventListener('visibilitychange', () => { if (isIdle()) schedule(); });
   schedule();

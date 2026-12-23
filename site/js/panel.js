@@ -22,14 +22,38 @@ function render() {
   ['left', 'right'].forEach((slot) => {
     root.toggleAttribute(`data-${slot}-panel`, stack.some((p) => p.dataset.panel === slot));
   });
+  // Mobile: hacia qué lado queda corrido el contenido. Con los dos abiertos, el del panel de atrás (push.css).
+  root.dataset.pushed = stack[0]?.dataset.panel ?? '';
+}
+
+// Sin transición, para que el panel reemplazado no quede a la vista debajo del nuevo
+function endSwap(panel) {
+  panel.style.transition = 'none';
+  delete panel.dataset.swap;
+  panel.getBoundingClientRect();
+  panel.style.transition = '';
+}
+
+// Reemplazo en el mismo lado: el panel queda quieto y el nuevo aparece encima con un fundido (push.css)
+function swap(from, to) {
+  from.dataset.swap = 'out';
+  to.dataset.swap = 'in';
+  Promise.allSettled(to.getAnimations().map((a) => a.finished)).then(() => {
+    // Si mientras tanto hubo otro reemplazo, lo termina ese
+    if (from.dataset.swap === 'out') endSwap(from);
+    if (to.dataset.swap === 'in') endSwap(to);
+  });
 }
 
 // Abre un panel adelante de todo. Si su slot ya está ocupado, reemplaza al que estaba.
 export function openPanel(panel) {
   const wasOpen = stack.includes(panel);
+  const replaced = stack.find((p) => p !== panel && p.dataset.panel === panel.dataset.panel);
   if (panel.dataset.panel === 'left') clearTimeout(closeTimer);
   stack = [...stack.filter((p) => p.dataset.panel !== panel.dataset.panel), panel];
+  panels.filter((p) => p.dataset.swap).forEach(endSwap);
   render();
+  if (replaced) swap(replaced, panel);
   if (!wasOpen) panel.querySelectorAll('[data-panel-scroll]').forEach((s) => { s.scrollTop = 0; updateFades(s); });
 }
 
@@ -38,6 +62,7 @@ export function closePanel(panel) {
   if (!stack.includes(panel)) return;
   if (panel.dataset.panel === 'left') clearTimeout(closeTimer);
   stack = stack.filter((p) => p !== panel);
+  panels.filter((p) => p.dataset.swap).forEach(endSwap);
   render();
   document.dispatchEvent(new CustomEvent('panel:close'));
 }

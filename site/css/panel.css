@@ -1,9 +1,8 @@
 /*
  * Paneles laterales. Base compartida y M/Panel/Legal (slot izquierdo); lo propio de contacto (slot derecho) está en contact.css.
- * El panel empuja el contenido: <html data-left-panel> y <html data-right-panel> corren la nav y el <main>.
+ * El panel empuja el contenido: cómo se mueve todo al abrir y cerrar está en push.css.
  * Desktop y tablet: 352px de ancho. Mobile (menos de 768px): casi todo el ancho, con una franja del lado opuesto.
  * Con los dos abiertos en mobile, el de atrás lleva data-back y asoma por el borde.
- * Sin transiciones: abrir, cerrar y reemplazar son instantáneos hasta el PR de animaciones.
  */
 
 .panel {
@@ -26,7 +25,6 @@
   background: var(--gray-00);
   text-align: center;
 }
-.panel[hidden] { display: none; }
 
 .panel__close {
   position: absolute;
@@ -162,42 +160,6 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
 .panel__choices { display: flex; gap: 4px; }
 .panel__choices .btn { flex: 1; }
 
-/* ---------- El contenido empujado ---------- */
-
-.strip-logo { display: none; }
-
-html[data-left-panel] { --area-left: calc(var(--panel-margin) + var(--panel-w)); }
-html[data-right-panel] { --area-right: calc(var(--panel-margin) + var(--panel-w)); }
-html :is(.nav-beta, .nav-bottom) { left: var(--area-left, 0); right: var(--area-right, 0); }
-main { margin: 0 var(--area-right, 0) 0 var(--area-left, 0); }
-html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: 18.5%; }
-
-/* La bajada necesita el mismo ancho de siempre (1024px), ahora medido en el área que queda */
-@media (max-width: 1381.98px) {
-  html:is([data-left-panel], [data-right-panel]) .nav-beta__tagline { display: none; }
-}
-/* Con los dos abiertos se ocultan la bajada, el reloj y el texto de abajo */
-html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time, .nav-bottom__text) { display: none; }
-
-@media (max-width: 1023.98px) {
-  html:is([data-left-panel], [data-right-panel]) .nav-beta__time { right: auto; }
-}
-
-/* Entre los dos paneles la nav no entra: la reemplaza el logo vertical (frame 1581:3423). Transición: PENDIENTE. */
-@media (min-width: 768px) and (max-width: 1160.98px) {
-  html[data-left-panel][data-right-panel] :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
-  html[data-left-panel][data-right-panel] .strip-logo {
-    display: block;
-    position: fixed;
-    top: 211.4px;                    /* 26px + los 185.4px de largo del logo */
-    left: calc(50% - 14px);          /* como en Figma: 436px en el frame de 900 */
-    width: 185.4px;
-    height: auto;
-    transform: rotate(-90deg);
-    transform-origin: 0 0;
-  }
-}
-
 @media (max-width: 767.98px) {
   .panel {
     --panel-w: calc(100% - var(--panel-margin) - var(--panel-strip));
@@ -211,25 +173,6 @@ html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time,
   .panel--cookies { --panel-pad-x: 18px; --panel-header-top: 60px; }
   .panel__footer { padding: 17px 6px 6px; }
 
-  /* Queda una franja: las dos navs se esconden y el logo va girado */
-  html[data-left-panel] { --area-left: calc(100vw - var(--panel-strip)); }
-  html[data-right-panel] { --area-right: calc(100vw - var(--panel-strip)); }
-  html[data-left-panel][data-right-panel] { --area-left: 0px; --area-right: 0px; }
-  html:is([data-left-panel], [data-right-panel]) :is(.nav-beta, .nav-bottom, .nav-bottom .legal__item) { visibility: hidden; }
-
-  html:is([data-left-panel], [data-right-panel]) .strip-logo {
-    display: block;
-    position: fixed;
-    top: 165px;                      /* 30px + los 135px de largo del logo */
-    left: 12px;
-    width: 135px;
-    height: auto;
-    transform: rotate(-90deg);
-    transform-origin: 0 0;
-  }
-  html[data-left-panel] .strip-logo { left: calc(100vw - 31px); }
-  html[data-left-panel][data-right-panel] .strip-logo { display: none; }
-
   /* Los dos abiertos: el de atrás asoma 34px, con 4px de aire. Tocarlo lo pasa adelante (panel.js). */
   .panel[data-back] {
     --peek-hidden: calc(100% - var(--panel-strip) + var(--panel-margin) + 4px);
@@ -238,5 +181,5 @@ html[data-left-panel][data-right-panel] :is(.nav-beta__tagline, .nav-beta__time,
     cursor: pointer;
   }
   .panel[data-back][data-panel="right"] { clip-path: inset(0 0 0 var(--peek-hidden) round var(--radius-card)); }
-  .panel[data-back] > * { visibility: hidden; }
+  .panel[data-back] > * { opacity: 0; pointer-events: none; }
 }

@@ -80,8 +80,12 @@ new MutationObserver(() => {
   if (state !== 'sent') return;
   clearTimeout(sentTimer);
   if (!panel.hidden) { closeAfterSent(); return; }
-  form.reset();
-  setState('idle');
+  // Recién cuando el panel terminó de salir: si no, se vería volver el formulario mientras se va
+  Promise.allSettled(panel.getAnimations().map((a) => a.finished)).then(() => {
+    if (!panel.hidden || state !== 'sent') return;
+    form.reset();
+    setState('idle');
+  });
 }).observe(panel, { attributeFilter: ['hidden'] });
 
 setState('idle'); // el navegador puede restaurar los campos al recargar
