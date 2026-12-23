@@ -142,6 +142,29 @@
 .legal__item { visibility: hidden; }
 .nav-bottom[data-open] .legal__item { visibility: visible; }
 
+/*
+ * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha con Easy Ease
+ * (pedido de Rocío, 23-dic). Los otros botones quedan quietos.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .legal .btn {
+    --legal-shift: 18px;
+    position: relative;
+    transition: transform 200ms cubic-bezier(0.33, 0, 0.67, 1);
+  }
+  .legal .btn:hover { transform: translateX(var(--legal-shift)); }
+  /* Cubre el hueco que deja al correrse: sin esto, con el mouse en el borde izquierdo el botón va y viene */
+  .legal .btn:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 calc(-1 * var(--legal-shift));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal .btn { transition: none; }
+  .legal .btn:hover { transform: none; }
+}
+
 @media (max-width: 1023.98px) {
   .nav-bottom {
     --nb-pad-bottom: 12px;
