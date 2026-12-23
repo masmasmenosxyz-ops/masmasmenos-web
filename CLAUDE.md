@@ -160,6 +160,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Nav: versión mobile hasta 1023 px y versión desktop desde 1024 px.
 * Home beta, tablet vertical (768 a 1023 px, `1575:3347`): tres piezas, con la nav mobile arriba y, abajo, el texto rotante apilado a la izquierda y el botón ⋮. El texto rotante todavía no está implementado.
 * Reloj de la nav de arriba: el ícono marca la hora real.
+* Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
 * Home beta, mobile: la tagline, la imagen y el texto de abajo son un solo bloque, siempre centrado en el alto del viewport, sea cual sea. La página del home no scrollea.
 * Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
@@ -174,13 +175,12 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
-* Texto de los legales: títulos y botones de cookies en español y meses de retención de Analytics. Ver pendientes en `textos-legales-masmasmenos.md`.
+* Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Piezas del home: duración y easing del hover, texto alternativo de cada imagen y textos reales de los labels ("MEM Branding" es provisorio).
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
 
-* Los textos legales (privacy, legal, cookies) están redactados en `textos-legales-masmasmenos.md`, con datos pendientes. No salir al aire con [PENDIENTE] a la vista.
 * README desactualizado.
 * Capturas de QA publicadas en la raíz (sacarlas).
 * El texto dice ".xyz" donde debería decir ".com".
