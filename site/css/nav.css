@@ -143,16 +143,17 @@
 .nav-bottom[data-open] .legal__item { visibility: visible; }
 
 /*
- * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha con Easy Ease
- * (pedido de Rocío, 23-dic). Los otros botones quedan quietos.
+ * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha en 400 ms
+ * con un ease-out marcado: sale rápido y frena de a poco (pedido de Rocío, 23-dic). Al salir vuelve con la misma
+ * curva y un mini delay, así al pasar de un botón a otro el anterior queda un instante atrás.
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .legal .btn {
     --legal-shift: 18px;
     position: relative;
-    transition: transform 200ms cubic-bezier(0.33, 0, 0.67, 1);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
   }
-  .legal .btn:hover { transform: translateX(var(--legal-shift)); }
+  .legal .btn:hover { transform: translateX(var(--legal-shift)); transition-delay: 0ms; }
   /* Cubre el hueco que deja al correrse: sin esto, con el mouse en el borde izquierdo el botón va y viene */
   .legal .btn:hover::before {
     content: "";
