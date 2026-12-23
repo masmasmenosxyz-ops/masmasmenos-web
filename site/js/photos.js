@@ -7,6 +7,7 @@
 
 import { changeLabel } from './label-text.js';
 import { changeWord } from './bottom-words.js';
+import { playLogo } from './logo.js';
 
 const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
 const HOLD_MAX = 6000;
@@ -356,6 +357,7 @@ function change(slot) {
   const { media, canvas } = slot;
   slot.run = { from: slot.current, to: nextFor(slot), t0: performance.now(), swapped: false };
   changeWord(); // una palabra del texto de abajo cambia con la foto
+  if (mobile.matches) playLogo(); // y en mobile, también el logo
   if (reduced.matches) { finish(slot); return; } // cambia sin animación
   const { clientWidth: w, clientHeight: h } = media;
   slot.run.grid = gridFor(w, h);

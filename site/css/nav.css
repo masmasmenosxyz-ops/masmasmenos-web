@@ -50,8 +50,11 @@
   top: 47px;
   display: block;
 }
-.nav-beta__logo img { width: 185.4px; height: auto; }
-.nav-beta__logo .logo--mobile { display: none; }
+/* El logo descansa en "Mas Más Menos" y, en la nav mobile, en "+ Más Menos". Mientras se anima, js/logo.js pisa estos valores. */
+.logo { display: block; width: 185.7px; height: auto; overflow: visible; fill: var(--ink); }
+.logo__sign { visibility: hidden; }
+.logo__part:nth-child(2) { transform: translateX(51.742px); }
+.logo__part:nth-child(3) { transform: translateX(103.484px); }
 
 .nav-beta__tagline {
   position: absolute;
@@ -84,8 +87,11 @@
 @media (max-width: 1023.98px) {
   .nav-beta { height: 80px; }
   .nav-beta__logo { left: 12px; top: 30.8px; }
-  .nav-beta__logo .logo--desktop { display: none; }
-  .nav-beta__logo .logo--mobile { display: block; width: 135px; }
+  .logo { width: 135px; }
+  .logo__part:first-child .logo__word { visibility: hidden; }
+  .logo__part:first-child .logo__sign { visibility: visible; }
+  .logo__part:nth-child(2) { transform: translateX(52px); }
+  .logo__part:nth-child(3) { transform: translateX(103.742px); }
   .nav-beta__tagline { display: none; }
   .nav-beta__time { right: auto; left: calc(50% - 3px); top: 25.8px; }
   .nav-beta__actions { right: 12px; top: 21.8px; }
