@@ -73,7 +73,7 @@ másmasmenos usa Google Analytics para medir las visitas y mejorar el sitio. La 
 `_ga` distingue a los visitantes y `_ga_<ID>` mantiene el estado de la sesión. Ambas duran hasta dos años. Tu elección Sí/No se guarda en este navegador hasta que la cambies o borres los datos del sitio.
 
 **Tus datos**
-Con Analytics activado, Google puede recibir información sobre tu visita: la URL de la página, la dirección IP y datos del navegador. Los datos de eventos se conservan en nuestra cuenta de Analytics [PENDIENTE: X meses, igual que en Analytics]. Google puede tratar datos fuera del EEE, incluido EE. UU., con las garantías previstas por la ley.
+Con Analytics activado, Google puede recibir información sobre tu visita: la URL de la página, la dirección IP y datos del navegador. Google Analytics conserva los datos de eventos durante 2 meses y los datos de usuario durante 14 meses desde tu última actividad. Google puede tratar datos fuera del EEE, incluido EE. UU., con las garantías previstas por la ley.
 
 **Tu elección**
 Puedes cambiarla cuando quieras desde "cookie policy". Si retiras el consentimiento, la analítica se detiene y se eliminan sus cookies de este sitio. Para dudas o solicitudes sobre tus datos: masmasmenos.xyz@gmail.com.
@@ -142,7 +142,7 @@ másmasmenos uses Google Analytics to measure visits and improve this site. Anal
 `_ga` distinguishes visitors and `_ga_<ID>` maintains session state. Both last up to two years. Your Yes/No choice is saved in this browser until you change it or clear site data.
 
 **Your data**
-When Analytics is on, Google may receive information about your visit, including the page URL, IP address and browser data. Event data is kept in our Analytics account for [PENDING: X months, same as in Analytics]. Google may process data outside the EEA, including the US, using the safeguards the law provides.
+When Analytics is on, Google may receive information about your visit, including the page URL, IP address and browser data. Google Analytics keeps event data for 2 months and user data for 14 months from your last activity. Google may process data outside the EEA, including the US, using the safeguards the law provides.
 
 **Your choice**
 You can change it anytime through "cookie policy". Withdrawing consent stops Analytics and removes its cookies from this site. For questions or requests about your data: masmasmenos.xyz@gmail.com.
