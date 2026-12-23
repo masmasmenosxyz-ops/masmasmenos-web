@@ -186,7 +186,11 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
 * Nav de abajo, botón de Legal: el + gira hasta quedar en cruz al abrir la lista y vuelve al cerrarla, en 0,2 s con la curva base. Arranca 0,2 s después del clic; la lista aparece en el momento.
 * Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 0,4 s con la curva base. Al salir espera 0,2 s y vuelve con la misma curva y duración, así al pasar de un botón a otro el anterior tarda en volver. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
-* Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
+* Logo de la nav (`Logo-Desktop`, `621:9896`): cada una de las tres palabras puede verse como palabra o como signo (+ + −), 8 estados en total. El − es siempre el largo. Quieto se ve "MasMásMenos" en la nav desktop y "+ MásMenos" en la mobile.
+* Logo de la nav, mobile (por debajo de 768 px): cada vez que cambia la foto, sola o con un toque, pasa por 3 estados al azar, seguidos (0,2 s quieto entre uno y otro), y se queda en el último hasta la foto siguiente.
+* Logo de la nav, desktop (desde 1024 px, con mouse): solo se anima con el cursor encima. Cambia de estado al azar y cada uno queda quieto 0,6 s. Al salir vuelve a "MasMásMenos".
+* Logo de la nav, paso de un estado a otro: dura 0,4 s. De izquierda a derecha, cada letra pasa por signos (+ − _ .) y otras letras del logo antes de quedar; las líneas del signo entran cuando las letras ya se fueron. El resto del logo se corre con la curva base.
+* Logo de la nav, cuándo no se anima: en tablet (768 a 1023 px), con `prefers-reduced-motion`, ni en el logo vertical que aparece con los paneles abiertos.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
 
