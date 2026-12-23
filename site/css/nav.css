@@ -150,3 +150,11 @@
   }
 }
 
+/*
+ * Botón de Legal (M/Nav/Bottom): cerrado muestra el +, abierto la cruz.
+ * La cruz de Figma (Legal=Open) es el + girado 45° y un poco más chico (8,5 px de brazo contra 9,3).
+ * Sin transición: la rotación animada va en el PR de animaciones.
+ */
+[data-legal-toggle] .btn__icon { transform-origin: 50% 50%; }
+[data-legal-toggle][aria-expanded="true"] .btn__icon { transform: rotate(45deg) scale(0.909); }
+
