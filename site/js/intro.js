@@ -1,0 +1,158 @@
+// Entrada de los dos textos del home, el título y "More character…", cada uno en su versión de desktop (en las navs)
+// y la de tablet y mobile (en .home). Arrancan juntos, una vez por carga.
+// Va en el <head> y sin defer: oculta los textos antes del primer pintado. Si este archivo no carga, se ven igual.
+//
+// El texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
+// mientras una capa aria-hidden dibuja cada letra encima, en la posición exacta que tiene en el original.
+// Así no cambian el kerning ni los cortes de línea. Al terminar, la capa se borra.
+(() => {
+  const TEXTS = '.nav-beta__tagline, .nav-bottom__text, .home__text';
+  const SYMBOLS = ['+', '−', '_', '.'];
+  const LETTER_SHARE = 1 / 3;        // chance de mostrar una letra de la misma palabra en vez de un signo, si hay alguna que entre (da cerca de 1 de cada 4)
+  const START_DELAY = 500;           // ms entre que la página está lista y la primera letra
+  const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto
+  const FIRST_CHANGES = 8;           // signos por los que pasa la primera letra
+  const LAST_CHANGES = 1;            // y la última: entre una y otra, la cantidad baja de a poco
+  const SYMBOL_TIME = 460;           // ms que cada letra pasa como símbolo
+  const FONT_TIMEOUT = 3000;         // ms: si las fuentes no llegan, los textos se muestran sin animación
+
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  root.classList.add('intro-pending');
+  const showAll = () => root.classList.remove('intro-pending');
+  const isVisible = (element) => element.getClientRects().length > 0;
+
+  // Una entrada por letra visible. El índice cuenta también espacios y <br>, como en la beta.
+  function readLetters(element) {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    const letters = [];
+    let index = 0;
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeName === 'BR') index++;
+      if (node.nodeType !== Node.TEXT_NODE) continue;
+      let offset = 0;
+      let word = [];
+      for (const char of node.data) {
+        if (!char.trim()) {
+          word = [];
+        } else {
+          const isLetter = /[\p{L}\p{N}]/u.test(char);
+          const range = document.createRange();
+          range.setStart(node, offset);
+          range.setEnd(node, offset + char.length);
+          const span = document.createElement('span');
+          span.className = 'intro-letter';
+          span.style.color = getComputedStyle(node.parentElement).color;
+          const letter = { char, range, span, index, step: -1, width: 0, word: isLetter ? word : [] };
+          if (isLetter) word.push(letter);
+          letters.push(letter);
+        }
+        offset += char.length;
+        index++;
+      }
+    }
+    // Las letras salen a ritmo parejo. Lo que frena es el cambio de signos: todas pasan el mismo tiempo como símbolo,
+    // pero las primeras cambian muchas veces, muy rápido, y las últimas pocas.
+    const last = letters.at(-1).index;
+    for (const letter of letters) {
+      letter.delay = (DURATION - SYMBOL_TIME) * (letter.index / last);
+      const changes = Math.round(FIRST_CHANGES + (LAST_CHANGES - FIRST_CHANGES) * (letter.index / last));
+      letter.symbolTime = SYMBOL_TIME / changes;
+    }
+    return letters;
+  }
+
+  // Un signo o, cada tanto, otra letra de la misma palabra (nunca la que va en ese lugar).
+  // Tampoco repite lo que ya se ve, así cada cambio se nota, ni usa letras mucho más anchas que el lugar, que pisarían a la de al lado.
+  function pickSymbol({ char, word, span, width }) {
+    const differs = (option) => option !== span.textContent && option !== char;
+    const shuffled = word.filter((other) => other.width <= width * 1.25).map((other) => other.char).filter(differs);
+    const options = shuffled.length && Math.random() < LETTER_SHARE ? shuffled : SYMBOLS.filter(differs);
+    return options[Math.floor(Math.random() * options.length)];
+  }
+
+  function animate(element) {
+    const letters = readLetters(element);
+    const layer = document.createElement('span');
+    layer.className = 'intro-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.append(...letters.map((letter) => letter.span));
+    element.append(layer);
+    element.classList.add('is-entering');
+
+    let start = null;
+    let frame = 0;
+
+    const place = () => {
+      const origin = layer.getBoundingClientRect();
+      const boxes = letters.map((letter) => letter.range.getBoundingClientRect());
+      letters.forEach((letter, i) => {
+        const { span } = letter;
+        const box = boxes[i];
+        letter.width = box.width;
+        span.style.left = `${box.left - origin.left}px`;
+        span.style.top = `${box.top - origin.top}px`;
+        span.style.width = `${box.width}px`;
+        span.style.lineHeight = `${box.height}px`;
+      });
+    };
+
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      reducedMotion.removeEventListener('change', finish);
+      layer.remove();
+      element.classList.remove('is-entering');
+    };
+
+    const tick = (time) => {
+      start ??= time;
+      const elapsed = time - start;
+      if (elapsed >= DURATION) return finish();
+      for (const letter of letters) {
+        const local = elapsed - letter.delay;
+        if (local < 0) continue;
+        if (local >= SYMBOL_TIME) {
+          if (letter.span.textContent !== letter.char) letter.span.textContent = letter.char;
+        } else {
+          const step = Math.floor(local / letter.symbolTime);
+          if (step === letter.step) continue;
+          letter.step = step;
+          letter.span.textContent = pickSymbol(letter);
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Si el texto cambia de tamaño a mitad de camino, las letras lo siguen; si se oculta, su entrada termina.
+    const observer = new ResizeObserver(() => (isVisible(element) ? place() : finish()));
+    observer.observe(element);
+    reducedMotion.addEventListener('change', finish);
+    place();
+    frame = requestAnimationFrame(tick);
+  }
+
+  async function open() {
+    try {
+      const texts = [...document.querySelectorAll(TEXTS)];
+      const first = texts.find(isVisible);
+      if (!first) return;
+      const ready = await Promise.race([
+        document.fonts.load(getComputedStyle(first).font).then(() => document.fonts.ready).then(() => true),
+        new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT, false)),
+      ]);
+      if (!ready) return;
+      await new Promise((resolve) => setTimeout(resolve, START_DELAY));
+      if (reducedMotion.matches) return;
+      // Solo los que se ven ahora: la otra versión de cada texto, o la que tape un panel, no se anima después
+      texts.filter(isVisible).forEach(animate);
+    } finally {
+      showAll();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', open);
+})();

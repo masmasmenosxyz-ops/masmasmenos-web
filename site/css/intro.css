@@ -1,0 +1,22 @@
+/*
+ * Entrada de los dos textos del home (js/intro.js).
+ * Durante la entrada, el texto real queda transparente en su lugar y .intro-layer dibuja las letras encima.
+ */
+
+.intro-pending :is(.nav-beta__tagline, .nav-bottom__text, .home__text),
+.is-entering { -webkit-text-fill-color: transparent; }
+.home__text.is-entering { position: relative; }
+
+.intro-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-text-fill-color: currentColor;
+  pointer-events: none;
+  user-select: none;
+}
+.intro-letter {
+  position: absolute;
+  text-align: center;
+  white-space: pre;
+}
