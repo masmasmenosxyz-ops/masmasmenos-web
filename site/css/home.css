@@ -203,6 +203,8 @@
   .home__text--top br { display: none; }
 
   .home-slot:not([data-main]) { display: none; }
+  /* Arriba a la izquierda de la pieza, a 16px de los bordes (frame 1453:17078) */
+  .home-slot__soon { place-items: start; padding: 16px; }
   /* En celulares bajos la pieza se achica en proporción y queda a la izquierda, con el mismo margen de siempre */
   .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); margin-left: 0; }
 
