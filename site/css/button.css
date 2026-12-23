@@ -33,7 +33,7 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  /* Sin transiciones: los estados cambian al instante hasta el PR de animaciones. */
+  /* Los estados cambian al instante; en los grandes con texto, el hover es gradual (más abajo). */
 }
 
 .btn--l {
@@ -63,6 +63,15 @@
 }
 .btn--dark.is-hover  { --btn-bg: var(--black); --btn-fg: var(--gray-01); }
 .btn--clear.is-hover { --btn-fg: var(--gray-04); }
+
+/* Grandes con el texto centrado: el fondo y el color del texto cambian de a poco, al entrar y al salir. Pressed es inmediato */
+.btn--l:not(.btn--icon) {
+  transition: background-color var(--time-move) var(--ease-base), color var(--time-move) var(--ease-base);
+}
+.btn--l:not(.btn--icon):active { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn--l:not(.btn--icon) { transition: none; }
+}
 
 /* Pressed */
 .btn--dark:active,
