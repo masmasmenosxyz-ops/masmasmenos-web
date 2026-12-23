@@ -79,6 +79,14 @@
   from { opacity: 0; transform: translateY(10px); }
 }
 
+/* Cambio de nombre (photos.js): crossfade corto, con el texto apoyado a la derecha. Opacidades lineales, para que sumen siempre 100 % */
+.home-slot__label { justify-content: flex-end; overflow: hidden; transition: width var(--time-touch) var(--ease-base); }
+.home-slot__label .name-in { animation: name-in var(--time-touch) linear; }
+.home-slot__label .name-out { position: absolute; right: var(--pill-px); animation: name-in var(--time-touch) linear reverse forwards; }
+@keyframes name-in {
+  from { opacity: 0; }
+}
+
 @media (min-width: 768px) {
   .home-slot__label { visibility: hidden; animation-name: none; }
   .home-slot.is-hover .home-slot__label { visibility: visible; animation-name: label-in; }
