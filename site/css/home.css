@@ -83,6 +83,32 @@
 }
 
 /*
+ * En desktop con mouse, "Coming soon" sigue al cursor sobre las piezas (js/cursor-soon.js) y el fijo se esconde:
+ * se achica y vuelve a crecer con los mismos tiempos. Va por debajo de las navs y los paneles.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-slot__soon { transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  html[data-cursor-soon] .home-slot__soon { transform: scale(0); transition: transform 180ms ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-slot__soon, html[data-cursor-soon] .home-slot__soon { transition: none; }
+}
+.cursor-soon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  white-space: nowrap;
+  color: var(--white);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+.cursor-soon[hidden] { display: none; }
+
+/*
  * Tablet y mobile (frames 1575:3347 y 1453:17078): los textos van a la izquierda, arriba y abajo de las piezas.
  * Las piezas siguen centradas en el viewport. Si falta alto, primero se achica el aire entre texto y pieza y después la pieza.
  */
