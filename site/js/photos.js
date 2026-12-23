@@ -1,8 +1,11 @@
 // Cambio de fotos del home: cada foto se cubre con un mosaico de signos, el mosaico pasa a los colores
 // de la siguiente y se deshace. Portado de "Transición fotos.html" (Rocío).
 // Las fotos salen del HTML: son las que haya dentro de cada .home-slot__media, y pasan por todas las piezas
-// junto con su label (por ahora solo imágenes, no videos). El orden es el del HTML. Sin dependencias.
+// (por ahora solo imágenes, no videos). El orden es el del HTML. Sin dependencias.
+// Los nombres de los labels van aparte, en data-labels de .home__trio, hasta que cada foto tenga el suyo.
 // Cada pieza va por su cuenta: su foto dura un tiempo al azar (en mobile, siempre el mismo). Con un clic cambia solo esa.
+
+import { changeLabel } from './label-text.js';
 
 const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
 const HOLD_MAX = 6000;
@@ -31,11 +34,13 @@ const slots = [...(trio?.querySelectorAll('.home-slot') ?? [])].map((el, index) 
   media: el.querySelector('.home-slot__media'),
   label: el.querySelector('.home-slot__label'),
   current: index, // número de foto que muestra
+  name: index,    // y número de nombre en el label
   timer: 0,       // próximo cambio
   nextAt: 0,      // y en qué momento es
   run: null,      // cambio en curso: { from, to, t0, swapped, grid, raf }
 }));
-const photos = slots.map(({ media, label }) => ({ img: media?.querySelector(':scope > img'), text: label?.textContent }));
+const photos = slots.map(({ media }) => ({ img: media?.querySelector(':scope > img') }));
+const names = (trio?.dataset.labels ?? '').split('|').map((name) => name.trim()).filter(Boolean);
 
 let resizeTimer = 0;
 
@@ -313,13 +318,12 @@ function isVisible({ media }) {
   return media.clientWidth > 0 && media.clientHeight > 0;
 }
 
-// Cada foto viaja con su alt y su label
+// Cada foto viaja con su alt. El label cambia después, en finish()
 function swap(slot) {
   const { to } = slot.run;
   slot.imgs[slot.current].replaceWith(slot.imgs[to]);
   slot.current = to;
   slot.run.swapped = true;
-  if (slot.label) slot.label.textContent = photos[to].text;
 }
 
 function finish(slot) {
@@ -327,6 +331,10 @@ function finish(slot) {
   if (!slot.run.swapped) swap(slot);
   slot.canvas.hidden = true;
   slot.run = null;
+  if (slot.label && names.length) {
+    slot.name = nextIn(names, slot.name, slots.filter((other) => other !== slot && isVisible(other)).map(({ name }) => name));
+    changeLabel(slot.label, names[slot.name]);
+  }
   schedule(slot);
   whenIdle(prepare);
 }
@@ -358,12 +366,16 @@ function change(slot) {
 
 /* ---------- Cuándo ---------- */
 
-// La que sigue en el orden del HTML, salteando las que ya se ven en otra pieza.
-// Si se están viendo todas, la que sigue: por un rato queda repetida.
+// El que sigue en el orden del HTML, salteando los que ya se ven en otra pieza.
+// Si se están viendo todos, el que sigue: por un rato queda repetido.
+function nextIn(list, current, shown) {
+  const order = list.slice(1).map((_, i) => (current + i + 1) % list.length);
+  return order.find((n) => !shown.includes(n)) ?? order[0] ?? current;
+}
+
 function nextFor(slot) {
   const shown = slots.filter((other) => other !== slot && isVisible(other)).map(({ run, current }) => run?.to ?? current);
-  const order = photos.slice(1).map((_, i) => (slot.current + i + 1) % photos.length);
-  return order.find((photo) => !shown.includes(photo)) ?? order[0];
+  return nextIn(photos, slot.current, shown);
 }
 
 // Al azar, pero que se note: salen más seguido los tiempos cortos y los largos que los del medio,

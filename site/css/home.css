@@ -69,17 +69,28 @@
   position: absolute;
   right: 10px;
   bottom: 10px;
+  animation: label-in 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
+@keyframes label-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+/* Mientras se reescribe (js/label-text.js): el texto queda contra el borde derecho y el ancho lo pone el script */
+.home-slot__label.is-rewriting {
+  justify-content: flex-end;
+  overflow: hidden;
+  white-space: pre;
+}
+.home-slot__label.is-rewriting > span { flex: none; }
 
 @media (min-width: 768px) {
-  .home-slot__label { visibility: hidden; }
-  .home-slot.is-hover .home-slot__label { visibility: visible; }
+  .home-slot__label { visibility: hidden; animation-name: none; }
+  .home-slot.is-hover .home-slot__label { visibility: visible; animation-name: label-in; }
 
   /* Con los dos paneles abiertos no hay label ni "Coming soon" */
   html[data-left-panel][data-right-panel] :is(.home-slot__label, .home-slot__soon) { display: none; }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  .home-slot:hover .home-slot__label { visibility: visible; }
+  .home-slot:hover .home-slot__label { visibility: visible; animation-name: label-in; }
 }
 
 /*
@@ -92,6 +103,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-slot__soon, html[data-cursor-soon] .home-slot__soon { transition: none; }
+  .home-slot .home-slot__label { animation: none !important; }
 }
 .cursor-soon {
   position: fixed;
