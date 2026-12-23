@@ -78,13 +78,6 @@
 @keyframes label-in {
   from { opacity: 0; transform: translateY(10px); }
 }
-/* Mientras se reescribe (js/label-text.js): el texto queda contra el borde derecho y el ancho lo pone el script */
-.home-slot__label.is-rewriting {
-  justify-content: flex-end;
-  overflow: hidden;
-  white-space: pre;
-}
-.home-slot__label.is-rewriting > span { flex: none; }
 
 @media (min-width: 768px) {
   .home-slot__label { visibility: hidden; animation-name: none; }
