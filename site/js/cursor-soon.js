@@ -3,7 +3,7 @@
 //   - va centrado arriba del cursor y lo sigue con retraso;
 //   - se inclina según lo atrasado que viene, hacia el lado del movimiento;
 //   - al entrar en las piezas crece desde cero; al salir se achica.
-// Mientras el cursor está fuera de las piezas, "Coming soon" queda fijo en la del medio (home.css).
+// Con el cursor fuera de las piezas no se ve: el fijo es solo de tablet y mobile (home.css).
 
 const root = document.documentElement;
 const token = (name) => getComputedStyle(root).getPropertyValue(name);
@@ -96,7 +96,6 @@ function setActive(next) {
     soon.hidden = false;
     size = { w: soon.offsetWidth, h: soon.offsetHeight };
   }
-  root.toggleAttribute('data-cursor-soon', active); // home.css esconde el fijo
   scale = { value: scale.value, from: scale.value, to: active ? 1 : 0, t0: performance.now() };
   play();
 }
