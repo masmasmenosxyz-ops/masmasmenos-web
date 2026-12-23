@@ -145,7 +145,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 ## Animaciones
 
-* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: "Coming soon" mientras sigue al cursor, que usa un ease-out, porque la curva se reinicia con cada movimiento del mouse.
+* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Hay dos excepciones: "Coming soon" mientras sigue al cursor, que usa un ease-out, porque la curva se reinicia con cada movimiento del mouse; y las opacidades del crossfade del label, que son lineales, para que los dos nombres sumen siempre 100 %.
 * Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
 * En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
