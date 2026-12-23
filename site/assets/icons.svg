@@ -11,8 +11,9 @@
     <path style="stroke: var(--gray-02)" d="M14.9993 7.99943C14.9993 11.8658 11.8651 15.0001 7.9987 15.0001C4.13234 15.0001 0.998047 11.8658 0.998047 7.99943C0.998047 4.13308 4.13234 0.998779 7.9987 0.998779C11.8651 0.998779 14.9993 4.13308 14.9993 7.99943Z"/>
     <path stroke="currentColor" d="M8.0013 1C11.8677 1 15.002 4.1343 15.002 8.00065C15.002 10.3795 13.8154 12.4812 12.002 13.7463"/>
   </symbol>
-  <symbol id="more" viewBox="0 0 16 16">
-    <path fill="currentColor" d="M8 9.48242C8.55216 9.48242 8.9998 9.93031 9 10.4824C9 11.0347 8.55228 11.4824 8 11.4824C7.44772 11.4824 7 11.0347 7 10.4824C7.0002 9.93031 7.44784 9.48242 8 9.48242ZM8 4.51758C8.55228 4.51758 9 4.96529 9 5.51758C8.9998 6.06969 8.55216 6.51758 8 6.51758C7.44784 6.51758 7.0002 6.06969 7 5.51758C7 4.96529 7.44772 4.51758 8 4.51758Z"/>
+  <symbol id="more" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 3.33337V12.668" vector-effect="non-scaling-stroke"/>
+    <path d="M12.6667 8.00134H3.33203" vector-effect="non-scaling-stroke"/>
   </symbol>
   <symbol id="close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
     <path d="M11 5L4.99888 11.0011"/><path d="M11.0011 11.0017L5 5.00061"/>

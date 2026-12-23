@@ -176,6 +176,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Entrada de los textos, cuándo corre: una sola vez por carga, con las fuentes listas; no se repite al redimensionar ni al abrir paneles, y no tiene hover. Con `prefers-reduced-motion`, o si el JS falla, los textos se ven directo. No se mueven ni cambian sus cortes de línea, y los lectores de pantalla los leen enteros desde el inicio.
 * Texto de abajo con la lista de legales abierta (⋮), en mobile: se oculta y vuelve al cerrarla. Animación: PENDIENTE.
 * Texto de la nav de abajo: no es fijo, va cambiando. Cambian las palabras en negro (more / más, less / menos, con traducciones reales en distintos idiomas) y las que las siguen. Cada cuánto y con qué animación: PENDIENTE.
+* Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 400 ms con un ease-out marcado (`cubic-bezier(0.16, 1, 0.3, 1)`). Al salir vuelve con la misma curva y duración, después de 80 ms. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
 * Logo de la nav: va alternando entre la palabra y el signo. Cada cuánto y con qué animación: PENDIENTE.
 
 ## Pendiente de decidir (no implementar hasta que Rocío lo defina)
