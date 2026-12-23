@@ -69,7 +69,7 @@
   position: absolute;
   right: 10px;
   bottom: 10px;
-  animation: label-in 400ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: label-in 600ms cubic-bezier(0.33, 1, 0.68, 1) backwards; /* ease-out */
 }
 @keyframes label-in {
   from { opacity: 0; transform: translateY(10px); }
