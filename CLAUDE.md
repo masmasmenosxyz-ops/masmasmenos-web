@@ -145,7 +145,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 ## Animaciones
 
-* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: "Coming soon" mientras sigue al cursor, que usa un ease-out, porque la curva se reinicia con cada movimiento del mouse.
+* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse.
 * Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
 * En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
@@ -158,6 +158,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Idioma de los textos legales: inglés por ahora, sin selector. El español queda guardado en la página.
 * Los textos legales van con "Barcelona" como dirección y sin NIE.
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
+* Menú deshabilitado, hover (desde 1024 px y solo con mouse; `1592:11904`): aparece "In a bit!" abajo del cursor y lo sigue solo mientras está sobre el botón. Va centrado, a 26 px de la punta: con el cursor en el centro del botón queda en el lugar de Figma. Se mueve igual que "Coming soon": mismo retraso, inclinación, entrada, salida y comportamiento con `prefers-reduced-motion`. En tablet y mobile no aparece.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
 * Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos.
