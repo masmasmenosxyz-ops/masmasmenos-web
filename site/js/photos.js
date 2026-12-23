@@ -5,7 +5,6 @@
 // Los nombres de los labels van aparte, en data-labels de .home__trio, hasta que cada foto tenga el suyo.
 // Cada pieza va por su cuenta: su foto dura un tiempo al azar (en mobile, siempre el mismo). Con un clic cambia solo esa.
 
-import { changeLabel } from './label-text.js';
 import { changeWord } from './bottom-words.js';
 
 const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
@@ -334,7 +333,7 @@ function finish(slot) {
   slot.run = null;
   if (slot.label && names.length) {
     slot.name = nextIn(names, slot.name, slots.filter((other) => other !== slot && isVisible(other)).map(({ name }) => name));
-    changeLabel(slot.label, names[slot.name]);
+    slot.label.textContent = names[slot.name];
   }
   schedule(slot);
   whenIdle(prepare);
