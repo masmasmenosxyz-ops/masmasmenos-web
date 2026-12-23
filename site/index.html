@@ -61,11 +61,13 @@
     </span>
 
     <nav class="nav-beta__actions" aria-label="Principal">
-      <!-- Beta: el menú todavía no existe -->
-      <button class="btn btn--dark btn--m nav-beta__menu" type="button" disabled title="Próximamente">
-        <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
-        <span class="btn__label">menu</span>
-      </button>
+      <!-- Beta: el menú todavía no existe. En desktop, js/cursor-text.js muestra el title junto al cursor -->
+      <span class="nav-beta__menu-area">
+        <button class="btn btn--dark btn--m nav-beta__menu" type="button" disabled title="In a bit!">
+          <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+          <span class="btn__label">menu</span>
+        </button>
+      </span>
       <button class="btn btn--dark btn--m btn--icon" type="button" data-panel-open="contact" aria-controls="contact" aria-expanded="false" aria-label="Get in touch">
         <svg class="btn__icon" aria-hidden="true"><use href="assets/icons.svg#send"></use></svg>
       </button>
@@ -446,6 +448,6 @@
   <script src="js/contact.js" type="module"></script>
   <script src="js/nav.js" type="module"></script>
   <script src="js/photos.js" type="module"></script>
-  <script src="js/cursor-soon.js" type="module"></script>
+  <script src="js/cursor-text.js" type="module"></script>
 </body>
 </html>

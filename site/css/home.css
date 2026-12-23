@@ -98,7 +98,7 @@
 }
 
 /*
- * En desktop con mouse no hay "Coming soon" fijo: solo aparece en el cursor, sobre las piezas (js/cursor-soon.js).
+ * En desktop con mouse no hay "Coming soon" fijo: solo aparece en el cursor, sobre las piezas (js/cursor-text.js).
  * El de la pieza queda transparente, para los lectores de pantalla. El del cursor va por debajo de las navs y los paneles.
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
@@ -107,20 +107,23 @@
 @media (prefers-reduced-motion: reduce) {
   .home-slot .home-slot__label { animation: none !important; }
 }
-.cursor-soon {
+/* Los textos que siguen al cursor (js/cursor-text.js) */
+.cursor-text {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 10;
-  font: var(--text-h2);
-  letter-spacing: var(--tracking-h2);
   white-space: nowrap;
-  color: var(--white);
   pointer-events: none;
   user-select: none;
   will-change: transform;
 }
-.cursor-soon[hidden] { display: none; }
+.cursor-text[hidden] { display: none; }
+.cursor-text--soon {
+  z-index: 10;
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  color: var(--white);
+}
 
 /*
  * Tablet y mobile (frames 1575:3347 y 1453:17078): los textos van a la izquierda, arriba y abajo de las piezas.

@@ -84,6 +84,20 @@
   gap: 2px;
 }
 
+/* "In a bit!" al hacer hover en el menú deshabilitado (1592:11904), sobre la nav. Lo mueve js/cursor-text.js */
+.nav-beta__menu-area { display: flex; }
+.cursor-text--menu {
+  z-index: 21;
+  font: var(--text-body-medium);
+  letter-spacing: var(--tracking-body);
+  color: var(--gray-02);
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* El hover lo toma el contenedor: no todos los navegadores avisan el mouse sobre un botón deshabilitado */
+  .nav-beta__menu-area { cursor: not-allowed; }
+  .nav-beta__menu { pointer-events: none; }
+}
+
 @media (max-width: 1023.98px) {
   .nav-beta { height: 80px; }
   .nav-beta__logo { left: 12px; top: 30.8px; }
