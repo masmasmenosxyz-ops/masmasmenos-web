@@ -98,5 +98,6 @@
   --time-touch: 200ms;               /* respuestas chicas, y lo que se va */
   --time-move: 400ms;                /* algo que se corre o aparece en el lugar */
   --time-enter: 600ms;               /* lo que entra con calma */
+  --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
   /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
 }

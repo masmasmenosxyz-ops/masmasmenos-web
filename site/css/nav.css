@@ -164,14 +164,14 @@
 
 /*
  * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha
- * (pedido de Rocío, 23-dic). Al salir vuelve igual y con un mini delay, así al pasar de un botón a otro
- * el anterior queda un instante atrás.
+ * (pedido de Rocío, 23-dic). Al salir espera un poco antes de volver, así al pasar de un botón a otro
+ * el anterior queda un instante corrido.
  */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .legal .btn {
     --legal-shift: 18px;
     position: relative;
-    transition: transform var(--time-move) var(--ease-base) 80ms;
+    transition: transform var(--time-move) var(--ease-base) var(--delay-nav);
   }
   .legal .btn:hover { transform: translateX(var(--legal-shift)); transition-delay: 0ms; }
   /* Cubre el hueco que deja al correrse: sin esto, con el mouse en el borde izquierdo el botón va y viene */
@@ -204,8 +204,8 @@
 [data-legal-toggle][aria-expanded="true"] .btn__icon { transform: rotate(45deg) scale(0.909); }
 
 
-/* Rotación del + a la cruz, al abrir y al cerrar (pedido de Rocío, 23-dic) */
-[data-legal-toggle] .btn__icon { transition: transform var(--time-touch) var(--ease-base); }
+/* Rotación del + a la cruz, al abrir y al cerrar: arranca un poco después del clic (pedido de Rocío, 23-dic) */
+[data-legal-toggle] .btn__icon { transition: transform var(--time-touch) var(--ease-base) var(--delay-nav); }
 @media (prefers-reduced-motion: reduce) {
   [data-legal-toggle] .btn__icon { transition: none; }
 }
