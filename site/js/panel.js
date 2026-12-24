@@ -119,7 +119,7 @@ document.querySelectorAll('[data-panel-scroll]').forEach((s) => {
 const CONSENT_KEY = 'masmasmenos.analytics-consent.v1';
 const SAVED = { granted: '“Yes” Saved.', denied: '“No, thanks” Saved.' };
 const SAVED_CLOSE_MS = 2000;  // cuánto se ve "Saved." antes de que el panel se cierre solo
-const FIRST_VISIT_MS = 5000;  // cuánto tarda en abrirse solo si todavía no hay respuesta
+const FIRST_VISIT_MS = 5000;  // cuánto tarda en abrirse solo si todavía no hay respuesta, desde que termina la entrada del home (js/intro.js)
 const cookies = document.getElementById('cookie-policy');
 
 function readConsent() {
@@ -168,5 +168,5 @@ if (cookies) {
     if (stack.length) { setTimeout(askOnFirstVisit, FIRST_VISIT_MS); return; }
     openPanel(cookies);
   };
-  if (window === window.top) setTimeout(askOnFirstVisit, FIRST_VISIT_MS);
+  if (window === window.top) Promise.resolve(window.homeIntro).then(() => setTimeout(askOnFirstVisit, FIRST_VISIT_MS));
 }
