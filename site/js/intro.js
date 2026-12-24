@@ -1,7 +1,7 @@
 // Entrada del home. Corre una vez por carga:
 //   1. Las piezas: tres signos negros que se abren hasta llenarlas y muestran las fotos. La animación está en css/signs.css.
-//   2. Con las piezas completas, las navs, "Coming soon" y el label (también en css/signs.css).
-//   3. El título, apenas empiezan a entrar las navs, y cuando termina, "More character…". Cada uno en su versión de desktop (en las navs)
+//   2. Mientras se completa la última, las navs, "Coming soon" y el label (también en css/signs.css).
+//   3. El título, apenas empiezan a entrar las navs, y cuando está por terminar, "More character…". Cada uno en su versión de desktop (en las navs)
 //      y la de tablet y mobile (en .home).
 // Va en el <head> y sin defer: oculta todo antes del primer pintado. Si este archivo no carga, se ve igual.
 // window.homeIntro es una promesa que se cumple cuando terminan las piezas y las navs: photos.js y panel.js la esperan.
@@ -14,7 +14,8 @@
   const BOTTOM_TEXT = '.nav-bottom__text, .home__text--bottom';
   const SYMBOLS = ['+', '−', '_', '.'];
   const LETTER_SHARE = 1 / 3;        // chance de mostrar una letra de la misma palabra en vez de un signo, si hay alguna que entre (da cerca de 1 de cada 4)
-  const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto. El de abajo arranca cuando termina el título
+  const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto
+  const BOTTOM_DELAY = 1700;         // ms: el texto de abajo arranca esto después que el título, 0,3 s antes de que termine
   const FIRST_CHANGES = 8;           // signos por los que pasa la primera letra
   const LAST_CHANGES = 1;            // y la última: entre una y otra, la cantidad baja de a poco
   const SYMBOL_TIME = 460;           // ms que cada letra pasa como símbolo
@@ -84,7 +85,7 @@
   }
 
   function animate(element) {
-    const offset = element.matches(BOTTOM_TEXT) ? DURATION : 0;
+    const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_DELAY : 0;
     const letters = readLetters(element);
     const layer = document.createElement('span');
     layer.className = 'intro-layer';
@@ -147,7 +148,7 @@
 
   const wait = (ms, value) => new Promise((resolve) => setTimeout(resolve, ms, value));
 
-  // Las piezas y, al completarse, las navs: termina cuando ya se ve todo eso. Avisa antes, con startTexts, cuando le toca al título
+  // Las piezas y las navs: termina cuando ya se ve todo eso. Avisa antes, con startTexts, cuando le toca al título
   async function openPieces(startTexts) {
     try {
       const trio = document.querySelector('.home__trio');
