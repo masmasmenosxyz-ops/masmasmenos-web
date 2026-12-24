@@ -30,6 +30,12 @@ jobs:
           cp -R site publicar
           rm publicar/botones.html publicar/css/test-page.css publicar/js/test-page.js publicar/README.md
 
+      - name: Versionar CSS y JS, para que el navegador no use los viejos de la caché
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -E -i "s#((href|src)=\"(css|js)/[^\"?]+\.(css|js))\"#\1?v=$V\"#g" publicar/*.html
+          sed -E -i "s#(['\"]\./[^'\"?]+\.js)(['\"])#\1?v=$V\2#g" publicar/js/*.js
+
       - name: Frenar si quedó un texto pendiente
         run: |
           if grep -rnE '\[(PENDIENTE|PENDING)' publicar --include='*.html' --include='*.js'; then
