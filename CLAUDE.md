@@ -128,8 +128,11 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * El botón Send arranca apagado y se prende solo con email válido, mensaje escrito y la privacidad tildada.
 * Solo hay error inline en el email inválido, y aparece al salir del campo. Con el campo vacío o sin tildar la privacidad no se muestra error: Send queda apagado.
 * Botón Send: `Clear` L, no `Dark`. Send prendido y "Try again" van en Clear Default.
+* Hover de los campos y del checkbox (solo con mouse): la línea aparece con fade en 0,4 s y se va en 0,2 s, con la curva base. El placeholder se aclara al mismo ritmo. Foco y error son inmediatos.
 * Sending: los campos y el checkbox quedan deshabilitados, con lo que la persona escribió a la vista y atenuado.
-* Sent: los dos campos se colapsan y aparece el mensaje de confirmación, dentro del mismo panel. A los 3 segundos el panel se cierra solo. Easing y duración de las animaciones: PENDIENTE.
+* Sending, ícono: el anillo se llena de 0 a 100 % en 2 s, desde arriba y en sentido horario, con la curva base. "Sent" espera a que se complete la vuelta. Si el envío tarda más, el anillo se vacía en 0,4 s y se vuelve a llenar. Un error lo corta en el momento.
+* Sent: la caja del campo de arriba baja y se mete en la de abajo, en 0,4 s con la curva base; queda una sola caja del alto de la de abajo (156 px; en Figma todavía tiene 221). El texto del email no baja: queda quieto, con la misma tipografía, y se transforma en "Success!" en 0,6 s, pasando por signos y letras. "Message sent. Thanks." y la bajada entran en la caja, subiendo. A los 3 segundos el panel se cierra solo.
+* Mensajes de enviado y de error (también el de email inválido): entran subiendo 10 px y de opacidad 0 a 100 %, en 0,6 s con la curva base. El de enviado espera 0,2 s.
 * Error: los campos vuelven a estar habilitados y conservan lo escrito. "Try again" vuelve a intentar el envío.
 * Al reabrir el panel: después de Sent aparece vacío; después de Error conserva lo escrito.
 * El envío va a Formspree, al mismo formulario que la beta. Anti-spam: el filtro de Formspree. No sumar campos extra (honeypot) sin aprobación de Rocío.
@@ -146,9 +149,9 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ## Animaciones
 
 * Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse.
-* Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos. Los cambios de signos y letras van por pasos, sin curva.
+* Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos y para llenar el anillo de Sending. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
-* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
+* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
 * Con `prefers-reduced-motion` no se anima nada.
 
 ## Definido
