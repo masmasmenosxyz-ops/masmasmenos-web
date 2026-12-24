@@ -66,7 +66,7 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 * Breakpoints: 390 / 768 / 1440. Desktop usa 12 columnas, tablet 12 y mobile 10 (a propósito).
 * Módulos de proyecto: solo margen lateral, sin padding vertical. El espacio entre módulos lo pone un spacer en código.
 * Superficies flotantes: el panel de contacto y el lightbox, oscuros, con `ink`, nunca blancos. Los paneles de texto (legal notice, privacy policy, cookies) son claros. El blur sale del estilo `Surface/Blur 20`.
-* Primera grid del hero: siempre centrada en la altura del viewport.
+* Primera grid del hero: siempre centrada en la altura del viewport, sea cual sea la proporción de las piezas, en todos los tamaños y con los paneles cerrados o abiertos.
 * Wordmark: "MasMásMenos", con acento en la segunda más. Hay un único logo animado en la nav.
 * No agregar componentes ni variantes que no existan en Figma.
 
@@ -87,7 +87,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * El panel empuja el contenido, no lo tapa. El área de contenido es el viewport menos los paneles abiertos.
 * Las imágenes se escalan para entrar en el espacio que queda. No se recortan. Excepciones: la tira de mobile (ver "Mobile") y las tres tiras de tablet.
-* Entre 768 y 1023 px con los dos paneles abiertos, las tres piezas del home quedan como tiras verticales recortadas, de 471 px de alto (`1571:3261`). Van centradas en el alto; en ventanas bajas empiezan debajo del logo vertical y se acortan.
+* Entre 768 y 1023 px con los dos paneles abiertos, las tres piezas del home quedan como tiras verticales recortadas, de 471 px de alto (`1571:3261`). En ventanas bajas se acortan igual arriba y abajo, para no tocar el logo vertical.
 * La nav vive dentro del área de contenido que se empuja.
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
 * El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
@@ -152,7 +152,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 ## Animaciones
 
-* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Única excepción: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse.
+* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Hay dos excepciones: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse; y las opacidades del crossfade del label, que son lineales, para que los dos nombres sumen siempre 100 %.
 * Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos y para llenar el anillo de Sending. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
 * En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill` y `--delay-nav`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
@@ -168,15 +168,15 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Menú deshabilitado, hover (desde 1024 px y solo con mouse; `1592:11904`): aparece "In a bit!" abajo del cursor y lo sigue solo mientras está sobre el botón. Va centrado, a 26 px de la punta: con el cursor en el centro del botón queda en el lugar de Figma. Se mueve igual que "Coming soon": mismo retraso, inclinación, entrada, salida y comportamiento con `prefers-reduced-motion`. En tablet y mobile no aparece.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
-* Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos.
+* Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos, en 4:5 (1080 × 1350 y 640 × 800), igual que en Figma. Los assets se hacen en esa medida, así no se recortan.
 * Home beta, "Coming soon": en desktop con mouse no hay texto fijo, solo aparece con el hover, siguiendo al cursor. En tablet va fijo y centrado en la pieza del medio (también en pantallas táctiles de 1024 px o más); en mobile, siempre fijo, arriba a la izquierda de la pieza, a 16 px de los bordes (`1453:17078`).
 * Home beta, "Coming soon" que sigue al cursor (desde 1024 px y solo con mouse; referencia: https://annnimate.com/animations/custom-cursor): con el cursor fuera de las piezas no se ve. Al entrar en cualquiera de las tres aparece centrado arriba del cursor, a 3 px de la punta, y lo sigue con retraso (0,6 s hasta alcanzarlo, frenando al final). Se inclina hacia el lado del movimiento según cuánto viene atrasado (1° cada 10 px, hasta 12°). Crece desde cero en 0,4 s, sin rebote, y al salir se achica en 0,2 s, con la curva base. Entre una pieza y otra no se corta. El cursor del sistema se sigue viendo. Va por debajo de las navs y los paneles. Con `prefers-reduced-motion` acompaña al cursor sin retraso, inclinación ni crecimiento.
 * Home beta, label del proyecto: en desktop aparece al hacer hover; en mobile está siempre visible. Va abajo a la derecha de la pieza.
 * Home beta, entrada del label: sube 10 px y pasa de opacidad 0 a 100 % en 0,6 s, con la curva base. En desktop, cada vez que aparece con el hover; en mobile, una vez al cargar.
 * Home beta, cambio de texto del label: el nombre cambia junto con la foto, a mitad (50 %) de su animación, con un crossfade de 0,2 s: el viejo se va mientras entra el nuevo. El pill acompaña el largo del texto y su borde derecho no se mueve. Con `prefers-reduced-motion` cambia directo.
-* Home beta, nombres de los labels, por ahora: Adiós adiós, $360, MEM, Piso Pared, Nexia - Spectral Echoes. Sin la palabra "branding". Rotan en ese orden, aparte de las fotos, hasta que cada una tenga su nombre.
+* Home beta, nombres de los labels: adiosadios, mem, pisopared, nexia, estudioestudio, en minúscula. Cada pieza lleva el suyo: es la primera parte del nombre del archivo, antes del "_".
 * Home beta, desktop con los dos paneles abiertos: no se ven ni el label ni "Coming soon". Con uno solo se mantienen.
-* Home beta, cambio de fotos: cada pieza cambia por su cuenta, a destiempo. Desde 768 px, cada foto dura un tiempo al azar, entre 3 y 6 segundos, con más tiempos cortos y largos que intermedios para que se note la diferencia, y se busca que haya al menos 1 segundo entre el cambio de una pieza y el de otra. Al cargar, una pieza al azar cambia a los 2 segundos. En mobile, siempre 4 segundos. Con un clic cambia solo esa pieza. No cambian con hover. Por ahora las tres fotos que hay pasan por todas las piezas, evitando repetir; con solo tres, seguido hay dos iguales a la vista. Orden final: PENDIENTE.
+* Home beta, cambio de fotos: cada pieza cambia por su cuenta, a destiempo. Desde 768 px, cada foto dura un tiempo al azar, entre 3 y 6 segundos, con más tiempos cortos y largos que intermedios para que se note la diferencia, y se busca que haya al menos 1 segundo entre el cambio de una pieza y el de otra. Al cargar, una pieza al azar cambia a los 2 segundos. En mobile, siempre 4 segundos. Con un clic cambia solo esa pieza. No cambian con hover. Son 13, entre imágenes y videos, y pasan al azar por todas las piezas; no hay dos del mismo proyecto a la vista. Al cargar se ven siempre las tres primeras.
 * Home beta, animación del cambio de fotos (sale de `Transición fotos.html`, de Rocío): un mosaico de celdas con signos (+ − . _) y letras de "MÁS MÁS MENOS" cubre la foto, de celdas chicas a grandes (5 a 28 px). A mitad pasa a los colores de la foto nueva con un barrido irregular, vuelve a celdas chicas y se deshace. Dura 1 s. Los colores de las celdas salen de las fotos. Con `prefers-reduced-motion` la foto cambia sin animación.
 * Home beta, cambio de fotos con paneles: siguen cambiando solas. Un clic en una pieza con un panel abierto solo cierra el panel.
 * Home beta: las piezas no llevan link ni cursor de link. El clic solo cambia la foto: va con el cursor normal, sin foco de teclado ni aviso al lector de pantalla.
@@ -185,7 +185,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
-* Home beta, mobile: la tagline, la imagen y el texto de abajo son un solo bloque, siempre centrado en el alto del viewport, sea cual sea. La página del home no scrollea.
+* Home beta, mobile: la imagen va centrada en el alto del viewport, con la tagline y el texto de abajo pegados arriba y abajo. La página del home no scrollea.
 * Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
 * Tagline y texto de abajo con paneles: por debajo de 768 px se ocultan con cualquier panel abierto; desde 768 px, solo con los dos. Excepción: entre 1024 y 1381 px la tagline de la nav también se oculta con uno solo, porque no entra.
 * Home beta, entrada de los textos (la tagline y el texto de abajo, en todas sus versiones): al cargar aparecen letra por letra, a ritmo parejo. La tagline arranca medio segundo después de que la página está lista, y el texto de abajo, medio segundo después que ella. Cada uno dura 2 segundos. Cada letra pasa 460 ms como símbolo y después queda la letra real, siempre en su color. Lo que desacelera es el cambio de símbolos: la primera letra cambia 8 veces, muy rápido, y la cantidad baja de a poco hasta 1 en la última. Los símbolos son + − _ . y, más o menos en uno de cada cuatro cambios, letras de la misma palabra desordenadas (en "focused", una c, una u, una d…), nunca la que va en ese lugar. Nunca se repite el mismo dos veces seguidas.
@@ -206,7 +206,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
 * Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
-* Piezas del home: duración y easing del hover, texto alternativo de cada imagen y qué nombre de label va con cada foto.
+* Piezas del home: duración y easing del hover, y texto alternativo de cada imagen.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.
 
 ## Pendientes conocidos del repo
