@@ -89,35 +89,55 @@
   </header>
 
   <!-- Home beta: M/Home/Slot x3. En mobile se ve solo la pieza con data-main.
-       Imagen o video: reemplazar el <img> de .home-slot__media por otro <img> o por un <video>.
+       Cada pieza es un <img> o un <video> con su nombre en data-label, que es lo que dice el label mientras se ve.
+       Las tres que se ven al cargar están en los slots; las demás, en el <template> del final. Rotan al azar: js/photos.js.
        "Coming soon" es opcional: lo muestra la pieza que incluye .home-slot__soon (solo la del medio).
-       PENDIENTE (Rocío): imágenes o videos reales (las de ahora son provisorias, de Figma),
-       el alt de cada imagen (hoy vacío) y qué nombre va con cada foto. Por ahora los nombres rotan aparte, en el orden de data-labels;
-       los tres primeros son los que se ven al cargar. -->
+       PENDIENTE (Rocío): el alt de cada imagen (hoy vacío). -->
   <main class="home">
     <!-- Por debajo de 1024px los dos textos van acá, arriba y abajo de las piezas.
          Desde 1024px la bajada está en M/Nav/Beta y el texto de abajo en M/Nav/Bottom: si cambia el copy, cambiarlo en los dos lugares. -->
     <p class="home__text home__text--top"><span>A studio focused on <br>360° branding, creative direction, website design &amp; development. <em>2-3 Week deliveries.</em></span></p>
-    <div class="home__trio" data-labels="Adiós adiós | $360 | MEM | Piso Pared | Nexia - Spectral Echoes">
+    <div class="home__trio">
       <figure class="home-slot">
         <div class="home-slot__media">
-          <img src="assets/home/provisoria-1.jpg" alt="" width="1080" height="1350" loading="lazy">
+          <img data-label="adiosadios" src="assets/home/proyectos/adiosadios_01-1080.webp" srcset="assets/home/proyectos/adiosadios_01-640.webp 640w, assets/home/proyectos/adiosadios_01-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
         </div>
-        <figcaption class="pill home-slot__label">Adiós adiós</figcaption>
+        <figcaption class="pill home-slot__label">adiosadios</figcaption>
       </figure>
       <figure class="home-slot" data-main>
         <div class="home-slot__media">
-          <img src="assets/home/provisoria-2.jpg" alt="" width="1080" height="1350">
+          <img data-label="mem" src="assets/home/proyectos/mem_02-1080.webp" srcset="assets/home/proyectos/mem_02-640.webp 640w, assets/home/proyectos/mem_02-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
         </div>
         <p class="home-slot__soon">Coming soon</p>
-        <figcaption class="pill home-slot__label">$360</figcaption>
+        <figcaption class="pill home-slot__label">mem</figcaption>
       </figure>
       <figure class="home-slot">
         <div class="home-slot__media">
-          <img src="assets/home/provisoria-3.jpg" alt="" width="1080" height="1350" loading="lazy">
+          <img data-label="pisopared" src="assets/home/proyectos/pisopared_03-1080.webp" srcset="assets/home/proyectos/pisopared_03-640.webp 640w, assets/home/proyectos/pisopared_03-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
         </div>
-        <figcaption class="pill home-slot__label">MEM</figcaption>
+        <figcaption class="pill home-slot__label">pisopared</figcaption>
       </figure>
+      <!-- Las demás piezas de la rotación. Se cargan de a una después de las tres primeras (js/photos.js) -->
+      <template data-pieces>
+        <img data-label="mem" src="assets/home/proyectos/mem_04-1080.webp" srcset="assets/home/proyectos/mem_04-640.webp 640w, assets/home/proyectos/mem_04-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <video data-label="adiosadios" poster="assets/home/proyectos/adiosadios_04-poster.webp" width="1080" height="1350" autoplay muted loop playsinline preload="metadata">
+          <source media="(max-width: 767.98px)" src="assets/home/proyectos/adiosadios_04-640.mp4" type="video/mp4">
+          <source src="assets/home/proyectos/adiosadios_04-1080.webm" type="video/webm">
+          <source src="assets/home/proyectos/adiosadios_04-1080.mp4" type="video/mp4">
+        </video>
+        <img data-label="nexia" src="assets/home/proyectos/nexia_05-1080.webp" srcset="assets/home/proyectos/nexia_05-640.webp 640w, assets/home/proyectos/nexia_05-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <img data-label="nexia" src="assets/home/proyectos/nexia_06-1080.webp" srcset="assets/home/proyectos/nexia_06-640.webp 640w, assets/home/proyectos/nexia_06-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <img data-label="adiosadios" src="assets/home/proyectos/adiosadios_07-1080.webp" srcset="assets/home/proyectos/adiosadios_07-640.webp 640w, assets/home/proyectos/adiosadios_07-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <img data-label="mem" src="assets/home/proyectos/mem_08-1080.webp?v=2" srcset="assets/home/proyectos/mem_08-640.webp?v=2 640w, assets/home/proyectos/mem_08-1080.webp?v=2 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <img data-label="pisopared" src="assets/home/proyectos/pisopared_09-1080.webp" srcset="assets/home/proyectos/pisopared_09-640.webp 640w, assets/home/proyectos/pisopared_09-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <video data-label="pisopared" poster="assets/home/proyectos/pisopared_11-poster.webp" width="1080" height="1350" autoplay muted loop playsinline preload="metadata">
+          <source media="(max-width: 767.98px)" src="assets/home/proyectos/pisopared_11-640.mp4" type="video/mp4">
+          <source src="assets/home/proyectos/pisopared_11-1080.webm" type="video/webm">
+          <source src="assets/home/proyectos/pisopared_11-1080.mp4" type="video/mp4">
+        </video>
+        <img data-label="estudioestudio" src="assets/home/proyectos/estudioestudio_13-1080.webp" srcset="assets/home/proyectos/estudioestudio_13-640.webp 640w, assets/home/proyectos/estudioestudio_13-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+        <img data-label="estudioestudio" src="assets/home/proyectos/estudioestudio_14-1080.webp" srcset="assets/home/proyectos/estudioestudio_14-640.webp 640w, assets/home/proyectos/estudioestudio_14-1080.webp 1080w" sizes="(min-width: 768px) 33vw, 100vw" alt="" width="1080" height="1350" loading="lazy">
+      </template>
     </div>
     <p class="home__text home__text--bottom"><span>More <em><span data-word>character</span>,</em><br>Más <em><span data-word>engagement</span>,</em><br>Less <em><span data-word>drama</span>.</em></span></p>
   </main>
