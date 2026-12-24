@@ -2,7 +2,7 @@
  * Entrada de las piezas del home (js/intro.js), una vez por carga. En cada una sube una barra, a las dos primeras les crece
  * el brazo del + y la última queda como − (vertical, como en Figma 1605:12525). Los signos son negros y se abren hasta
  * llenar la pieza, de izquierda a derecha: ahí aparece la foto. En mobile, la única pieza es un +.
- * El resto (navs, textos, "Coming soon" y label) entra cuando la última pieza está completa.
+ * Las navs, "Coming soon" y el label entran cuando la última pieza está completa.
  * <html> lleva .signs desde antes del primer pintado y .signs-run mientras corre; al terminar no queda ninguna de las dos.
  */
 
@@ -81,7 +81,7 @@
   to { --b: 50; --a: 50; }
 }
 
-/* Todo lo que no son las piezas. Los dos textos los maneja js/intro.js, que arranca con el fade de "Coming soon" */
+/* Todo lo que no son las piezas. Los dos textos vienen después: los maneja js/intro.js */
 .signs:not(.signs-run) :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon, .home-slot__label) { opacity: 0; animation: none; }
 .signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon) { animation: signs-ui var(--time-enter) var(--ease-base) var(--signs-end) backwards; }
 @keyframes signs-show { from { opacity: 0; } }

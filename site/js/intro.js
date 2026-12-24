@@ -1,7 +1,8 @@
 // Entrada del home. Corre una vez por carga:
 //   1. Las piezas: tres signos negros que se abren hasta llenarlas y muestran las fotos. La animación está en css/signs.css.
-//   2. Con las piezas completas, las navs y los dos textos: el título y, un poco después, "More character…", cada uno
-//      en su versión de desktop (en las navs) y la de tablet y mobile (en .home).
+//   2. Con las piezas completas, las navs, "Coming soon" y el label (también en css/signs.css).
+//   3. Después el título y, cuando termina, "More character…". Cada uno en su versión de desktop (en las navs)
+//      y la de tablet y mobile (en .home).
 // Va en el <head> y sin defer: oculta todo antes del primer pintado. Si este archivo no carga, se ve igual.
 // window.homeIntro es una promesa que se cumple cuando terminan las piezas y las navs: photos.js y panel.js la esperan.
 //
@@ -13,8 +14,7 @@
   const BOTTOM_TEXT = '.nav-bottom__text, .home__text--bottom';
   const SYMBOLS = ['+', '−', '_', '.'];
   const LETTER_SHARE = 1 / 3;        // chance de mostrar una letra de la misma palabra en vez de un signo, si hay alguna que entre (da cerca de 1 de cada 4)
-  const BOTTOM_OFFSET = 500;         // ms que el texto de abajo arranca después del título
-  const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto
+  const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto. El de abajo arranca cuando termina el título
   const FIRST_CHANGES = 8;           // signos por los que pasa la primera letra
   const LAST_CHANGES = 1;            // y la última: entre una y otra, la cantidad baja de a poco
   const SYMBOL_TIME = 460;           // ms que cada letra pasa como símbolo
@@ -83,7 +83,7 @@
   }
 
   function animate(element) {
-    const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_OFFSET : 0;
+    const offset = element.matches(BOTTOM_TEXT) ? DURATION : 0;
     const letters = readLetters(element);
     const layer = document.createElement('span');
     layer.className = 'intro-layer';
@@ -146,8 +146,8 @@
 
   const wait = (ms, value) => new Promise((resolve) => setTimeout(resolve, ms, value));
 
-  // Las piezas. Avisa con onFull cuando están completas, y termina cuando ya se ve también la nav
-  async function openPieces(onFull) {
+  // Las piezas y, al completarse, las navs: termina cuando ya se ve todo eso
+  async function openPieces() {
     try {
       const trio = document.querySelector('.home__trio');
       if (!hasSigns || !trio) return;
@@ -155,17 +155,15 @@
       const photos = [...trio.querySelectorAll('img')].filter(isVisible);
       await Promise.race([Promise.allSettled(photos.map((img) => img.decode())), wait(PHOTO_TIMEOUT)]);
       if (reducedMotion.matches) return;
-      // El fade de "Coming soon" empieza junto con el de la nav
-      trio.addEventListener('animationstart', ({ animationName }) => { if (animationName === 'signs-ui') onFull(); });
       root.classList.add('signs-run');
+      // Alcanza con las del trío: el fade de "Coming soon" va junto con el de las navs
       await Promise.allSettled(trio.getAnimations({ subtree: true }).map(({ finished }) => finished));
     } finally {
       root.classList.remove('signs', 'signs-run');
-      onFull();
     }
   }
 
-  async function openTexts(full) {
+  async function openTexts(pieces) {
     try {
       const texts = [...document.querySelectorAll(TEXTS)];
       const first = texts.find(isVisible);
@@ -175,7 +173,7 @@
         wait(FONT_TIMEOUT, false),
       ]);
       if (!ready) return;
-      await full;
+      await pieces;
       if (reducedMotion.matches) return;
       // Solo los que se ven ahora: la otra versión de cada texto, o la que tape un panel, no se anima después
       texts.filter(isVisible).forEach(animate);
@@ -186,7 +184,9 @@
 
   window.homeIntro = new Promise((resolve) => {
     document.addEventListener('DOMContentLoaded', () => {
-      openTexts(new Promise((onFull) => { openPieces(onFull).then(resolve, resolve); }));
+      const pieces = openPieces().catch(() => {});
+      pieces.then(resolve);
+      openTexts(pieces);
     });
   });
 })();
