@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- iPhone y iPad agrandan la página al tocar un campo con letra de menos de 16 px, y queda corrida. Esto lo evita;
+       el zoom con los dedos sigue andando. Solo iOS: en Android bloquearía ese zoom. -->
+  <script>if (window.CSS && CSS.supports('-webkit-touch-callout', 'none')) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';</script>
   <title>másmasmenos</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <!-- Buscadores y vista previa al compartir el link. El texto es el de la tagline: si cambia, cambiarlo también acá. -->
