@@ -62,6 +62,7 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 ### Reglas que no se rompen
 
 * Tipografía: Inter Tight. Usar solo los estilos `Typography/*` de Figma (H1, H2, body). No crear estilos de texto nuevos ni tamaños sueltos.
+* H2: 20 px con 21 de interlineado; en mobile (menos de 768 px), 18 px con 20. Se cambia en el estilo (`--size-h2` y `--line-h2`), no texto por texto.
 * Una sola pill, la de `A/Button`. Están descartados para siempre los botones unidos (Joined) y los conectores (Union); no reintroducirlos. Tampoco las pills viejas.
 * Breakpoints: 390 / 768 / 1440. Desktop usa 12 columnas, tablet 12 y mobile 10 (a propósito).
 * Módulos de proyecto: solo margen lateral, sin padding vertical. El espacio entre módulos lo pone un spacer en código.
@@ -198,6 +199,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
 * Home beta, tagline y texto de abajo: desde 1024 px, la tagline va en la nav de arriba y el texto de abajo centrado en la nav de abajo. Por debajo de 1024 px van a la izquierda, arriba y abajo de las piezas: a 100 px en tablet (`1575:3347`), a 24 y 20 px en mobile (`1453:17078`).
 * Home beta, mobile: la imagen va centrada en el alto del viewport, con la tagline y el texto de abajo pegados arriba y abajo. La página del home no scrollea.
+* Home beta, tagline en mobile: "2-3 Week deliveries." va siempre junto, en un solo renglón.
 * Home beta, celulares bajos: si la imagen no entra junto con los dos textos, se achica en proporción, sin recortar, y queda marginada a la izquierda.
 * Tagline y texto de abajo con paneles: por debajo de 768 px se ocultan con cualquier panel abierto; desde 768 px, solo con los dos. Excepción: entre 1024 y 1381 px la tagline de la nav también se oculta con uno solo, porque no entra.
 * Home beta, entrada de los textos (la tagline y el texto de abajo, en todas sus versiones): al cargar aparecen letra por letra, a ritmo parejo. La tagline arranca 0,2 s después de que empiezan a entrar los elementos de UI, y el texto de abajo, 0,3 s antes de que termine la tagline. Cada uno dura 2 segundos. Cada letra pasa 460 ms como símbolo y después queda la letra real, siempre en su color. Lo que desacelera es el cambio de símbolos: la primera letra cambia 8 veces, muy rápido, y la cantidad baja de a poco hasta 1 en la última. Los símbolos son + − _ . y, más o menos en uno de cada cuatro cambios, letras de la misma palabra desordenadas (en "focused", una c, una u, una d…), nunca la que va en ese lugar. Nunca se repite el mismo dos veces seguidas.

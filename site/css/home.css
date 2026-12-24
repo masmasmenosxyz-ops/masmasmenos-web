@@ -133,7 +133,7 @@
 @media (max-width: 1023.98px) {
   .home {
     --home-nav: 80px;
-    --home-text-h: 63px;             /* tres líneas de H2 */
+    --home-text-h: calc(3 * var(--line-h2)); /* tres líneas de H2 */
     --home-gap-min: 12px;
     --home-gap-top: 100px;
     --home-gap-bottom: 100px;
@@ -186,6 +186,7 @@
   .home__text::after { display: none; }
   .home__text > span { max-width: 334px; }
   .home__text--top br { display: none; }
+  .home__text--top em { white-space: nowrap; } /* "2-3 Week deliveries." va siempre junto (Rocío, 24-dic) */
 
   .home-slot:not([data-main]) { display: none; }
   .home-slot__soon { display: none; } /* en mobile no va (Rocío, 24-dic) */

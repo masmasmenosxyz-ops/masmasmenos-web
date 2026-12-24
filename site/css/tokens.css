@@ -46,7 +46,9 @@
   --text-body: 400 15px/18px var(--font-sans);
   --tracking-body: -0.02em;          /* -0.3px a 15px */
   --text-body-medium: 500 15px/18px var(--font-sans);
-  --text-h2: 500 20px/1.05 var(--font-sans);
+  --size-h2: 20px;                   /* en mobile, 18/20: ver el final del archivo */
+  --line-h2: 21px;
+  --text-h2: 500 var(--size-h2)/var(--line-h2) var(--font-sans);
   --tracking-h2: -0.04em;            /* -0.8px a 20px */
   --text-h1: 500 30px/1 var(--font-sans);
   --tracking-h1: -0.04em;
@@ -106,4 +108,12 @@
   --delay-signs: 200ms;              /* y cuánto espera cada pieza a la anterior */
   --ease-signs: cubic-bezier(0.05, 0.9, 0.1, 1);
   /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
+}
+
+/* Mobile: el H2 baja a 18/20 y todo lo que lo usa lo hereda (Rocío, 24-dic) */
+@media (max-width: 767.98px) {
+  :root {
+    --size-h2: 18px;
+    --line-h2: 20px;
+  }
 }
