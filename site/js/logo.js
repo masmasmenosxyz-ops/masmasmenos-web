@@ -1,7 +1,7 @@
 // Logo de la nav: cada palabra de "MasMásMenos" puede verse como palabra o como signo (+ + −), los 8 estados de
 // Logo-Desktop en Figma (621:9896).
 //   Mobile: cambia todo el tiempo, por su cuenta y sin relación con las fotos. Queda fijo 3 s y pasa por entre 1 y 3 estados
-//   al azar, seguidos.
+//   al azar, seguidos. El primer cambio llega apenas termina la entrada del home (js/intro.js).
 //   Con un panel abierto en mobile queda quieto, como estaba. Entre 768 y 1023px, con los dos paneles, pasa a "MasMásMenos".
 //   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, queda en el último.
 // De un estado a otro, cada letra pasa por signos y otras letras del logo antes de quedar, de izquierda a derecha.
@@ -68,6 +68,7 @@ let seen = [];      // los últimos que pasaron, para no repetir enseguida
 let timer = 0;
 let frame = 0;
 let wait = 0;       // próximo cambio en mobile
+let ready = false;  // en mobile no se anima hasta que termina la entrada del home
 
 /* ---------- Dibujo ---------- */
 
@@ -176,14 +177,14 @@ const isIdle = () => !timer && !frame;
 // En mobile, con un panel abierto el logo está girado (css/push.css): ese cambio se saltea
 const isTurned = () => root.matches('[data-left-panel], [data-right-panel]');
 
-function schedule() {
+function schedule(delay = WAIT) {
   clearTimeout(wait);
-  if (!mobile.matches || reduced.matches || document.hidden) return;
+  if (!ready || !mobile.matches || reduced.matches || document.hidden) return;
   wait = setTimeout(() => {
     if (isTurned()) { schedule(); return; }
     left = 1 + Math.floor(Math.random() * STEPS_MAX);
     next();
-  }, WAIT);
+  }, delay);
 }
 
 function reset() {
@@ -215,5 +216,8 @@ if (parts.length) {
   }).observe(root, { attributeFilter: ['data-left-panel', 'data-right-panel'] });
   // Con la pestaña oculta no se anima; si estaba a mitad de un cambio, al volver lo termina
   document.addEventListener('visibilitychange', () => { if (isIdle()) schedule(); });
-  schedule();
+  Promise.resolve(window.introDone).then(() => {
+    ready = true;
+    if (isIdle()) schedule(0);
+  });
 }
