@@ -1,7 +1,8 @@
 /*
  * Entrada de las piezas del home (js/intro.js), una vez por carga. En cada una sube una barra, a las dos primeras les crece
- * el brazo del + y la última queda como − (vertical, como en Figma 1605:12525). Los signos enmascaran la foto y se abren
- * hasta llenar la pieza, de izquierda a derecha. En mobile, la única pieza es un +.
+ * el brazo del + y la última queda como − (vertical, como en Figma 1605:12525). Los signos son negros y se abren hasta
+ * llenar la pieza, de izquierda a derecha: ahí aparece la foto. En mobile, la única pieza es un +.
+ * El resto (navs, textos, "Coming soon" y label) entra cuando la última pieza está completa.
  * <html> lleva .signs desde antes del primer pintado y .signs-run mientras corre; al terminar no queda ninguna de las dos.
  */
 
@@ -23,6 +24,8 @@
 .signs {
   --signs-open-at: 1600ms;           /* cuándo se empieza a abrir la primera pieza */
   --signs-radius: 40px;              /* esquinas del + cuando se completa */
+  --signs-last: 2;                   /* cuántas piezas hay después de la primera */
+  --signs-end: calc(var(--signs-open-at) + var(--signs-last) * var(--delay-signs) + var(--time-signs));
 }
 .signs .home-slot { --i: 0; container-type: inline-size; }
 .signs .home-slot:nth-child(2) { --i: 1; }
@@ -55,6 +58,10 @@
     calc(50% - var(--a) * 1%) calc(var(--t) * 1% + 1 * var(--ry)), calc(50% - var(--a) * 1% + 0.049 * var(--rx)) calc(var(--t) * 1% + 0.691 * var(--ry)), calc(50% - var(--a) * 1% + 0.191 * var(--rx)) calc(var(--t) * 1% + 0.412 * var(--ry)), calc(50% - var(--a) * 1% + 0.412 * var(--rx)) calc(var(--t) * 1% + 0.191 * var(--ry)), calc(50% - var(--a) * 1% + 0.691 * var(--rx)) calc(var(--t) * 1% + 0.049 * var(--ry)), calc(50% - var(--a) * 1% + 1 * var(--rx)) calc(var(--t) * 1%),
     calc(50% - var(--b) * 1% - 1 * var(--rx)) calc(var(--t) * 1%), calc(50% - var(--b) * 1% - 0.691 * var(--rx)) calc(var(--t) * 1% - 0.049 * var(--ry)), calc(50% - var(--b) * 1% - 0.412 * var(--rx)) calc(var(--t) * 1% - 0.191 * var(--ry)), calc(50% - var(--b) * 1% - 0.191 * var(--rx)) calc(var(--t) * 1% - 0.412 * var(--ry)), calc(50% - var(--b) * 1% - 0.049 * var(--rx)) calc(var(--t) * 1% - 0.691 * var(--ry)), calc(50% - var(--b) * 1%) calc(var(--t) * 1% - 1 * var(--ry)));
 }
+.signs .home-slot__media { background: var(--ink); }
+.signs:not(.signs-run) .home-slot__media > :is(img, video) { opacity: 0; }
+.signs-run .home-slot__media > :is(img, video) { animation: signs-show var(--time-enter) var(--ease-base) var(--open-at) backwards; }
+
 .signs-run .home-slot__media {
   animation:
     sign-rise var(--time-signs) var(--ease-signs) var(--rise-at) forwards,
@@ -74,17 +81,20 @@
   to { --b: 50; --a: 50; }
 }
 
-/* Las navs aparecen cuando los signos se empiezan a abrir; "Coming soon" y el label, con la pieza casi completa */
+/* Todo lo que no son las piezas. Los dos textos los maneja js/intro.js, que arranca con el fade de "Coming soon" */
 .signs:not(.signs-run) :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon, .home-slot__label) { opacity: 0; animation: none; }
-.signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner) { animation: signs-show var(--time-enter) var(--ease-base) var(--signs-open-at) backwards; }
-.signs-run .home-slot__soon { animation: signs-show var(--time-enter) var(--ease-base) calc(var(--signs-open-at) + var(--i) * var(--delay-signs) + var(--time-signs) * 0.8) backwards; }
+.signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon) { animation: signs-ui var(--time-enter) var(--ease-base) var(--signs-end) backwards; }
 @keyframes signs-show { from { opacity: 0; } }
+@keyframes signs-ui { from { opacity: 0; translate: 0 var(--signs-shift, 0); } }
+/* Además del fade, lo de la nav de arriba baja a su lugar y lo de la de abajo, sube */
+.signs .nav-beta { --signs-shift: -20px; }
+.signs .nav-bottom { --signs-shift: 20px; }
 
 @media (min-width: 768px) {
   .signs .home-slot .home-slot__label { visibility: hidden; }
 }
 @media (max-width: 767.98px) {
-  .signs { --signs-open-at: 1200ms; } /* una sola pieza: no espera a las otras */
+  .signs { --signs-open-at: 1200ms; --signs-last: 0; } /* una sola pieza: no espera a las otras */
   .signs .home-slot:nth-child(n) { --i: 0; }
-  .signs-run .home-slot__label { animation-delay: calc(var(--signs-open-at) + var(--time-signs) * 0.8); }
+  .signs-run .home-slot__label { animation-delay: var(--signs-end); }
 }

@@ -1,9 +1,9 @@
 // Entrada del home. Corre una vez por carga:
-//   1. Las piezas: tres signos que enmascaran las fotos y se abren hasta llenarlas. La animación está en css/signs.css.
-//   2. Cuando los signos se empiezan a abrir, los dos textos: el título y, un poco después, "More character…", cada uno
+//   1. Las piezas: tres signos negros que se abren hasta llenarlas y muestran las fotos. La animación está en css/signs.css.
+//   2. Con las piezas completas, las navs y los dos textos: el título y, un poco después, "More character…", cada uno
 //      en su versión de desktop (en las navs) y la de tablet y mobile (en .home).
 // Va en el <head> y sin defer: oculta todo antes del primer pintado. Si este archivo no carga, se ve igual.
-// window.homeIntro es una promesa que se cumple con las piezas completas: photos.js y panel.js la esperan.
+// window.homeIntro es una promesa que se cumple cuando terminan las piezas y las navs: photos.js y panel.js la esperan.
 //
 // En los textos, el texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
 // mientras una capa aria-hidden dibuja cada letra encima, en la posición exacta que tiene en el original.
@@ -146,8 +146,8 @@
 
   const wait = (ms, value) => new Promise((resolve) => setTimeout(resolve, ms, value));
 
-  // Las piezas. Avisa con onOpen cuando la primera se empieza a abrir, y termina con todas completas
-  async function openPieces(onOpen) {
+  // Las piezas. Avisa con onFull cuando están completas, y termina cuando ya se ve también la nav
+  async function openPieces(onFull) {
     try {
       const trio = document.querySelector('.home__trio');
       if (!hasSigns || !trio) return;
@@ -155,16 +155,17 @@
       const photos = [...trio.querySelectorAll('img')].filter(isVisible);
       await Promise.race([Promise.allSettled(photos.map((img) => img.decode())), wait(PHOTO_TIMEOUT)]);
       if (reducedMotion.matches) return;
-      trio.addEventListener('animationstart', ({ animationName }) => { if (animationName === 'sign-open') onOpen(); });
+      // El fade de "Coming soon" empieza junto con el de la nav
+      trio.addEventListener('animationstart', ({ animationName }) => { if (animationName === 'signs-ui') onFull(); });
       root.classList.add('signs-run');
       await Promise.allSettled(trio.getAnimations({ subtree: true }).map(({ finished }) => finished));
     } finally {
       root.classList.remove('signs', 'signs-run');
-      onOpen();
+      onFull();
     }
   }
 
-  async function openTexts(opening) {
+  async function openTexts(full) {
     try {
       const texts = [...document.querySelectorAll(TEXTS)];
       const first = texts.find(isVisible);
@@ -174,7 +175,7 @@
         wait(FONT_TIMEOUT, false),
       ]);
       if (!ready) return;
-      await opening;
+      await full;
       if (reducedMotion.matches) return;
       // Solo los que se ven ahora: la otra versión de cada texto, o la que tape un panel, no se anima después
       texts.filter(isVisible).forEach(animate);
@@ -185,7 +186,7 @@
 
   window.homeIntro = new Promise((resolve) => {
     document.addEventListener('DOMContentLoaded', () => {
-      openTexts(new Promise((onOpen) => { openPieces(onOpen).then(resolve, resolve); }));
+      openTexts(new Promise((onFull) => { openPieces(onFull).then(resolve, resolve); }));
     });
   });
 })();
