@@ -177,6 +177,7 @@
    * El aire entre textos y pieza sale de lo que sobra: 24 y 20px como en Figma, y hasta 12px en pantallas bajas.
    */
   .home {
+    --home-text-h: 60px;             /* tres líneas del H2 de mobile */
     --slot-h: min(var(--slot-max-h), (100vw - 2 * var(--media-gap)) * 5 / 4);
     --home-gap: calc((100dvh - 2 * var(--home-nav) - 2 * var(--home-text-h) - var(--slot-h)) / 2);
   }

@@ -107,3 +107,8 @@
   --ease-signs: cubic-bezier(0.05, 0.9, 0.1, 1);
   /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
 }
+
+/* Mobile: el H2 baja a 18/20 (prueba pedida por Rocío, 24-dic) */
+@media (max-width: 767.98px) {
+  :root { --text-h2: 500 18px/20px var(--font-sans); }
+}
