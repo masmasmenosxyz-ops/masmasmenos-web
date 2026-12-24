@@ -24,7 +24,12 @@ npm run dev          # http://localhost:3000
 - `css/panel.css` y `js/panel.js`: paneles de legal notice, privacy policy y cookies. Cualquier elemento con `data-panel-open="privacy-policy"` abre ese panel.
 - `css/push.css`: cómo se mueve todo cuando se abre o se cierra un panel: el panel que entra, el contenido empujado y el logo que gira. Todo sale de unas pocas variables animadas en `<html>`.
 - `css/contact.css` y `js/contact.js`: panel de contacto y formulario. `js/contact-transport.js` envía a Formspree, al mismo formulario que la beta: los envíos desde localhost y los previews son reales.
+- `js/analytics.js`: Google Analytics. Carga solo con Yes en el panel de cookies y solo en masmasmenos.com; en los previews y en localhost no mide.
 - Los textos legales están en `index.html`, en inglés y en español; se ve el idioma que indique el `lang` de `<html>`. Las marcas [PENDING] / [PENDIENTE] no pueden salir publicadas.
 - `assets/icons.svg`: iconos exportados de Figma, con `currentColor`.
 
 El menú está deshabilitado porque el sitio es beta.
+
+## Publicación
+
+`.github/workflows/publicar-sitio.yml` publica el contenido de esta carpeta en GitHub Pages, sin `botones.html`, sus archivos ni este README. Se lanza a mano, desde Actions, sobre `main`. Solo funciona si en Settings > Pages la opción Source está en "GitHub Actions"; mientras diga "Deploy from a branch", masmasmenos.com sigue mostrando la landing de la raíz. Para volver a la landing: Source en "Deploy from a branch", `main`, `/ (root)`.

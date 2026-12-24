@@ -1,6 +1,7 @@
 // Paneles laterales. Hay dos slots: el izquierdo es informativo (legal notice, privacy policy, cookies)
 // y el derecho es contacto. Pueden estar abiertos los dos a la vez. Sin dependencias.
 // Cualquier elemento con data-panel-open="<id del panel>" abre ese panel; el slot sale de data-panel="left|right".
+import { applyConsent } from './analytics.js';
 
 const root = document.documentElement;
 const panels = [...document.querySelectorAll('[data-panel]')];
@@ -141,6 +142,7 @@ function renderConsent(value) {
 if (cookies) {
   let consent = readConsent();
   renderConsent(consent);
+  applyConsent(consent);
 
   cookies.querySelectorAll('[data-consent-choice]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -149,6 +151,7 @@ if (cookies) {
       consent = value;
       try { localStorage.setItem(CONSENT_KEY, value); } catch { /* sin storage, vale para esta visita */ }
       renderConsent(value);
+      applyConsent(value);
       if (!changed) { closePanel(cookies); return; }
       // Al cambiar la respuesta se llega a leer "Saved." antes de cerrar
       clearTimeout(closeTimer);
