@@ -36,8 +36,8 @@ function easeBase(p) {
 const desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Con los dos paneles abiertos no hay "Coming soon"
-const bothPanels = () => root.matches('[data-left-panel][data-right-panel]');
+// Con los dos paneles abiertos, o durante la entrada de las piezas (js/intro.js), no hay "Coming soon"
+const noSoon = () => root.matches('.signs, [data-left-panel][data-right-panel]');
 
 /*
  * area: el elemento que muestra el texto con el hover.
@@ -133,7 +133,7 @@ if (fixed) {
     text: fixed.textContent,
     className: 'cursor-text--soon',
     offsetY: (h) => -3 - h,
-    blocked: bothPanels,
+    blocked: noSoon,
   });
 }
 

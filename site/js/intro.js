@@ -1,8 +1,12 @@
-// Entrada de los dos textos del home, el título y "More character…", cada uno en su versión de desktop (en las navs)
-// y la de tablet y mobile (en .home). Corre una vez por carga: primero el título y, un poco después, el de abajo.
-// Va en el <head> y sin defer: oculta los textos antes del primer pintado. Si este archivo no carga, se ven igual.
+// Entrada del home. Corre una vez por carga:
+//   1. Las piezas: tres signos negros que se abren hasta llenarlas y muestran las fotos. La animación está en css/signs.css.
+//   2. Mientras se completa la última, las navs, "Coming soon" y el label (también en css/signs.css).
+//   3. El título, apenas empiezan a entrar las navs, y cuando está por terminar, "More character…". Cada uno en su versión de desktop (en las navs)
+//      y la de tablet y mobile (en .home).
+// Va en el <head> y sin defer: oculta todo antes del primer pintado. Si este archivo no carga, se ve igual.
+// window.homeIntro es una promesa que se cumple cuando terminan las piezas y las navs: photos.js y panel.js la esperan.
 //
-// El texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
+// En los textos, el texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
 // mientras una capa aria-hidden dibuja cada letra encima, en la posición exacta que tiene en el original.
 // Así no cambian el kerning ni los cortes de línea. Al terminar, la capa se borra.
 (() => {
@@ -10,19 +14,23 @@
   const BOTTOM_TEXT = '.nav-bottom__text, .home__text--bottom';
   const SYMBOLS = ['+', '−', '_', '.'];
   const LETTER_SHARE = 1 / 3;        // chance de mostrar una letra de la misma palabra en vez de un signo, si hay alguna que entre (da cerca de 1 de cada 4)
-  const START_DELAY = 500;           // ms entre que la página está lista y la primera letra
-  const BOTTOM_OFFSET = 500;         // ms que el texto de abajo arranca después del título
   const DURATION = 2000;             // ms que dura la entrada de cada texto, sea largo o corto
+  const BOTTOM_DELAY = 1700;         // ms: el texto de abajo arranca esto después que el título, 0,3 s antes de que termine
   const FIRST_CHANGES = 8;           // signos por los que pasa la primera letra
   const LAST_CHANGES = 1;            // y la última: entre una y otra, la cantidad baja de a poco
   const SYMBOL_TIME = 460;           // ms que cada letra pasa como símbolo
   const FONT_TIMEOUT = 3000;         // ms: si las fuentes no llegan, los textos se muestran sin animación
+  const TITLE_LEAD = 400;            // ms: el título arranca esto antes de que las navs terminen de entrar (0,2 s después de que empiezan)
+  const PHOTO_TIMEOUT = 3000;        // ms: lo máximo que las piezas esperan a sus fotos
 
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches) return;
 
   root.classList.add('intro-pending');
+  // Sin propiedades registradas la máscara no se puede animar: en esos navegadores las piezas se ven directo
+  const hasSigns = 'registerProperty' in (window.CSS ?? {});
+  root.classList.toggle('signs', hasSigns);
   const showAll = () => root.classList.remove('intro-pending');
   const isVisible = (element) => element.getClientRects().length > 0;
 
@@ -77,7 +85,7 @@
   }
 
   function animate(element) {
-    const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_OFFSET : 0;
+    const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_DELAY : 0;
     const letters = readLetters(element);
     const layer = document.createElement('span');
     layer.className = 'intro-layer';
@@ -138,17 +146,40 @@
     frame = requestAnimationFrame(tick);
   }
 
-  async function open() {
+  const wait = (ms, value) => new Promise((resolve) => setTimeout(resolve, ms, value));
+
+  // Las piezas y las navs: termina cuando ya se ve todo eso. Avisa antes, con startTexts, cuando le toca al título
+  async function openPieces(startTexts) {
+    try {
+      const trio = document.querySelector('.home__trio');
+      if (!hasSigns || !trio) return;
+      // Solo las fotos que se ven: en mobile las otras no cargan
+      const photos = [...trio.querySelectorAll('img')].filter(isVisible);
+      await Promise.race([Promise.allSettled(photos.map((img) => img.decode())), wait(PHOTO_TIMEOUT)]);
+      if (reducedMotion.matches) return;
+      root.classList.add('signs-run');
+      // Alcanza con las del trío: el fade de "Coming soon" va junto con el de las navs
+      const animations = trio.getAnimations({ subtree: true });
+      const end = Math.max(...animations.map(({ effect }) => effect.getComputedTiming().endTime));
+      wait(end - TITLE_LEAD).then(startTexts);
+      await Promise.allSettled(animations.map(({ finished }) => finished));
+    } finally {
+      startTexts();
+      root.classList.remove('signs', 'signs-run');
+    }
+  }
+
+  async function openTexts(cue) {
     try {
       const texts = [...document.querySelectorAll(TEXTS)];
       const first = texts.find(isVisible);
       if (!first) return;
       const ready = await Promise.race([
         document.fonts.load(getComputedStyle(first).font).then(() => document.fonts.ready).then(() => true),
-        new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT, false)),
+        wait(FONT_TIMEOUT, false),
       ]);
       if (!ready) return;
-      await new Promise((resolve) => setTimeout(resolve, START_DELAY));
+      await cue;
       if (reducedMotion.matches) return;
       // Solo los que se ven ahora: la otra versión de cada texto, o la que tape un panel, no se anima después
       texts.filter(isVisible).forEach(animate);
@@ -157,5 +188,11 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', open);
+  window.homeIntro = new Promise((resolve) => {
+    document.addEventListener('DOMContentLoaded', () => {
+      openTexts(new Promise((startTexts) => {
+        openPieces(startTexts).catch(() => {}).then(resolve);
+      }));
+    });
+  });
 })();

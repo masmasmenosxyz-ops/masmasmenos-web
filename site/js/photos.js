@@ -10,7 +10,7 @@ import { changeWord } from './bottom-words.js';
 const HOLD_MIN = 3000;                  // ms que dura cada foto: un valor al azar entre estos dos
 const HOLD_MAX = 6000;
 const GAP = 1000;                       // ms que se busca dejar entre el cambio de una pieza y el de otra
-const FIRST = 2000;                     // ms hasta el primer cambio al cargar, en una pieza al azar
+const FIRST = 2000;                     // ms hasta el primer cambio desde que termina la entrada de las piezas, en una pieza al azar
 const HOLD_MOBILE = 4000;               // en mobile, con una sola pieza, siempre el mismo
 const STEP = 60;                        // ms por cada tamaño de celda
 const EXIT = 280;                       // ms en que las últimas celdas desaparecen una por una
@@ -503,6 +503,8 @@ async function init() {
     ...slots.map(({ current }) => load(pieces[current])),
     document.fonts.load('600 20px "Inter Tight"').catch(() => {}),
   ]);
+
+  await window.homeIntro; // js/intro.js: hasta que las piezas están completas no cambian, ni con un clic
 
   slots.forEach((slot) => {
     slot.canvas = document.createElement('canvas');

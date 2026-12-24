@@ -1,0 +1,101 @@
+/*
+ * Entrada de las piezas del home (js/intro.js), una vez por carga. En cada una sube una barra, a las dos primeras les crece
+ * el brazo del + y la última queda como − (vertical, como en Figma 1605:12525). Los signos son negros y se abren hasta
+ * llenar la pieza, de izquierda a derecha: ahí aparece la foto. En mobile, la única pieza es un +.
+ * Las navs, "Coming soon" y el label entran mientras se termina de abrir la última pieza.
+ * <html> lleva .signs desde antes del primer pintado y .signs-run mientras corre; al terminar no queda ninguna de las dos.
+ */
+
+/*
+ * La máscara es la unión de dos barras centradas, en % de la pieza:
+ *   --b medio ancho de la barra · --a medio ancho del brazo · --t y --u borde de arriba y de abajo del brazo
+ *   --y borde de arriba de la barra · --p cuánto se abrió, de 0 a 1
+ * Van registradas para que se puedan animar.
+ */
+@property --b { syntax: "<number>"; inherits: false; initial-value: 50; }
+@property --a { syntax: "<number>"; inherits: false; initial-value: 50; }
+@property --t { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --u { syntax: "<number>"; inherits: false; initial-value: 100; }
+@property --y { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --rx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ry { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.signs {
+  --signs-open-at: 1400ms;           /* cuándo se empieza a abrir la primera pieza */
+  --signs-radius: 40px;              /* esquinas del + cuando se completa */
+  --signs-last: 2;                   /* cuántas piezas hay después de la primera */
+  --signs-ui-lead: 300ms;            /* cuánto antes de que se complete la última pieza entran las navs */
+  --signs-ui-at: calc(var(--signs-open-at) + var(--signs-last) * var(--delay-signs) + var(--time-signs) - var(--signs-ui-lead));
+}
+.signs .home-slot { --i: 0; container-type: inline-size; }
+.signs .home-slot:nth-child(2) { --i: 1; }
+.signs .home-slot:nth-child(3) { --i: 2; }
+
+.signs .home-slot__media {
+  /* Trazo de 35,4px en la pieza de 472 x 590 */
+  --b: 3.75;
+  --a: 3.75;
+  --t: 46;
+  --u: 52;
+  --y: 100;
+  --rise-at: calc(var(--i) * var(--delay-signs));
+  --open-at: calc(var(--signs-open-at) + var(--i) * var(--delay-signs));
+  /* Las esquinas pasan de rectas a redondeadas con la apertura, sin ocupar más de la mitad del escalón. La pieza es 4:5 */
+  --rx: min(var(--p) * var(--signs-radius), (var(--a) - var(--b)) * 0.5cqw);
+  --ry: min(var(--p) * var(--signs-radius), (var(--t) - var(--y)) * 0.625cqw);
+  /* Las 12 esquinas del +, en el sentido del reloj desde arriba a la izquierda. Cada línea es un cuarto de vuelta, en 6 puntos */
+  clip-path: polygon(
+    calc(50% - var(--b) * 1%) calc(var(--y) * 1% + 1 * var(--ry)), calc(50% - var(--b) * 1% + 0.049 * var(--rx)) calc(var(--y) * 1% + 0.691 * var(--ry)), calc(50% - var(--b) * 1% + 0.191 * var(--rx)) calc(var(--y) * 1% + 0.412 * var(--ry)), calc(50% - var(--b) * 1% + 0.412 * var(--rx)) calc(var(--y) * 1% + 0.191 * var(--ry)), calc(50% - var(--b) * 1% + 0.691 * var(--rx)) calc(var(--y) * 1% + 0.049 * var(--ry)), calc(50% - var(--b) * 1% + 1 * var(--rx)) calc(var(--y) * 1%),
+    calc(50% + var(--b) * 1% - 1 * var(--rx)) calc(var(--y) * 1%), calc(50% + var(--b) * 1% - 0.691 * var(--rx)) calc(var(--y) * 1% + 0.049 * var(--ry)), calc(50% + var(--b) * 1% - 0.412 * var(--rx)) calc(var(--y) * 1% + 0.191 * var(--ry)), calc(50% + var(--b) * 1% - 0.191 * var(--rx)) calc(var(--y) * 1% + 0.412 * var(--ry)), calc(50% + var(--b) * 1% - 0.049 * var(--rx)) calc(var(--y) * 1% + 0.691 * var(--ry)), calc(50% + var(--b) * 1%) calc(var(--y) * 1% + 1 * var(--ry)),
+    calc(50% + var(--b) * 1%) calc(var(--t) * 1% - 1 * var(--ry)), calc(50% + var(--b) * 1% + 0.049 * var(--rx)) calc(var(--t) * 1% - 0.691 * var(--ry)), calc(50% + var(--b) * 1% + 0.191 * var(--rx)) calc(var(--t) * 1% - 0.412 * var(--ry)), calc(50% + var(--b) * 1% + 0.412 * var(--rx)) calc(var(--t) * 1% - 0.191 * var(--ry)), calc(50% + var(--b) * 1% + 0.691 * var(--rx)) calc(var(--t) * 1% - 0.049 * var(--ry)), calc(50% + var(--b) * 1% + 1 * var(--rx)) calc(var(--t) * 1%),
+    calc(50% + var(--a) * 1% - 1 * var(--rx)) calc(var(--t) * 1%), calc(50% + var(--a) * 1% - 0.691 * var(--rx)) calc(var(--t) * 1% + 0.049 * var(--ry)), calc(50% + var(--a) * 1% - 0.412 * var(--rx)) calc(var(--t) * 1% + 0.191 * var(--ry)), calc(50% + var(--a) * 1% - 0.191 * var(--rx)) calc(var(--t) * 1% + 0.412 * var(--ry)), calc(50% + var(--a) * 1% - 0.049 * var(--rx)) calc(var(--t) * 1% + 0.691 * var(--ry)), calc(50% + var(--a) * 1%) calc(var(--t) * 1% + 1 * var(--ry)),
+    calc(50% + var(--a) * 1%) calc(var(--u) * 1% - 1 * var(--ry)), calc(50% + var(--a) * 1% - 0.049 * var(--rx)) calc(var(--u) * 1% - 0.691 * var(--ry)), calc(50% + var(--a) * 1% - 0.191 * var(--rx)) calc(var(--u) * 1% - 0.412 * var(--ry)), calc(50% + var(--a) * 1% - 0.412 * var(--rx)) calc(var(--u) * 1% - 0.191 * var(--ry)), calc(50% + var(--a) * 1% - 0.691 * var(--rx)) calc(var(--u) * 1% - 0.049 * var(--ry)), calc(50% + var(--a) * 1% - 1 * var(--rx)) calc(var(--u) * 1%),
+    calc(50% + var(--b) * 1% + 1 * var(--rx)) calc(var(--u) * 1%), calc(50% + var(--b) * 1% + 0.691 * var(--rx)) calc(var(--u) * 1% + 0.049 * var(--ry)), calc(50% + var(--b) * 1% + 0.412 * var(--rx)) calc(var(--u) * 1% + 0.191 * var(--ry)), calc(50% + var(--b) * 1% + 0.191 * var(--rx)) calc(var(--u) * 1% + 0.412 * var(--ry)), calc(50% + var(--b) * 1% + 0.049 * var(--rx)) calc(var(--u) * 1% + 0.691 * var(--ry)), calc(50% + var(--b) * 1%) calc(var(--u) * 1% + 1 * var(--ry)),
+    calc(50% + var(--b) * 1%) calc(100% - 1 * var(--ry)), calc(50% + var(--b) * 1% - 0.049 * var(--rx)) calc(100% - 0.691 * var(--ry)), calc(50% + var(--b) * 1% - 0.191 * var(--rx)) calc(100% - 0.412 * var(--ry)), calc(50% + var(--b) * 1% - 0.412 * var(--rx)) calc(100% - 0.191 * var(--ry)), calc(50% + var(--b) * 1% - 0.691 * var(--rx)) calc(100% - 0.049 * var(--ry)), calc(50% + var(--b) * 1% - 1 * var(--rx)) calc(100%),
+    calc(50% - var(--b) * 1% + 1 * var(--rx)) calc(100%), calc(50% - var(--b) * 1% + 0.691 * var(--rx)) calc(100% - 0.049 * var(--ry)), calc(50% - var(--b) * 1% + 0.412 * var(--rx)) calc(100% - 0.191 * var(--ry)), calc(50% - var(--b) * 1% + 0.191 * var(--rx)) calc(100% - 0.412 * var(--ry)), calc(50% - var(--b) * 1% + 0.049 * var(--rx)) calc(100% - 0.691 * var(--ry)), calc(50% - var(--b) * 1%) calc(100% - 1 * var(--ry)),
+    calc(50% - var(--b) * 1%) calc(var(--u) * 1% + 1 * var(--ry)), calc(50% - var(--b) * 1% - 0.049 * var(--rx)) calc(var(--u) * 1% + 0.691 * var(--ry)), calc(50% - var(--b) * 1% - 0.191 * var(--rx)) calc(var(--u) * 1% + 0.412 * var(--ry)), calc(50% - var(--b) * 1% - 0.412 * var(--rx)) calc(var(--u) * 1% + 0.191 * var(--ry)), calc(50% - var(--b) * 1% - 0.691 * var(--rx)) calc(var(--u) * 1% + 0.049 * var(--ry)), calc(50% - var(--b) * 1% - 1 * var(--rx)) calc(var(--u) * 1%),
+    calc(50% - var(--a) * 1% + 1 * var(--rx)) calc(var(--u) * 1%), calc(50% - var(--a) * 1% + 0.691 * var(--rx)) calc(var(--u) * 1% - 0.049 * var(--ry)), calc(50% - var(--a) * 1% + 0.412 * var(--rx)) calc(var(--u) * 1% - 0.191 * var(--ry)), calc(50% - var(--a) * 1% + 0.191 * var(--rx)) calc(var(--u) * 1% - 0.412 * var(--ry)), calc(50% - var(--a) * 1% + 0.049 * var(--rx)) calc(var(--u) * 1% - 0.691 * var(--ry)), calc(50% - var(--a) * 1%) calc(var(--u) * 1% - 1 * var(--ry)),
+    calc(50% - var(--a) * 1%) calc(var(--t) * 1% + 1 * var(--ry)), calc(50% - var(--a) * 1% + 0.049 * var(--rx)) calc(var(--t) * 1% + 0.691 * var(--ry)), calc(50% - var(--a) * 1% + 0.191 * var(--rx)) calc(var(--t) * 1% + 0.412 * var(--ry)), calc(50% - var(--a) * 1% + 0.412 * var(--rx)) calc(var(--t) * 1% + 0.191 * var(--ry)), calc(50% - var(--a) * 1% + 0.691 * var(--rx)) calc(var(--t) * 1% + 0.049 * var(--ry)), calc(50% - var(--a) * 1% + 1 * var(--rx)) calc(var(--t) * 1%),
+    calc(50% - var(--b) * 1% - 1 * var(--rx)) calc(var(--t) * 1%), calc(50% - var(--b) * 1% - 0.691 * var(--rx)) calc(var(--t) * 1% - 0.049 * var(--ry)), calc(50% - var(--b) * 1% - 0.412 * var(--rx)) calc(var(--t) * 1% - 0.191 * var(--ry)), calc(50% - var(--b) * 1% - 0.191 * var(--rx)) calc(var(--t) * 1% - 0.412 * var(--ry)), calc(50% - var(--b) * 1% - 0.049 * var(--rx)) calc(var(--t) * 1% - 0.691 * var(--ry)), calc(50% - var(--b) * 1%) calc(var(--t) * 1% - 1 * var(--ry)));
+}
+.signs .home-slot__media { background: var(--ink); }
+.signs:not(.signs-run) .home-slot__media > :is(img, video) { opacity: 0; }
+.signs-run .home-slot__media > :is(img, video) { animation: signs-show var(--time-enter) var(--ease-base) var(--open-at) backwards; }
+
+.signs-run .home-slot__media {
+  animation:
+    sign-rise var(--time-signs) var(--ease-signs) var(--rise-at) forwards,
+    sign-arm calc(var(--time-signs) * 0.6) var(--ease-signs) calc(var(--rise-at) + var(--time-signs) * 0.6) forwards,
+    sign-open var(--time-signs) var(--ease-signs) var(--open-at) forwards;
+}
+@keyframes sign-rise { to { --y: 0; } }
+@keyframes sign-arm { to { --a: 27.4; } }
+@keyframes sign-open {
+  from { --p: 0; --b: 3.75; --a: 27.4; --t: 46; --u: 52; }
+  to { --p: 1; --b: 50; --a: 50; --t: 0; --u: 100; }
+}
+/* El − no tiene brazo: se abre como una sola barra */
+.signs-run .home-slot:nth-child(3) .home-slot__media { animation-name: sign-rise, none, sign-open-bar; }
+@keyframes sign-open-bar {
+  from { --b: 3.75; --a: 3.75; }
+  to { --b: 50; --a: 50; }
+}
+
+/* Todo lo que no son las piezas. Los dos textos vienen después: los maneja js/intro.js */
+.signs:not(.signs-run) :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon, .home-slot__label) { opacity: 0; animation: none; }
+.signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon) { animation: signs-ui var(--time-enter) var(--ease-base) var(--signs-ui-at) backwards; }
+@keyframes signs-show { from { opacity: 0; } }
+@keyframes signs-ui { from { opacity: 0; translate: 0 var(--signs-shift, 0); } }
+/* Además del fade, lo de la nav de arriba baja a su lugar y lo de la de abajo, sube */
+.signs .nav-beta { --signs-shift: -20px; }
+.signs .nav-bottom { --signs-shift: 20px; }
+
+@media (min-width: 768px) {
+  .signs .home-slot .home-slot__label { visibility: hidden; }
+}
+@media (max-width: 767.98px) {
+  .signs { --signs-open-at: 1000ms; --signs-last: 0; } /* una sola pieza: no espera a las otras */
+  .signs .home-slot:nth-child(n) { --i: 0; }
+  .signs-run .home-slot__label { animation-delay: var(--signs-ui-at); }
+}
