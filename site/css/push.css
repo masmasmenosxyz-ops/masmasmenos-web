@@ -113,7 +113,7 @@ html[data-right-panel] { --open-right: 1; }
  * Van siempre centradas en el alto: en ventanas bajas se acortan igual arriba y abajo, para no tocar el logo vertical (250px).
  */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .nav-beta__logo { --logo-x: 12px; --logo-y: 30.8px; --logo-grow: 0.3756; /* de 135px a 185.7px */ }
+  .nav-beta__logo { --logo-x: 12px; --logo-y: 22.8px; --logo-grow: 0.3756; /* de 135px a 185.7px */ }
 
   .home {
     grid-template-columns: minmax(0, 1fr); /* los textos ocultos no ensanchan la columna del medio */
@@ -141,14 +141,14 @@ html[data-right-panel] { --open-right: 1; }
 
   html { --push: calc(var(--side) * (100vw - var(--panel-strip) + 1px)); }
 
-  /* El logo de la nav baja por el margen mientras gira y termina a 30px de arriba (frames 1453:16732 y 1483:2636).
+  /* El logo de la nav baja por el margen mientras gira y termina a 30px de arriba (frames 1453:16732 y 1483:2636); 142.2px compensa la nav 8 px más arriba.
      Con el panel izquierdo, además, el empuje lo lleva al otro lado. A mitad de camino baja 12px de más, para no tocar el borde de arriba. */
   .nav-beta__logo {
     transform-origin: 0 0;
     transform:
       translate(
         max(0px, var(--push)),
-        calc(var(--turn) * 134.2px + var(--turn) * (1 - var(--turn)) * 48px))
+        calc(var(--turn) * 142.2px + var(--turn) * (1 - var(--turn)) * 48px))
       rotate(calc(var(--turn) * -90deg));
   }
   html:is([data-left-panel], [data-right-panel]) .nav-beta__logo { pointer-events: none; }
