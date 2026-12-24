@@ -92,13 +92,19 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Padding de arriba, igual en todos los paneles: 100 px en desktop. En mobile, el de Figma (66 px en legal notice y privacy policy, 60 px en cookies y contacto).
 * El título y la bajada quedan fijos en todos los paneles, en mobile y desktop. Si el contenido no entra, scrollea lo de abajo.
 * Desktop con los dos paneles abiertos: se ocultan la tagline, el reloj y el texto "More character, Más engagement, Less drama." de la nav de abajo.
-* Entre 768 y 1160 px con los dos paneles abiertos, el logo vertical reemplaza a la nav de arriba y a la de abajo, en la columna del medio (`1581:3423`). No se ven los botones de menú, de enviar ni ⋮. Al cerrar un panel vuelve la nav normal. Con uno solo, la nav no cambia. Transición: PENDIENTE.
+* Entre 768 y 1160 px con los dos paneles abiertos, el logo vertical reemplaza a la nav de arriba y a la de abajo, en la columna del medio (`1581:3423`). No se ven los botones de menú, de enviar ni ⋮. Es el mismo logo de la nav, que gira y baja a su lugar; de 768 a 1023 px, además, el + pasa a "Mas". Al cerrar un panel vuelve la nav normal. Con uno solo, la nav no cambia.
+
+### Apertura y cierre, animación
+
+* El panel entra desde su borde y empuja todo el contenido: los de texto, desde la izquierda; contacto, desde la derecha. Al cerrar, todo vuelve por el mismo camino.
+* Dura 1 s, con `cubic-bezier(0.16, 1, 0.3, 1)`: arranca rápido y frena largo. El panel y el contenido se mueven siempre pegados.
+* Lo que no entra con el panel abierto (textos, reloj, botones) se va en 0,1 s y vuelve cuando el movimiento casi terminó.
 
 ### Cierre y reemplazo
 
 * Con un solo panel abierto: se cierra con su ✕ o con un clic fuera del panel.
 * Con dos paneles abiertos: un clic fuera cierra el último que se abrió y, con otro clic fuera, se cierra el otro. Cada ✕ cierra su propio panel.
-* Si se abre un panel en un slot ya ocupado (por ejemplo cookies y después privacy), el nuevo reemplaza al abierto, con animación. Cuál y cuánto dura: PENDIENTE.
+* Si se abre un panel en un slot ya ocupado (por ejemplo cookies y después privacy), el nuevo reemplaza al abierto: el panel queda quieto y cambia el contenido con un fundido de 0,4 s.
 * El botón ⋮ no cuenta como clic fuera: abre o cierra la lista de legales y los paneles abiertos quedan como están.
 * Al cerrarse un panel, la lista de legales de la nav de abajo se colapsa.
 
@@ -106,7 +112,9 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
 * Con un panel abierto, la pieza del home queda como una tira recortada pegada al borde, junto al logo vertical, sin label ni "Coming soon".
-* Con cualquier panel abierto, la nav de abajo (botón ⋮ incluido) se oculta. Animación: PENDIENTE.
+* Con cualquier panel abierto, la nav de abajo (botón ⋮ incluido) se oculta.
+* El logo girado es el mismo de la nav: baja por el margen mientras gira y, al cerrar, vuelve por el mismo camino. Con un panel abierto no cambia de palabra a signo: queda como estaba.
+* La pieza se corre con el contenido: con un panel de texto la tira muestra el borde izquierdo de la foto y con contacto, el derecho.
 * Con los dos abiertos, el de adelante tapa al otro y deja asomar un borde. El toque en ese borde pasa de un panel al otro.
 * Un clic fuera del panel cierra el de adelante. Con dos abiertos, se va pasando de panel en panel hasta cerrar.
 
@@ -146,16 +154,15 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 ### Pendientes de los paneles
 
-* Transición de apertura y cierre: duración y easing, sin definir. No inventar valores.
 * Escape, foco y roles aria, sin definir. El lightbox ya usa `role="dialog"`, cierra con Escape y devuelve el foco; decidir si estos paneles hacen lo mismo.
 * Medidas: ancho de cada panel y de la franja mobile, leerlas de Figma.
 
 ## Animaciones
 
-* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Hay dos excepciones: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse; y las opacidades del crossfade del label, que son lineales, para que los dos nombres sumen siempre 100 %.
-* Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto; 2 s para la entrada de los textos y para llenar el anillo de Sending. Los cambios de signos y letras van por pasos, sin curva.
+* Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Hay tres excepciones: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse; los paneles que empujan, con `cubic-bezier(0.16, 1, 0.3, 1)`; y las opacidades del crossfade del label, que son lineales, para que los dos nombres sumen siempre 100 %.
+* Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto y los paneles; 2 s para la entrada de los textos y para llenar el anillo de Sending. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que el + empiece a girar y antes de que un botón de la lista de legales vuelva a su lugar.
-* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill`, `--delay-nav`, `--time-signs`, `--delay-signs` y `--ease-signs`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
+* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill` y `--delay-nav`; para los paneles, `--time-panel` y `--ease-panel`; y para los signos de la entrada, `--time-signs`, `--delay-signs` y `--ease-signs`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
 * Con `prefers-reduced-motion` no se anima nada.
 
 ## Definido
