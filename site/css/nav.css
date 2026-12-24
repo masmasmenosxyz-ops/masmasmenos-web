@@ -99,16 +99,17 @@
 }
 
 @media (max-width: 1023.98px) {
+  /* Rocío (24-dic): toda la nav 8 px más arriba que en Figma (botones, hora y logo juntos) */
   .nav-beta { height: 80px; }
-  .nav-beta__logo { left: 12px; top: 30.8px; }
+  .nav-beta__logo { left: 12px; top: 22.8px; }
   .logo { width: 135px; }
   .logo__part:first-child .logo__word { visibility: hidden; }
   .logo__part:first-child .logo__sign { visibility: visible; }
   .logo__part:nth-child(2) { transform: translateX(52px); }
   .logo__part:nth-child(3) { transform: translateX(103.742px); }
   .nav-beta__tagline { display: none; }
-  .nav-beta__time { right: auto; left: calc(50% - 3px); top: 25.8px; }
-  .nav-beta__actions { right: 12px; top: 21.8px; }
+  .nav-beta__time { right: auto; left: calc(50% - 3px); top: 17.8px; }
+  .nav-beta__actions { right: 12px; top: 13.8px; }
   /* El botón de menú queda solo con el icono */
   .nav-beta__menu { width: var(--btn-h); padding: 0; }
   .nav-beta__menu .btn__label {

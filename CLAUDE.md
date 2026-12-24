@@ -192,6 +192,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Home beta, cambio de fotos con paneles: siguen cambiando solas. Un clic en una pieza con un panel abierto solo cierra el panel.
 * Home beta: las piezas no llevan link ni cursor de link. El clic solo cambia la foto: va con el cursor normal, sin foco de teclado ni aviso al lector de pantalla.
 * Nav: versión mobile hasta 1023 px y versión desktop desde 1024 px.
+* Nav de arriba en mobile y tablet vertical (menos de 1024 px): 8 px más pegada al borde de arriba que en Figma (botones a 13,8 px, hora a 17,8 px, logo a 22,8 px).
 * Home beta, tablet vertical (768 a 1023 px, `1575:3347`): tres piezas, con la nav mobile arriba y, abajo, el texto rotante apilado a la izquierda y el botón ⋮. El texto rotante todavía no está implementado.
 * Reloj de la nav de arriba: el ícono marca la hora real.
 * Fade de las navs: en todo el alto, blur de 0 a 20 px y blanco de 0 a 100 % hacia el borde de la pantalla, invertido entre la nav de arriba y la de abajo. Con la lista de legales abierta, el fade de la nav de abajo arranca a la mitad del alto.
