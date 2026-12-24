@@ -1,0 +1,153 @@
+/*
+ * Átomos del formulario de contacto (Figma, sección "05 Formulario"). Van siempre sobre fondo oscuro.
+ *   .field            A/Field, Single (60px)      · .field--multi  Multiline (156px)
+ *   .checkbox         A/Checkbox
+ *   .form-message     A/Form/Message
+ *   .form-privacy     M/Form/Privacy (checkbox + texto con el link)
+ * Estados reales: :hover (solo con puntero), :focus, [aria-invalid="true"], :disabled.
+ * Forzados para la página de prueba: .is-hover, .is-focus.
+ * En hover la línea aparece con fade (--time-move) y se va más rápido (--time-touch). Foco y error son inmediatos.
+ */
+
+/* ---------- A/Field ---------- */
+
+.field {
+  --field-bg: var(--ink);
+  --field-fg: var(--white);
+  --field-placeholder: var(--gray-02);
+  --field-line: transparent;
+
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--field-h);
+  margin: 0;
+  padding: var(--field-py) var(--field-px);
+  border: 0;
+  border-radius: var(--radius-card);
+  /* El borde de 1px va por dentro y no corre el texto */
+  outline: 1px solid var(--field-line);
+  outline-offset: -1px;
+  background-color: var(--field-bg);
+  color: var(--field-fg);
+  font: var(--text-body);
+  letter-spacing: var(--tracking-body);
+  transition: outline-color var(--time-touch) var(--ease-base);
+}
+.field--multi {
+  height: var(--field-h-multi);
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-04) transparent;
+}
+.field::placeholder { color: var(--field-placeholder); opacity: 1; transition: color var(--time-touch) var(--ease-base); }
+
+@media (hover: hover) and (pointer: fine) {
+  .field:hover:not(:focus, :disabled, [aria-invalid="true"]) { --field-line: var(--gray-04); --field-placeholder: var(--gray-01); }
+  .field:hover, .field:hover::placeholder { transition-duration: var(--time-move); }
+}
+.field.is-hover { --field-line: var(--gray-04); --field-placeholder: var(--gray-01); }
+
+.field[aria-invalid="true"] { --field-line: var(--error-border); }
+/* En foco el texto va en blanco también antes de escribir: Default gray-02, Hover gray-01, Focus white */
+.field:focus,
+.field.is-focus { --field-line: var(--gray-03); --field-placeholder: var(--white); }
+
+.field:is(:focus, [aria-invalid="true"]), .field:focus::placeholder { transition: none; }
+
+.field:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Autocompletar del navegador: sin el fondo claro que pone por defecto */
+.field:autofill {
+  -webkit-text-fill-color: var(--field-fg);
+  box-shadow: inset 0 0 0 100vmax var(--field-bg);
+  caret-color: var(--field-fg);
+}
+
+/* ---------- A/Checkbox ---------- */
+
+.checkbox {
+  appearance: none;
+  flex: none;
+  display: block;
+  position: relative;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  border: 1px solid var(--gray-03);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color var(--time-touch) var(--ease-base);
+}
+.checkbox:checked,
+.checkbox:disabled { background: var(--gray-04); }
+.checkbox:checked::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.checkbox:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Hover: también al pasar por el texto, que tilda igual. Con el checkbox tildado Figma no define hover. */
+@media (hover: hover) and (pointer: fine) {
+  .checkbox:hover:not(:checked, :disabled),
+  .form-privacy:has(.form-privacy__label:hover) .checkbox:not(:checked, :disabled) { border-color: var(--gray-01); }
+  .checkbox:hover,
+  .form-privacy:has(.form-privacy__label:hover) .checkbox { transition-duration: var(--time-move); }
+}
+.checkbox.is-hover { border-color: var(--gray-01); }
+/* Figma no define el foco del checkbox: se usa el mismo que los botones oscuros */
+.checkbox:focus-visible { outline: 1.5px solid var(--gray-03); outline-offset: 2px; }
+
+/* ---------- A/Form/Message ---------- */
+
+/* Los mensajes entran subiendo: errores y, en el panel de contacto, el de enviado */
+@keyframes message-rise { from { opacity: 0; transform: translateY(10px); } }
+
+.form-message {
+  margin: 0;
+  color: var(--error);
+  text-align: center;
+}
+.form-message:not(:empty) { animation: message-rise var(--time-enter) var(--ease-base) backwards; }
+
+/* ---------- M/Form/Privacy ---------- */
+
+.form-privacy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gray-01);
+}
+.form-privacy__text { white-space: nowrap; }
+/* El texto también tilda: la zona de toque cubre el checkbox y 44px de alto */
+.form-privacy__label { position: relative; cursor: pointer; }
+.form-privacy__label::before {
+  content: "";
+  position: absolute;
+  inset: -13px 0 -13px calc(-10px - var(--checkbox-size));
+}
+.form-privacy__link {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+.form-privacy__link:focus-visible { outline: 1.5px solid var(--gray-03); outline-offset: 2px; }
+.form-privacy:has(.checkbox:disabled) .form-privacy__text { opacity: 0.5; }
+.form-privacy:has(.checkbox:disabled) .form-privacy__label { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .field, .field::placeholder, .checkbox { transition: none; }
+  .form-message:not(:empty) { animation: none; }
+}

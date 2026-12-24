@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba · botones y nav · másmasmenos</title>
+  <link rel="preload" href="assets/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/button.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/test-page.css">
+</head>
+<body class="tp">
+  <header class="tp-head">
+    <h1>Botones y nav</h1>
+    <p>Página de prueba. Cada fila fuerza un estado; la fila “En vivo” responde de verdad al mouse, al teclado y al toque.</p>
+  </header>
+
+  <section class="tp-section tp-notes">
+    <h2>Lo que elegí (probado en el navegador)</h2>
+    <ul>
+      <li><b>Padding vertical:</b> 4px arriba y 4px abajo, como en Figma, con alto fijo (M 36px, L 60px).</li>
+      <li><b>Hover:</b> cambia al instante, sin transición (las animaciones van en un PR aparte). Solo en dispositivos con mouse.</li>
+      <li><b>Pressed:</b> cambia al instante, sin transición.</li>
+      <li><b>Disabled:</b> cursor “no permitido”.</li>
+      <li><b>Legal (⋮):</b> los links aparecen y se van al instante, sin animación (va en el PR de animaciones). Esc o un click afuera lo cierran.</li>
+    </ul>
+  </section>
+
+  <section class="tp-section">
+    <h2>A/Button</h2>
+    <div class="tp-scroll">
+      <table class="tp-grid" id="button-grid"></table>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>Pill</h2>
+    <div class="tp-row">
+      <span class="pill">
+        <svg class="pill__icon" aria-hidden="true"><use href="assets/icons.svg#clock"></use></svg>
+        <span data-clock data-tz="Europe/Madrid" data-suffix="SP">--:-- SP</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>Formulario · A/Field</h2>
+    <div class="tp-form">
+      <div class="tp-form__state">
+        <h3>Default</h3>
+        <input class="field" type="email" placeholder="your email" aria-label="your email, default">
+        <textarea class="field field--multi" placeholder="your message" aria-label="your message, default"></textarea>
+      </div>
+      <div class="tp-form__state">
+        <h3>Hover</h3>
+        <input class="field is-hover" type="email" placeholder="your email" aria-label="your email, hover">
+        <textarea class="field field--multi is-hover" placeholder="your message" aria-label="your message, hover"></textarea>
+      </div>
+      <div class="tp-form__state">
+        <h3>Focus</h3>
+        <input class="field is-focus" type="email" placeholder="your email" aria-label="your email, focus" value="rocio@masmasm">
+        <textarea class="field field--multi is-focus" placeholder="your message" aria-label="your message, focus">Hi! We’d like to talk about a new brand and website.</textarea>
+      </div>
+      <div class="tp-form__state">
+        <h3>Filled</h3>
+        <input class="field" type="email" placeholder="your email" aria-label="your email, filled" value="rocio@masmasm">
+        <textarea class="field field--multi" placeholder="your message" aria-label="your message, filled">Hi! We’d like to talk about a new brand and website.</textarea>
+      </div>
+      <div class="tp-form__state">
+        <h3>Error</h3>
+        <input class="field" type="email" placeholder="your email" aria-label="your email, error" value="rocio@masmasm" aria-invalid="true">
+        <textarea class="field field--multi" placeholder="your message" aria-label="your message, error" aria-invalid="true">Hi! We’d like to talk about a new brand and website.</textarea>
+      </div>
+      <div class="tp-form__state">
+        <h3>Disabled</h3>
+        <input class="field" type="email" placeholder="your email" aria-label="your email, disabled" disabled>
+        <textarea class="field field--multi" placeholder="your message" aria-label="your message, disabled" disabled></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>Formulario · A/Checkbox, M/Form/Privacy y A/Form/Message</h2>
+    <div class="tp-form">
+      <div class="tp-form__state">
+        <h3>Off</h3>
+        <div class="form-privacy">
+          <input class="checkbox" type="checkbox" id="tp-privacy-1" aria-labelledby="tp-privacy-1-a tp-privacy-1-b">
+          <span class="form-privacy__text"><label class="form-privacy__label" id="tp-privacy-1-a" for="tp-privacy-1">I accept the</label> <button class="form-privacy__link" id="tp-privacy-1-b" type="button">privacy policy</button></span>
+        </div>
+      </div>
+      <div class="tp-form__state">
+        <h3>Hover</h3>
+        <div class="form-privacy">
+          <input class="checkbox is-hover" type="checkbox" id="tp-privacy-4" aria-labelledby="tp-privacy-4-a tp-privacy-4-b">
+          <span class="form-privacy__text"><label class="form-privacy__label" id="tp-privacy-4-a" for="tp-privacy-4">I accept the</label> <button class="form-privacy__link" id="tp-privacy-4-b" type="button">privacy policy</button></span>
+        </div>
+      </div>
+      <div class="tp-form__state">
+        <h3>On</h3>
+        <div class="form-privacy">
+          <input class="checkbox" type="checkbox" id="tp-privacy-2" aria-labelledby="tp-privacy-2-a tp-privacy-2-b" checked>
+          <span class="form-privacy__text"><label class="form-privacy__label" id="tp-privacy-2-a" for="tp-privacy-2">I accept the</label> <button class="form-privacy__link" id="tp-privacy-2-b" type="button">privacy policy</button></span>
+        </div>
+      </div>
+      <div class="tp-form__state">
+        <h3>Disabled</h3>
+        <div class="form-privacy">
+          <input class="checkbox" type="checkbox" id="tp-privacy-3" aria-labelledby="tp-privacy-3-a tp-privacy-3-b" disabled>
+          <span class="form-privacy__text"><label class="form-privacy__label" id="tp-privacy-3-a" for="tp-privacy-3">I accept the</label> <button class="form-privacy__link" id="tp-privacy-3-b" type="button">privacy policy</button></span>
+        </div>
+      </div>
+      <div class="tp-form__state">
+        <h3>Mensaje de error</h3>
+        <p class="form-message">whoops! Invalid email</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>M/Nav/Beta y M/Nav/Bottom · Desktop (1440)</h2>
+    <div class="tp-frames">
+      <figure class="tp-frame" data-width="1440" data-height="300">
+        <iframe src="index.html" title="Desktop, Legal cerrado" loading="lazy"></iframe>
+        <figcaption>Legal cerrado</figcaption>
+      </figure>
+      <figure class="tp-frame" data-width="1440" data-height="300">
+        <iframe src="index.html?legal=open" title="Desktop, Legal abierto" loading="lazy"></iframe>
+        <figcaption>Legal abierto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tp-section">
+    <h2>M/Nav/Beta y M/Nav/Bottom · Mobile (390)</h2>
+    <div class="tp-frames tp-frames--mobile">
+      <figure class="tp-frame" data-width="390" data-height="420">
+        <iframe src="index.html" title="Mobile, Legal cerrado" loading="lazy"></iframe>
+        <figcaption>Legal cerrado</figcaption>
+      </figure>
+      <figure class="tp-frame" data-width="390" data-height="420">
+        <iframe src="index.html?legal=open" title="Mobile, Legal abierto" loading="lazy"></iframe>
+        <figcaption>Legal abierto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <script src="js/nav.js" type="module"></script>
+  <script src="js/test-page.js" type="module"></script>
+</body>
+</html>

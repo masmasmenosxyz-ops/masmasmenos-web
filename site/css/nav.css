@@ -1,0 +1,231 @@
+/*
+ * M/Nav/Beta (arriba) y M/Nav/Bottom (abajo, con Legal).
+ * Desktop según el frame de 1440; por debajo de 1024px pasa al layout mobile (frame de 390),
+ * porque la bajada centrada de 471px ya no entra entre el logo y los botones.
+ */
+
+/*
+ * Fade de las navs (decidido por Rocío, 22-dic): en todo el alto de la nav, desde el borde
+ * de adentro hasta el borde de la pantalla, el blur va de 0 a --surface-blur y el blanco de 0 a 100 %.
+ * Invertido entre las dos navs: --fade-to apunta al borde de la pantalla.
+ * El blur progresivo se arma con cuatro capas (1/8, 1/4, 1/2 y 1 del máximo), cada una con su máscara.
+ */
+.surface-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --fade-start: 0%;
+  background-image: linear-gradient(var(--fade-to), transparent var(--fade-start), var(--white));
+}
+.surface-fade > i {
+  position: absolute;
+  inset: 0;
+  --from: calc(var(--fade-start) + (100% - var(--fade-start)) * var(--k0));
+  --to: calc(var(--fade-start) + (100% - var(--fade-start)) * var(--k1));
+  -webkit-backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  backdrop-filter: blur(calc(var(--surface-blur) * var(--b)));
+  -webkit-mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(var(--fade-to), transparent var(--from), #000 var(--to));
+}
+.surface-fade > i:nth-child(1) { --b: 0.125; --k0: 0;    --k1: 0.25; }
+.surface-fade > i:nth-child(2) { --b: 0.25;  --k0: 0.25; --k1: 0.5; }
+.surface-fade > i:nth-child(3) { --b: 0.5;   --k0: 0.5;  --k1: 0.75; }
+.surface-fade > i:nth-child(4) { --b: 1;     --k0: 0.75; --k1: 1; }
+
+/* ---------- M/Nav/Beta ---------- */
+
+.nav-beta {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: 91px;
+}
+.nav-beta .surface-fade {
+  --fade-to: to top;
+}
+
+.nav-beta__logo {
+  position: absolute;
+  left: 60px;
+  top: 47px;
+  display: block;
+}
+/* El logo descansa en "Mas Más Menos" y, en la nav mobile, en "+ Más Menos". Mientras se anima, js/logo.js pisa estos valores. */
+.logo { display: block; width: 185.7px; height: auto; overflow: visible; fill: var(--ink); }
+.logo__sign { visibility: hidden; }
+.logo__part:nth-child(2) { transform: translateX(51.742px); }
+.logo__part:nth-child(3) { transform: translateX(103.484px); }
+
+.nav-beta__tagline {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  width: 471px;
+  margin: 0;
+  transform: translateX(-50%);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  text-align: center;
+  color: var(--ink);
+}
+.nav-beta__tagline span { color: var(--gray-03); }
+
+.nav-beta__time {
+  position: absolute;
+  right: 200px;
+  top: 8px;
+}
+
+.nav-beta__actions {
+  position: absolute;
+  right: 60px;
+  top: 40px;
+  display: flex;
+  gap: 2px;
+}
+
+/* "In a bit!" al hacer hover en el menú deshabilitado (1592:11904), sobre la nav. Lo mueve js/cursor-text.js */
+.nav-beta__menu-area { display: flex; }
+.cursor-text--menu {
+  z-index: 21;
+  font: var(--text-body-medium);
+  letter-spacing: var(--tracking-body);
+  color: var(--gray-02);
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  /* El hover lo toma el contenedor: no todos los navegadores avisan el mouse sobre un botón deshabilitado */
+  .nav-beta__menu-area { cursor: not-allowed; }
+  .nav-beta__menu { pointer-events: none; }
+}
+
+@media (max-width: 1023.98px) {
+  .nav-beta { height: 80px; }
+  .nav-beta__logo { left: 12px; top: 30.8px; }
+  .logo { width: 135px; }
+  .logo__part:first-child .logo__word { visibility: hidden; }
+  .logo__part:first-child .logo__sign { visibility: visible; }
+  .logo__part:nth-child(2) { transform: translateX(52px); }
+  .logo__part:nth-child(3) { transform: translateX(103.742px); }
+  .nav-beta__tagline { display: none; }
+  .nav-beta__time { right: auto; left: calc(50% - 3px); top: 25.8px; }
+  .nav-beta__actions { right: 12px; top: 21.8px; }
+  /* El botón de menú queda solo con el icono */
+  .nav-beta__menu { width: var(--btn-h); padding: 0; }
+  .nav-beta__menu .btn__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+/* Con contacto abierto el botón de enviar sigue en Default (frame 1453:16773) */
+.nav-beta [data-panel-open][aria-expanded="true"]:not(:hover, :active) { --btn-bg: var(--ink); --btn-fg: var(--white); }
+
+/* ---------- M/Nav/Bottom ---------- */
+
+.nav-bottom {
+  --nb-pad-x: 12px;
+  --nb-pad-bottom: 10px;
+  --nb-closed-h: 80px;
+  --nb-open-h: 179px;
+
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  height: var(--nb-closed-h);
+  pointer-events: none;
+}
+.nav-bottom .surface-fade {
+  top: auto;
+  height: var(--nb-closed-h);
+  --fade-to: to bottom;
+}
+/* Con la lista de legales abierta, el fade arranca a la mitad del alto (decisión de Rocío, 22-dic) */
+.nav-bottom[data-open] .surface-fade { height: var(--nb-open-h); --fade-start: 50%; }
+
+.nav-bottom__inner {
+  position: absolute;
+  left: var(--nb-pad-x);
+  bottom: var(--nb-pad-bottom);
+  pointer-events: auto;
+}
+
+/* Con Legal abierto el botón se ve en Default (M/Nav/Bottom, Legal=Open). El + gira a la cruz al final de este archivo. */
+.nav-bottom [data-legal-toggle][aria-expanded="true"]:not(:active) { --btn-bg: var(--gray-00); }
+
+/* Texto de abajo (propiedad "Show tagline"). Por debajo de 1024px va en el home, sobre el ⋮ (home.css). */
+.nav-bottom__text {
+  position: absolute;
+  left: 50%;
+  bottom: var(--nb-pad-bottom);
+  margin: 0;
+  transform: translateX(-50%);
+  font: var(--text-h2);
+  letter-spacing: var(--tracking-h2);
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nav-bottom__text em { font-style: normal; color: var(--gray-03); }
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sin animación: los links aparecen y desaparecen al instante hasta el PR de animaciones. */
+.legal__item { visibility: hidden; }
+.nav-bottom[data-open] .legal__item { visibility: visible; }
+
+/*
+ * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha
+ * (pedido de Rocío, 23-dic). Al salir espera un poco antes de volver, así al pasar de un botón a otro
+ * el anterior queda un instante corrido.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .legal .btn {
+    --legal-shift: 18px;
+    position: relative;
+    transition: transform var(--time-move) var(--ease-base) var(--delay-nav);
+  }
+  .legal .btn:hover { transform: translateX(var(--legal-shift)); transition-delay: 0ms; }
+  /* Cubre el hueco que deja al correrse: sin esto, con el mouse en el borde izquierdo el botón va y viene */
+  .legal .btn:hover::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 calc(-1 * var(--legal-shift));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal .btn { transition: none; }
+  .legal .btn:hover { transform: none; }
+}
+
+@media (max-width: 1023.98px) {
+  .nav-bottom {
+    --nb-pad-bottom: 12px;
+    --nb-closed-h: 76px;
+    --nb-open-h: 187px;
+  }
+  .nav-bottom__text { display: none; }
+}
+
+/*
+ * Botón de Legal (M/Nav/Bottom): cerrado muestra el +, abierto la cruz.
+ * La cruz de Figma (Legal=Open) es el + girado 45° y un poco más chico (8,5 px de brazo contra 9,3).
+ * La rotación animada está al final de este archivo.
+ */
+[data-legal-toggle] .btn__icon { transform-origin: 50% 50%; }
+[data-legal-toggle][aria-expanded="true"] .btn__icon { transform: rotate(45deg) scale(0.909); }
+
+
+/* Rotación del + a la cruz, al abrir y al cerrar: arranca un poco después del clic (pedido de Rocío, 23-dic) */
+[data-legal-toggle] .btn__icon { transition: transform var(--time-touch) var(--ease-base) var(--delay-nav); }
+@media (prefers-reduced-motion: reduce) {
+  [data-legal-toggle] .btn__icon { transition: none; }
+}

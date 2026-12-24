@@ -1,0 +1,44 @@
+# Publica site/ en GitHub Pages (masmasmenos.com).
+# Solo se lanza a mano: Actions > Publicar sitio nuevo > Run workflow, en main.
+# Necesita Settings > Pages > Source = "GitHub Actions". No usa el archivo CNAME: el dominio sale de esa configuración.
+name: Publicar sitio nuevo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Preparar la carpeta, sin la página de prueba
+        run: |
+          cp -R site publicar
+          rm publicar/botones.html publicar/css/test-page.css publicar/js/test-page.js publicar/README.md
+
+      - name: Frenar si quedó un texto pendiente
+        run: |
+          if grep -rnE '\[(PENDIENTE|PENDING)' publicar --include='*.html' --include='*.js'; then
+            echo "Hay textos pendientes a la vista"; exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publicar
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

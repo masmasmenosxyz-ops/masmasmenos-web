@@ -1,0 +1,106 @@
+/*
+ * Tokens de másmasmenos.
+ * Fuente: tokens.md (DesignSystem 25Nov26) + variables de Figma (A/Button, página WIP Web nueva).
+ * Donde difieren, manda Figma porque es lo que se está trabajando ahora:
+ *   - tipografía Inter Tight (tokens.md decía Neue Montreal)
+ *   - --white #f8f8f8 (tokens.md decía #ffffff)
+ *   - botón M de 36px de alto y botón L de 60px (tokens.md decía uno solo de 32px)
+ *   - gray-00, dark-ink y glass no estaban en tokens.md
+ */
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/InterTight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/InterTight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Color */
+  --white: #f8f8f8;
+  --black: #000000;
+  --ink: #1e1e1e;
+  --dark-ink: #151515;
+  --gray-00: #efefef;
+  --gray-01: #dbdbdb;
+  --gray-02: #adabab;
+  --gray-03: #848282;
+  --gray-04: #696969;
+  --glass: #efefefcc;
+  --error: #ff7171;
+  --error-border: #6f2727;
+
+  /* Tipo */
+  --font-sans: "Inter Tight", Helvetica, Arial, sans-serif;
+  --text-body: 400 15px/18px var(--font-sans);
+  --tracking-body: -0.02em;          /* -0.3px a 15px */
+  --text-body-medium: 500 15px/18px var(--font-sans);
+  --text-h2: 500 20px/1.05 var(--font-sans);
+  --tracking-h2: -0.04em;            /* -0.8px a 20px */
+  --text-h1: 500 30px/1 var(--font-sans);
+  --tracking-h1: -0.04em;
+  --text-pill: 600 12px/18px var(--font-sans);
+  --tracking-pill: -0.02em;
+
+  /* Layout (tokens.md) */
+  --layout-margin-mobile: 12px;
+  --layout-margin-tablet: 12px;
+  --layout-margin-desktop: 10px;
+  --layout-gutter-mobile: 8px;
+  --layout-gutter-desktop: 12px;
+  --media-gap: 6px;                  /* entre las piezas del home y en sus costados */
+
+  /* Botón */
+  --radius-button: 4px;              /* radio de todas las variantes de A/Button en Figma (la variable size/button-radius quedó en 30) */
+  --radius-card: 4px;
+  /* Pill de la hora (Clock): valores fijos de Figma, sin variable propia (aprobado por Rocío 22/12) */
+  /* Blur máximo del fade de las navs (20, como el Background blur del Fade de Figma) */
+  --surface-blur: 20px;
+
+  --pill-h: 24px;
+  --pill-px: 8px;
+  --pill-gap: 4px;
+  --button-h-m: 36px;
+  --button-h-l: 60px;
+  --button-px-m: 14px;
+  --button-px-l: 30px;
+  --button-gap: 5px;
+  --icon-size: 16px;
+  /* Padding vertical de Figma (space/button-padding-top y 4px abajo). */
+  --button-pt: 4px;
+  --button-pb: 4px;
+
+  /* Formulario (A/Field, A/Checkbox) */
+  --field-h: 60px;
+  --field-h-multi: 156px;
+  --field-px: 26px;
+  --field-py: 21px;
+  --checkbox-size: 14px;
+
+  /* Panel de texto (M/Panel/Legal) */
+  --panel-margin: 6px;               /* separación con el borde del viewport */
+  --panel-w: 352px;
+  --panel-strip: 44px;               /* mobile: franja de contenido que queda a la vista */
+
+  /* Animaciones: tiempos y curva aprobados por Rocío (23-dic). La curva es la del "Coming soon" animado en Figma (1590:11895). */
+  --ease-base: cubic-bezier(0.42, 0, 0, 1);
+  --time-touch: 200ms;               /* respuestas chicas, y lo que se va */
+  --time-move: 400ms;                /* algo que se corre o aparece en el lugar */
+  --time-enter: 600ms;               /* lo que entra con calma */
+  --time-fill: 2000ms;               /* el anillo de Sending, de 0 a 100 % (Rocío, 23-dic) */
+  --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
+  --time-panel: 1000ms;              /* paneles que empujan, con su propia curva: arranca rápido y frena largo (Rocío, 23-dic) */
+  --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);
+  /* El cambio de foto (1 s, js/photos.js) y la entrada de los textos (2 s, js/intro.js) van por pasos, sin curva. */
+}
