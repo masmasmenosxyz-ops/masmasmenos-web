@@ -111,7 +111,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 ### Mobile
 
 * Los paneles ocupan casi todo el ancho. El contenido queda como una franja angosta con el logo girado en vertical.
-* Con un panel abierto, la pieza del home queda como una tira recortada pegada al borde, junto al logo vertical, sin label ni "Coming soon".
+* Con un panel abierto, la pieza del home queda como una tira recortada pegada al borde, junto al logo vertical, sin label.
 * Con cualquier panel abierto, la nav de abajo (botón ⋮ incluido) se oculta.
 * El logo girado es el mismo de la nav: baja por el margen mientras gira y, al cerrar, vuelve por el mismo camino. Con un panel abierto no cambia de palabra a signo: queda como estaba.
 * La pieza se corre con el contenido: con un panel de texto la tira muestra el borde izquierdo de la foto y con contacto, el derecho.
@@ -176,7 +176,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
 * Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos, en 4:5 (1080 × 1350 y 640 × 800), igual que en Figma. Los assets se hacen en esa medida, así no se recortan.
-* Home beta, "Coming soon": en desktop con mouse no hay texto fijo, solo aparece con el hover, siguiendo al cursor. En tablet va fijo y centrado en la pieza del medio (también en pantallas táctiles de 1024 px o más); en mobile, siempre fijo, arriba a la izquierda de la pieza, a 16 px de los bordes (`1453:17078`).
+* Home beta, "Coming soon": en desktop con mouse no hay texto fijo, solo aparece con el hover, siguiendo al cursor. En tablet va fijo y centrado en la pieza del medio (también en pantallas táctiles de 1024 px o más); en mobile no va (en Figma, `1453:17078` todavía lo tiene).
 * Home beta, "Coming soon" que sigue al cursor (desde 1024 px y solo con mouse; referencia: https://annnimate.com/animations/custom-cursor): con el cursor fuera de las piezas no se ve. Al entrar en cualquiera de las tres aparece centrado arriba del cursor, a 3 px de la punta, y lo sigue con retraso (0,6 s hasta alcanzarlo, frenando al final). Se inclina hacia el lado del movimiento según cuánto viene atrasado (1° cada 10 px, hasta 12°). Crece desde cero en 0,4 s, sin rebote, y al salir se achica en 0,2 s, con la curva base. Entre una pieza y otra no se corta. El cursor del sistema se sigue viendo. Va por debajo de las navs y los paneles. Con `prefers-reduced-motion` acompaña al cursor sin retraso, inclinación ni crecimiento.
 * Home beta, label del proyecto: en desktop aparece al hacer hover; en mobile está siempre visible. Va abajo a la derecha de la pieza.
 * Home beta, entrada del label: sube 10 px y pasa de opacidad 0 a 100 % en 0,6 s, con la curva base. En desktop, cada vez que aparece con el hover; en mobile, una vez al cargar.
@@ -208,7 +208,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Botones grandes con el texto centrado, color del hover: el fondo y el texto pasan de un color al otro en 0,4 s con la curva base, al entrar y al salir. Pressed es inmediato. Con `prefers-reduced-motion` cambian directo.
 * Nav de abajo, lista de legales abierta: al hacer hover, el botón se corre 18 px a la derecha en 0,4 s con la curva base. Al salir espera 0,2 s y vuelve con la misma curva y duración, así al pasar de un botón a otro el anterior tarda en volver. Los otros botones quedan quietos. Solo desktop con mouse (desde 1024 px); con "reducir movimiento" no se mueve.
 * Logo de la nav (`Logo-Desktop`, `621:9896`): cada una de las tres palabras puede verse como palabra o como signo (+ + −), 8 estados en total. El − es siempre el largo. Quieto se ve "MasMásMenos" en la nav desktop y "+ MásMenos" en la mobile.
-* Logo de la nav, mobile (por debajo de 768 px): se anima solo, por su cuenta, sin relación con el cambio de fotos. Cambia todo el tiempo: queda fijo 3 segundos y en cada cambio pasa por entre 1 y 3 estados al azar, seguidos (0,2 s quieto entre uno y otro).
+* Logo de la nav, mobile (por debajo de 768 px): se anima solo, por su cuenta, sin relación con el cambio de fotos. Cambia todo el tiempo: queda fijo 3 segundos y en cada cambio pasa por entre 1 y 3 estados al azar, seguidos (0,2 s quieto entre uno y otro). Empieza a animarse apenas terminan todas las animaciones de la entrada del home; hasta entonces queda quieto en "+ MásMenos".
 * Logo de la nav, desktop (desde 1024 px, con mouse): solo se anima con el cursor encima. Cambia de estado al azar y cada uno queda quieto 0,6 s. Al salir queda fijo en el último que se vio (si estaba a mitad de un cambio, lo termina) y sigue desde ahí en el próximo hover. Al recargar arranca en "MasMásMenos".
 * Logo de la nav, paso de un estado a otro: dura 0,4 s. De izquierda a derecha, cada letra pasa por signos (+ − _ .) y otras letras del logo antes de quedar; las líneas del signo entran cuando las letras ya se fueron. El resto del logo se corre con la curva base.
 * Logo de la nav, cuándo no se anima: en tablet (768 a 1023 px), con `prefers-reduced-motion`, ni en el logo vertical que aparece con los paneles abiertos.

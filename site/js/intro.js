@@ -5,6 +5,7 @@
 //      y la de tablet y mobile (en .home).
 // Va en el <head> y sin defer: oculta todo antes del primer pintado. Si este archivo no carga, se ve igual.
 // window.homeIntro es una promesa que se cumple cuando terminan las piezas y las navs: photos.js y panel.js la esperan.
+// window.introDone se cumple cuando termina todo, también los textos: la espera logo.js.
 //
 // En los textos, el texto real no se toca ni se parte: queda transparente en su lugar (y lo leen los lectores de pantalla)
 // mientras una capa aria-hidden dibuja cada letra encima, en la posición exacta que tiene en el original.
@@ -84,6 +85,7 @@
     return options[Math.floor(Math.random() * options.length)];
   }
 
+  // Devuelve una promesa que se cumple cuando el texto terminó de entrar
   function animate(element) {
     const offset = element.matches(BOTTOM_TEXT) ? BOTTOM_DELAY : 0;
     const letters = readLetters(element);
@@ -96,6 +98,8 @@
 
     let start = null;
     let frame = 0;
+    let done;
+    const finished = new Promise((resolve) => { done = resolve; });
 
     const place = () => {
       const origin = layer.getBoundingClientRect();
@@ -117,6 +121,7 @@
       reducedMotion.removeEventListener('change', finish);
       layer.remove();
       element.classList.remove('is-entering');
+      done();
     };
 
     const tick = (time) => {
@@ -144,6 +149,7 @@
     reducedMotion.addEventListener('change', finish);
     place();
     frame = requestAnimationFrame(tick);
+    return finished;
   }
 
   const wait = (ms, value) => new Promise((resolve) => setTimeout(resolve, ms, value));
@@ -182,17 +188,22 @@
       await cue;
       if (reducedMotion.matches) return;
       // Solo los que se ven ahora: la otra versión de cada texto, o la que tape un panel, no se anima después
-      texts.filter(isVisible).forEach(animate);
+      const entering = texts.filter(isVisible).map(animate);
+      showAll();
+      await Promise.all(entering);
     } finally {
       showAll();
     }
   }
 
+  let textsDone;
+  const texts = new Promise((resolve) => { textsDone = resolve; });
   window.homeIntro = new Promise((resolve) => {
     document.addEventListener('DOMContentLoaded', () => {
       openTexts(new Promise((startTexts) => {
         openPieces(startTexts).catch(() => {}).then(resolve);
-      }));
+      })).catch(() => {}).then(textsDone);
     });
   });
+  window.introDone = Promise.all([window.homeIntro, texts]);
 })();

@@ -5,7 +5,7 @@
 //   - sigue al cursor con retraso;
 //   - se inclina según lo atrasado que viene, hacia el lado del movimiento;
 //   - al entrar en la zona crece desde cero; al salir se achica.
-// Con el cursor fuera de la zona no se ve. El "Coming soon" fijo es solo de tablet y mobile (home.css).
+// Con el cursor fuera de la zona no se ve. El "Coming soon" fijo es solo de tablet (home.css).
 
 const root = document.documentElement;
 const token = (name) => getComputedStyle(root).getPropertyValue(name);
