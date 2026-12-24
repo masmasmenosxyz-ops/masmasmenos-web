@@ -28,6 +28,9 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 ## Despliegue
 - Vercel (proyecto masmasmenos-web, equipo masmasmenos) genera un preview por cada PR.
 - masmasmenos.com no está conectado a Vercel y no se debe conectar sin aprobación de Rocío.
+- masmasmenos.com se publica con GitHub Pages. Hasta el lanzamiento, Pages publica la raíz de `main` (la landing) con cada merge.
+- El sitio nuevo se publica con `.github/workflows/publicar-sitio.yml`: solo `site/`, sin `botones.html`, y solo a mano, con el OK de Rocío. Necesita Settings > Pages > Source en "GitHub Actions". Desde ese cambio, un merge a `main` no publica nada por sí solo.
+- Volver a la landing: Source en "Deploy from a branch", `main`, `/ (root)`. Por eso la landing no se borra de la raíz.
 
 ## Cómo se mantiene este archivo
 
@@ -122,6 +125,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Yes o No, thanks cierra el panel sin pedir confirmación.
 * Al cambiar la respuesta aparece "Saved." y el panel se cierra a los 2 segundos.
 * En la primera visita, sin respuesta guardada, el panel se abre solo a los 5 segundos.
+* Google Analytics carga solo con Yes. Con No, thanks se corta en el momento y se borran sus cookies. Mide solo en masmasmenos.com, no en los previews ni en localhost.
 
 ### Formulario de contacto
 
