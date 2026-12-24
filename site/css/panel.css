@@ -170,6 +170,8 @@ html[lang="es"] .panel__body[lang="en"] { display: none; }
     bottom: 6px;
   }
   .panel__close { top: 14px; right: 14px; }
+  /* Mobile: los títulos van en H1, como el de contacto (prueba pedida por Rocío, 24-dic) */
+  .panel__title { font: var(--text-h1); letter-spacing: var(--tracking-h1); }
   .panel--cookies { --panel-pad-x: 18px; --panel-header-top: 60px; }
   .panel__footer { padding: 17px 6px 6px; }
 
