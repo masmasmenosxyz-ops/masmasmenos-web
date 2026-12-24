@@ -2,7 +2,8 @@
 // de la siguiente y se deshace. Portado de "Transición fotos.html" (Rocío).
 // Las piezas salen del HTML: las que se ven al cargar están en cada .home-slot__media y las demás en <template data-pieces>.
 // Son imágenes o videos, y cada una lleva su nombre para el label en data-label. Rotan al azar por los tres slots.
-// Los videos solo corren mientras están en pantalla. Sin dependencias.
+// Los videos solo corren mientras están en pantalla. Si el navegador no los deja arrancar (el iPhone en modo de bajo consumo),
+// los reemplaza la misma pieza como imagen animada, que está en data-animated. Sin dependencias.
 // Cada slot va por su cuenta: su foto dura un tiempo al azar (en mobile, siempre el mismo). Con un clic cambia solo esa.
 
 import { changeWord } from './bottom-words.js';
@@ -446,11 +447,29 @@ function nextFor(slot) {
   return pool[Math.floor(Math.random() * pool.length)] ?? null;
 }
 
+// NotAllowedError es que el navegador no deja arrancar videos sin un toque: les va a pasar a todos. Los demás errores
+// (un play() que se cortó porque la pieza salió) no cuentan.
+function blocked({ name }) {
+  if (name === 'NotAllowedError') pieces.filter(({ isVideo }) => isVideo).forEach(useAnimated);
+}
+
+async function useAnimated(piece) {
+  const video = piece.el;
+  const img = new Image(video.width, video.height);
+  img.alt = '';
+  img.src = video.dataset.animated;
+  await img.decode().catch(() => {}); // hasta entonces sigue el poster
+  if (!img.naturalWidth || piece.el !== video) return;
+  video.replaceWith(img);
+  piece.el = img;
+  piece.isVideo = false; // el mosaico sigue saliendo del poster
+}
+
 // El video corre solo en pantalla, con la pestaña a la vista y sin el mosaico encima
 function playback(slot) {
   const { el, isVideo } = pieces[slot.current];
   if (!isVideo) return;
-  if (slot.inView && !slot.run && !document.hidden && !reduced.matches) el.play().catch(() => {});
+  if (slot.inView && !slot.run && !document.hidden && !reduced.matches) el.play().catch(blocked);
   else el.pause();
 }
 
