@@ -3,7 +3,7 @@
 //   Mobile: cambia todo el tiempo, por su cuenta y sin relación con las fotos. Queda fijo 3 s y pasa por entre 1 y 3 estados
 //   al azar, seguidos.
 //   Con un panel abierto en mobile queda quieto, como estaba. Entre 768 y 1023px, con los dos paneles, pasa a "MasMásMenos".
-//   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, vuelve a "MasMásMenos".
+//   Desktop con mouse: cambia de estado mientras el cursor está encima y, al salir, queda en el último.
 // De un estado a otro, cada letra pasa por signos y otras letras del logo antes de quedar, de izquierda a derecha.
 // Las líneas del signo entran cuando las letras ya se fueron, y salen antes de que lleguen. Sin dependencias.
 
@@ -166,8 +166,6 @@ function next() {
     const to = pick(STATES.filter((option) => !same(option, state) && !seen.some((old) => same(old, option))));
     seen = [...seen, to].slice(-2);
     go(to);
-  } else if (withMouse.matches && !same(state, rest())) {
-    go(rest());
   } else {
     schedule();
   }
@@ -204,11 +202,8 @@ if (parts.length) {
     hovering = true;
     if (isIdle()) next();
   });
-  link.addEventListener('pointerleave', () => {
-    hovering = false;
-    // Si está quieto entre un paso y otro, vuelve en el momento
-    if (timer && !frame) { clearTimeout(timer); next(); }
-  });
+  // Si está a mitad de un paso, lo termina y queda ahí
+  link.addEventListener('pointerleave', () => { hovering = false; });
   [mobile, mobileNav, reduced].forEach((query) => query.addEventListener('change', reset));
   // Entre 768 y 1023px el logo en reposo depende de los paneles
   new MutationObserver(() => {
