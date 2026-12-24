@@ -168,10 +168,11 @@ html[data-right-panel] { --open-right: 1; }
   .home {
     --slot-w: calc(var(--slot-h) * 4 / 5);
     --slot-cut: calc(var(--slot-w) - 31px);
+    --slot-side: calc((100vw - var(--slot-w)) / 2 - var(--media-gap)); /* aire de más a cada lado, en celulares bajos: con el panel no cuenta */
     --strip-cut: calc(var(--turn) * max(0px, 204px - (100dvh - var(--slot-h)) / 2));
   }
   .home-slot {
-    transform: translateX(calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut)));
+    transform: translateX(calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut) - max(var(--side), -1 * var(--side)) * var(--slot-side)));
     clip-path: inset(
       var(--strip-cut)
       calc(max(0, var(--side)) * var(--slot-cut))
