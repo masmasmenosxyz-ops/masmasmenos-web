@@ -185,25 +185,27 @@
 /*
  * Entrada de la lista de legales (pedido de Rocío, 25-dic): los botones aparecen escalonados,
  * cada uno corriéndose desde la izquierda hasta su lugar, con una curva que desacelera.
- * Valores en prueba: se ajustan con el panel de ?ajustar en el preview.
- * Al cerrar se van juntos, con un fade de --time-touch.
+ * Sin fade: entran opacos. Al salir del hover, o al cerrarse, la animación se revierte: vuelven a la
+ * izquierda con la curva invertida y el escalonado al revés, y desaparecen al llegar. Valores de Rocío (25-dic).
  */
 .legal {
-  --legal-in-time: var(--time-enter);
-  --legal-in-stagger: 80ms;
+  --legal-in-time: var(--time-legal);
+  --legal-in-stagger: var(--stagger-legal);
   --legal-in-from: -48px;
   --legal-in-ease: var(--ease-panel);
-  --legal-in-opacity: 0;
+  --legal-out-ease: cubic-bezier(0.7, 0, 0.84, 0); /* --ease-panel invertida, para que la salida sea la entrada hacia atrás */
+  --legal-in-fade: 0ms;
 }
 .legal__item {
   --i: 0;
+  --out-delay: calc((2 - var(--i)) * var(--legal-in-stagger));
   visibility: hidden;
-  opacity: var(--legal-in-opacity);
+  opacity: 0;
   transform: translateX(var(--legal-in-from));
   transition:
-    opacity var(--time-touch) linear,
-    transform 0s linear var(--time-touch),
-    visibility 0s linear var(--time-touch);
+    transform var(--legal-in-time) var(--legal-out-ease) var(--out-delay),
+    opacity var(--legal-in-fade) var(--legal-out-ease) calc(var(--out-delay) + var(--legal-in-time) - var(--legal-in-fade)),
+    visibility 0s linear calc(var(--out-delay) + var(--legal-in-time));
 }
 .legal[data-from="edge"] .legal__item { transform: translateX(calc(-100% - var(--legal-edge, 0px))); }
 .nav-bottom[data-open] .legal__item {
@@ -212,7 +214,7 @@
   transform: none;
   transition:
     transform var(--legal-in-time) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
-    opacity var(--legal-in-time) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
+    opacity var(--legal-in-fade) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
     visibility 0s linear calc(var(--i) * var(--legal-in-stagger));
 }
 /* Orden: arranca el más cercano al + y sube */

@@ -13,7 +13,7 @@ function init() {
     'Ease-out (0, 0, 0.58, 1)': [0, 0, 0.58, 1],
     'Ease-out fuerte (0.22, 1, 0.36, 1)': [0.22, 1, 0.36, 1],
   };
-  const defaults = { time: 600, stagger: 80, from: 48, edge: false, fade: true, order: 'up', curve: [0.16, 1, 0.3, 1] };
+  const defaults = { time: 950, stagger: 80, from: 48, edge: false, fade: false, order: 'up', curve: [0.16, 1, 0.3, 1] };
   let v = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
 
   const box = document.createElement('div');
@@ -67,7 +67,9 @@ function init() {
     list.style.setProperty('--legal-in-stagger', v.stagger + 'ms');
     list.style.setProperty('--legal-in-from', -v.from + 'px');
     list.style.setProperty('--legal-in-ease', curveText());
-    list.style.setProperty('--legal-in-opacity', v.fade ? '0' : '1');
+    const [a, b, c, d] = v.curve;
+    list.style.setProperty('--legal-out-ease', `cubic-bezier(${+(1 - c).toFixed(3)}, ${+(1 - d).toFixed(3)}, ${+(1 - a).toFixed(3)}, ${+(1 - b).toFixed(3)})`);
+    list.style.setProperty('--legal-in-fade', v.fade ? v.time + 'ms' : '0ms');
     list.style.setProperty('--legal-edge', edgeDistance() + 'px');
     list.toggleAttribute('data-from', v.edge);
     if (v.edge) list.dataset.from = 'edge';
