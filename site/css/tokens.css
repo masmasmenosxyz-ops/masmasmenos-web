@@ -104,6 +104,8 @@
   --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
   --time-panel: 1000ms;              /* paneles que empujan, con su propia curva: arranca rápido y frena largo (Rocío, 23-dic) */
   --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);
+  --time-legal: 950ms;               /* entrada de la lista de legales, con --ease-panel (Rocío, 25-dic) */
+  --stagger-legal: 80ms;             /* y cuánto espera cada botón al anterior */
   --time-signs: 1000ms;              /* entrada de las piezas (css/signs.css): cuánto tardan en subir y en abrirse (Rocío, 24-dic) */
   --delay-signs: 200ms;              /* y cuánto espera cada pieza a la anterior */
   --ease-signs: cubic-bezier(0.05, 0.9, 0.1, 1);

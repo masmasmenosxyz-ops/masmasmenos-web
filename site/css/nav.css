@@ -179,9 +179,50 @@
   list-style: none;
 }
 
-/* Sin animación: los links aparecen y desaparecen al instante hasta el PR de animaciones. */
-.legal__item { visibility: hidden; }
-.nav-bottom[data-open] .legal__item { visibility: visible; }
+/* Puente sobre el espacio entre la lista y el +, para que el hover de desktop no se corte al subir */
+.legal::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+
+/*
+ * Entrada de la lista de legales (pedido de Rocío, 25-dic): los botones aparecen escalonados,
+ * cada uno corriéndose desde la izquierda hasta su lugar, con una curva que desacelera.
+ * Sin fade: entran opacos. Al salir del hover, o al cerrarse, la animación se revierte: vuelven a la
+ * izquierda con la curva invertida y el escalonado al revés, y desaparecen al llegar. Valores de Rocío (25-dic).
+ */
+.legal {
+  --legal-in-time: var(--time-legal);
+  --legal-in-stagger: var(--stagger-legal);
+  --legal-in-from: -48px;
+  --legal-in-ease: var(--ease-panel);
+  --legal-out-ease: cubic-bezier(0.7, 0, 0.84, 0); /* --ease-panel invertida, para que la salida sea la entrada hacia atrás */
+  --legal-in-fade: 0ms;
+}
+.legal__item {
+  --i: 0;
+  --out-delay: calc((2 - var(--i)) * var(--legal-in-stagger));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--legal-in-from));
+  transition:
+    transform var(--legal-in-time) var(--legal-out-ease) var(--out-delay),
+    opacity var(--legal-in-fade) var(--legal-out-ease) calc(var(--out-delay) + var(--legal-in-time) - var(--legal-in-fade)),
+    visibility 0s linear calc(var(--out-delay) + var(--legal-in-time));
+}
+.nav-bottom[data-open] .legal__item {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--legal-in-time) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
+    opacity var(--legal-in-fade) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
+    visibility 0s linear calc(var(--i) * var(--legal-in-stagger));
+}
+/* Orden: arranca el más cercano al + y sube */
+.legal__item:nth-child(1) { --i: 2; }
+.legal__item:nth-child(2) { --i: 1; }
+.legal__item:nth-child(3) { --i: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .legal__item, .nav-bottom[data-open] .legal__item { transition: none; transform: none; }
+}
 
 /*
  * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha
@@ -222,7 +263,7 @@
  * La rotación animada está al final de este archivo.
  */
 [data-legal-toggle] .btn__icon { transform-origin: 50% 50%; }
-[data-legal-toggle][aria-expanded="true"] .btn__icon { transform: rotate(45deg) scale(0.909); }
+.nav-bottom[data-cross] [data-legal-toggle] .btn__icon { transform: rotate(45deg) scale(0.909); }
 
 
 /* Rotación del + a la cruz, al abrir y al cerrar: arranca un poco después del clic (pedido de Rocío, 23-dic) */

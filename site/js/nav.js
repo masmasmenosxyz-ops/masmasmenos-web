@@ -19,36 +19,68 @@ function startClocks() {
   setTimeout(() => { render(); setInterval(render, 60000); }, msToNextMinute);
 }
 
-// Legal: el botón ⋮ abre y cierra la lista. Esc o un clic afuera la cierran.
+// Legal (+ de la nav de abajo).
+// Desktop con mouse (desde 1024 px): la lista aparece con el hover sobre el + y se va al salir; el + queda como +.
+// Con un panel de texto abierto (legal notice, privacy, cookies) la lista queda a la vista y el + pasa a cruz:
+// un clic en la cruz cierra ese panel. Tablet, mobile y pantallas táctiles: el + abre y cierra la lista con un clic
+// y gira a cruz mientras está abierta. Esc o un clic afuera la cierran.
 function initNavBottom(nav) {
   const toggle = nav.querySelector('[data-legal-toggle]');
   const list = nav.querySelector('.legal');
+  const inner = nav.querySelector('.nav-bottom__inner') || nav;
   if (!toggle || !list) return;
 
-  const setOpen = (open, { focus = false } = {}) => {
+  const root = document.documentElement;
+  const hoverMode = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  const leftOpen = () => root.hasAttribute('data-left-panel');
+  let clicked = false;   // estado del clic (tablet, mobile, táctil)
+  let hovering = false;  // hover o foco dentro del + y la lista (desktop)
+
+  const render = ({ focus = false } = {}) => {
+    const desk = hoverMode.matches;
+    const open = desk ? hovering || leftOpen() : clicked;
+    const cross = desk ? leftOpen() : clicked;
     nav.toggleAttribute('data-open', open);
+    nav.toggleAttribute('data-cross', cross);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar legales' : 'Abrir legales');
+    toggle.setAttribute('aria-label', desk && cross ? 'Cerrar panel' : open ? 'Cerrar legales' : 'Abrir legales');
     if (!open && focus) toggle.focus();
   };
+  const setOpen = (open, opts) => { clicked = open; render(opts); };
 
   // Estado inicial: del HTML o de ?legal=open (lo usa la página de prueba)
   const params = new URLSearchParams(location.search);
-  setOpen(nav.hasAttribute('data-open') || params.get('legal') === 'open');
+  clicked = nav.hasAttribute('data-open') || params.get('legal') === 'open';
+  hovering = params.get('legal') === 'open';
+  render();
 
-  toggle.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
+  toggle.addEventListener('click', async () => {
+    if (!hoverMode.matches) return setOpen(!clicked);
+    if (!leftOpen()) return;
+    const pill = list.querySelector('[data-panel-open][aria-expanded="true"]');
+    const panel = pill && document.getElementById(pill.dataset.panelOpen);
+    if (panel) (await import('./panel.js')).closePanel(panel);
+  });
+
+  // Desktop: aparece al pasar por el + (o al llegar con el teclado) y se va al salir del + y la lista
+  toggle.addEventListener('pointerenter', () => { hovering = true; render(); });
+  inner.addEventListener('pointerleave', () => { hovering = false; render(); });
+  inner.addEventListener('focusin', () => { hovering = true; render(); });
+  inner.addEventListener('focusout', (e) => { if (!inner.contains(e.relatedTarget)) { hovering = false; render(); } });
 
   nav.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.hasAttribute('data-open')) setOpen(false, { focus: true });
+    if (e.key === 'Escape' && nav.hasAttribute('data-open') && !hoverMode.matches) setOpen(false, { focus: true });
   });
 
   // Cuando se cierra un panel, la lista se colapsa con él
-  document.addEventListener('panel:close', () => setOpen(false));
+  document.addEventListener('panel:close', () => { clicked = false; render(); });
+  new MutationObserver(() => render()).observe(root, { attributeFilter: ['data-left-panel'] });
+  hoverMode.addEventListener('change', () => { hovering = false; render(); });
 
   document.addEventListener('pointerdown', (e) => {
     // Leer un panel no cierra la lista: en Figma sigue abierta al lado del panel.
     if (e.target.closest('[data-panel]')) return;
-    if (nav.hasAttribute('data-open') && !nav.contains(e.target)) setOpen(false);
+    if (clicked && !nav.contains(e.target)) setOpen(false);
   });
 }
 
