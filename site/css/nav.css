@@ -207,7 +207,6 @@
     opacity var(--legal-in-fade) var(--legal-out-ease) calc(var(--out-delay) + var(--legal-in-time) - var(--legal-in-fade)),
     visibility 0s linear calc(var(--out-delay) + var(--legal-in-time));
 }
-.legal[data-from="edge"] .legal__item { transform: translateX(calc(-100% - var(--legal-edge, 0px))); }
 .nav-bottom[data-open] .legal__item {
   visibility: visible;
   opacity: 1;
@@ -221,8 +220,6 @@
 .legal__item:nth-child(1) { --i: 2; }
 .legal__item:nth-child(2) { --i: 1; }
 .legal__item:nth-child(3) { --i: 0; }
-.legal[data-order="down"] .legal__item:nth-child(1) { --i: 0; }
-.legal[data-order="down"] .legal__item:nth-child(3) { --i: 2; }
 @media (prefers-reduced-motion: reduce) {
   .legal__item, .nav-bottom[data-open] .legal__item { transition: none; transform: none; }
 }
