@@ -179,11 +179,51 @@
   list-style: none;
 }
 
-/* Sin animación: los links aparecen y desaparecen al instante hasta el PR de animaciones. */
 /* Puente sobre el espacio entre la lista y el +, para que el hover de desktop no se corte al subir */
 .legal::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
-.legal__item { visibility: hidden; }
-.nav-bottom[data-open] .legal__item { visibility: visible; }
+
+/*
+ * Entrada de la lista de legales (pedido de Rocío, 25-dic): los botones aparecen escalonados,
+ * cada uno corriéndose desde la izquierda hasta su lugar, con una curva que desacelera.
+ * Valores en prueba: se ajustan con el panel de ?ajustar en el preview.
+ * Al cerrar se van juntos, con un fade de --time-touch.
+ */
+.legal {
+  --legal-in-time: var(--time-enter);
+  --legal-in-stagger: 80ms;
+  --legal-in-from: -48px;
+  --legal-in-ease: var(--ease-panel);
+  --legal-in-opacity: 0;
+}
+.legal__item {
+  --i: 0;
+  visibility: hidden;
+  opacity: var(--legal-in-opacity);
+  transform: translateX(var(--legal-in-from));
+  transition:
+    opacity var(--time-touch) linear,
+    transform 0s linear var(--time-touch),
+    visibility 0s linear var(--time-touch);
+}
+.legal[data-from="edge"] .legal__item { transform: translateX(calc(-100% - var(--legal-edge, 0px))); }
+.nav-bottom[data-open] .legal__item {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--legal-in-time) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
+    opacity var(--legal-in-time) var(--legal-in-ease) calc(var(--i) * var(--legal-in-stagger)),
+    visibility 0s linear calc(var(--i) * var(--legal-in-stagger));
+}
+/* Orden: arranca el más cercano al + y sube */
+.legal__item:nth-child(1) { --i: 2; }
+.legal__item:nth-child(2) { --i: 1; }
+.legal__item:nth-child(3) { --i: 0; }
+.legal[data-order="down"] .legal__item:nth-child(1) { --i: 0; }
+.legal[data-order="down"] .legal__item:nth-child(3) { --i: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .legal__item, .nav-bottom[data-open] .legal__item { transition: none; transform: none; }
+}
 
 /*
  * Hover de la lista de legales, solo desktop con mouse: el botón se corre 18 px a la derecha

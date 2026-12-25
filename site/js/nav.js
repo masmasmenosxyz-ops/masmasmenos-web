@@ -86,3 +86,6 @@ function initNavBottom(nav) {
 
 startClocks();
 document.querySelectorAll('[data-nav-bottom]').forEach(initNavBottom);
+
+// TEMPORAL, solo para el preview: panel para ajustar la entrada de la lista de legales (?ajustar). Se saca antes del PR.
+if (new URLSearchParams(location.search).has('ajustar')) import('./legal-tuner.js');
