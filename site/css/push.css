@@ -19,38 +19,81 @@
 
 html {
   --move: var(--time-panel) var(--ease-panel);
-  /* Lo que se oculta se va enseguida, antes de que el logo lo cruce, y vuelve cuando el movimiento ya casi terminó */
-  --fade-out: calc(var(--time-panel) / 10);
-  --fade-in: calc(var(--time-panel) / 3) linear calc(var(--time-panel) / 2);
+  /* Cada lado tarda más en abrirse que en cerrarse */
+  --time-left: var(--time-panel-out);
+  --time-right: var(--time-panel-out);
+  --time-turn: var(--time-panel-out);
+  /* Lo que se oculta se va enseguida, antes de que el logo lo cruce, y vuelve mientras el panel termina de cerrarse */
+  --fade-out: var(--time-touch);
+  --fade-in: var(--time-move) var(--ease-panel) var(--time-touch);
   --shown-fade: var(--fade-in);
   --tagline-fade: var(--fade-in);
   transition:
-    --open-left var(--move), --open-right var(--move), --side var(--move), --turn var(--move),
+    --open-left var(--time-left) var(--ease-panel), --open-right var(--time-right) var(--ease-panel),
+    --side var(--time-turn) var(--ease-panel), --turn var(--time-turn) var(--ease-panel),
     --shown var(--shown-fade), --tagline-shown var(--tagline-fade);
 
   --area-left: calc(var(--open-left) * (var(--panel-margin) + var(--panel-w)));
   --area-right: calc(var(--open-right) * (var(--panel-margin) + var(--panel-w)));
 }
 
-html[data-left-panel] { --open-left: 1; }
-html[data-right-panel] { --open-right: 1; }
+html[data-left-panel] { --open-left: 1; --time-left: var(--time-panel); }
+html[data-right-panel] { --open-right: 1; --time-right: var(--time-panel); }
 
 /* ---------- El panel ---------- */
 
 .panel {
   transform: translateX(calc((1 - var(--open-left)) * (-100% - var(--panel-margin))));
   clip-path: inset(0 0 0 0 round var(--radius-card));
-  transition: clip-path var(--move), visibility 0s;
+  transition: clip-path var(--time-panel-out) var(--ease-panel), visibility 0s;
 }
+/* Mobile, dos abiertos: el de atrás se recorta al ritmo del que lo tapa y se destapa al ritmo del que se va */
+.panel[data-back] { transition: clip-path var(--move), visibility 0s; }
 .panel[data-panel="right"] { transform: translateX(calc((1 - var(--open-right)) * (100% + var(--panel-margin)))); }
 /* Cerrado, se ve hasta que termina de salir */
 .panel[hidden] {
   display: flex;
   visibility: hidden;
   pointer-events: none;
-  transition-delay: 0s, var(--time-panel);
+  transition-delay: 0s, var(--time-panel-out);
 }
-.panel > * { transition: opacity calc(var(--time-panel) / 3); }
+.panel > * { transition: opacity var(--time-touch); }
+
+/* ---------- Lo de adentro del panel ---------- */
+
+/*
+ * Desde 768px. En mobile no se anima nada de adentro: entra y sale pegado al panel (Rocío, 26-dic).
+ * Al abrir entra escalonado: el título y la bajada, desde el costado por el que entra el panel; el resto, desde abajo.
+ * Al cerrar no se mueve: va pegado al panel y, cuando ya salió, vuelve a su punto de partida.
+ * panel.js pone data-enter ("side" o "up") y --n, el lugar en la fila. Se usa translate y no transform, para no pisar otras animaciones.
+ */
+.panel__item { display: grid; }          /* envuelve campos y botones, que tienen sus propias transiciones */
+.panel__choices .panel__item { flex: 1; }
+@media (min-width: 768px) {
+  .panel [data-enter] {
+    transition:
+      opacity var(--enter-time) var(--ease-panel) var(--enter-at),
+      translate var(--enter-time) var(--ease-panel) var(--enter-at);
+  }
+  .panel [data-enter="side"] {
+    --enter-from: -12% 0;
+    --enter-time: var(--time-panel);
+    --enter-at: calc(var(--n) * var(--stagger-title));
+  }
+  .panel[data-panel="right"] [data-enter="side"] { --enter-from: 12% 0; }
+  .panel [data-enter="up"] {
+    --enter-from: 0 min(30%, 20px);
+    --enter-time: var(--time-enter);
+    --enter-at: calc(var(--time-touch) + var(--n) * var(--stagger-item));
+  }
+  .panel[hidden] [data-enter] {
+    opacity: 0;
+    translate: var(--enter-from);
+    transition: opacity 0s var(--time-panel-out), translate 0s var(--time-panel-out);
+  }
+  /* Reemplazado por otro en el mismo lado: se desvanece debajo del nuevo */
+  .panel[data-swap="out"] [data-enter] { transition: opacity var(--time-touch) var(--ease-panel), translate 0s var(--time-panel-out); }
+}
 
 /* Reemplazo en el mismo lado: el panel no se mueve, cambia el texto */
 .panel[data-swap] { transition: none; }
@@ -63,7 +106,7 @@ html[data-right-panel] { --open-right: 1; }
 /* ---------- El contenido, desde 768px ---------- */
 
 @media (min-width: 768px) {
-  html[data-left-panel][data-right-panel] { --shown: 0; --shown-fade: var(--fade-out) linear; }
+  html[data-left-panel][data-right-panel] { --shown: 0; --shown-fade: var(--fade-out) linear; --time-turn: var(--time-panel); }
 
   :is(.nav-beta, .nav-bottom) { left: var(--area-left); right: var(--area-right); }
   main { margin: 0 var(--area-right) 0 var(--area-left); }
@@ -133,7 +176,7 @@ html[data-right-panel] { --open-right: 1; }
 /* ---------- El contenido en mobile: se corre entero y queda una franja de 44px ---------- */
 
 @media (max-width: 767.98px) {
-  html:is([data-left-panel], [data-right-panel]) { --turn: 1; --shown: 0; --shown-fade: var(--fade-out) linear; }
+  html:is([data-left-panel], [data-right-panel]) { --turn: 1; --shown: 0; --shown-fade: var(--fade-out) linear; --time-turn: var(--time-panel); }
   html[data-pushed="left"] { --side: 1; }
   html[data-pushed="right"] { --side: -1; }
   /* Con los dos abiertos el contenido está tapado: se acomoda sin que se vea */
@@ -182,6 +225,6 @@ html[data-right-panel] { --open-right: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html, .panel, .panel > * { transition: none !important; }
+  html, .panel, .panel > *, .panel [data-enter] { transition: none !important; }
   .panel[data-swap="in"] { animation: none; }
 }

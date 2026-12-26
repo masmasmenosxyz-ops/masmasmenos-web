@@ -192,8 +192,8 @@
   --legal-in-time: var(--time-legal);
   --legal-in-stagger: var(--stagger-legal);
   --legal-in-from: -48px;
-  --legal-in-ease: var(--ease-panel);
-  --legal-out-ease: cubic-bezier(0.7, 0, 0.84, 0); /* --ease-panel invertida, para que la salida sea la entrada hacia atrás */
+  --legal-in-ease: var(--ease-legal);
+  --legal-out-ease: cubic-bezier(0.7, 0, 0.84, 0); /* --ease-legal invertida, para que la salida sea la entrada hacia atrás */
   --legal-in-fade: 0ms;
 }
 .legal__item {
@@ -266,8 +266,8 @@
 .nav-bottom[data-cross] [data-legal-toggle] .btn__icon { transform: rotate(45deg) scale(0.909); }
 
 
-/* Rotación del + a la cruz, al abrir y al cerrar: arranca un poco después del clic (pedido de Rocío, 23-dic) */
-[data-legal-toggle] .btn__icon { transition: transform var(--time-touch) var(--ease-base) var(--delay-nav); }
+/* Rotación del + a la cruz, al abrir y al cerrar: 0,3 s, junto con la lista o el panel (Rocío, 26-dic) */
+[data-legal-toggle] .btn__icon { transition: transform var(--time-cross) var(--ease-panel); }
 @media (prefers-reduced-motion: reduce) {
   [data-legal-toggle] .btn__icon { transition: none; }
 }
