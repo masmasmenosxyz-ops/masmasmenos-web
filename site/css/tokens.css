@@ -102,9 +102,13 @@
   --time-enter: 600ms;               /* lo que entra con calma */
   --time-fill: 2000ms;               /* el anillo de Sending, de 0 a 100 % (Rocío, 23-dic) */
   --delay-nav: 200ms;                /* nav de abajo: espera antes de moverse (pedido de Rocío, 23-dic) */
-  --time-panel: 1000ms;              /* paneles que empujan, con su propia curva: arranca rápido y frena largo (Rocío, 23-dic) */
-  --ease-panel: cubic-bezier(0.16, 1, 0.3, 1);
-  --time-legal: 950ms;               /* entrada de la lista de legales, con --ease-panel (Rocío, 25-dic) */
+  --time-panel: 1000ms;              /* paneles que empujan: al abrir (Rocío, 26-dic; la lógica sale del menú de Four Stripes) */
+  --time-panel-out: 600ms;           /* y al cerrar */
+  --ease-panel: cubic-bezier(0.625, 0.05, 0, 1);
+  --stagger-title: 45ms;             /* lo de adentro del panel, y los botones de la lista de legales al entrar: cuánto espera cada uno al anterior */
+  --stagger-item: 35ms;
+  --time-cross: 300ms;               /* giro del + de la nav de abajo a la cruz (Rocío, 26-dic) */
+  --time-legal: 950ms;               /* salida de la lista de legales (Rocío, 25-dic) */
   --stagger-legal: 80ms;             /* y cuánto espera cada botón al anterior */
   --time-signs: 1000ms;              /* entrada de las piezas (css/signs.css): cuánto tardan en subir y en abrirse (Rocío, 24-dic) */
   --delay-signs: 200ms;              /* y cuánto espera cada pieza a la anterior */
