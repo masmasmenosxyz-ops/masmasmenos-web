@@ -83,8 +83,8 @@
 }
 
 /* Todo lo que no son las piezas. Los dos textos vienen después: los maneja js/intro.js */
-.signs:not(.signs-run) :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon, .home-slot__label) { opacity: 0; animation: none; }
-.signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .home-slot__soon) { animation: signs-ui var(--time-enter) var(--ease-base) var(--signs-ui-at) backwards; }
+.signs:not(.signs-run) :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .nav-bottom__portfolio, .home-slot__soon, .home-slot__label) { opacity: 0; animation: none; }
+.signs-run :is(.nav-beta__logo, .nav-beta__time, .nav-beta__actions, .nav-bottom__inner, .nav-bottom__portfolio, .home-slot__soon) { animation: signs-ui var(--time-enter) var(--ease-base) var(--signs-ui-at) backwards; }
 @keyframes signs-show { from { opacity: 0; } }
 @keyframes signs-ui { from { opacity: 0; translate: 0 var(--signs-shift, 0); } }
 /* Además del fade, lo de la nav de arriba baja a su lugar y lo de la de abajo, sube */
