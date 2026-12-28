@@ -3,6 +3,8 @@
  * Tipo:    .btn--dark | .btn--clear
  * Tamaño:  .btn--m (36px) | .btn--l (60px)
  * Forma:   con texto, con icono + texto, o solo icono (.btn--icon, cuadrado)
+ * Iconos:  Icon-Label lleva hasta dos, uno a cada lado del texto. Cada uno se prende incluyendo su <svg class="btn__icon">:
+ *          antes del texto (Left Icon, prendido por defecto) o después (Right Icon, apagado por defecto)
  * Estados: Default · Hover · Pressed · Disabled
  *   - reales: :hover (solo con puntero), :active, :disabled / [aria-disabled="true"]
  *   - forzados para la página de prueba: .is-hover, .is-pressed, .is-disabled

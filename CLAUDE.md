@@ -56,7 +56,7 @@ Sitio de másmasmenos (masmasmenos.com). HTML, CSS y JS a mano, sin framework. S
 * Al implementar, leer el nodo con `get_design_context`. No reconstruir a ojo.
 * Panel de contacto (`M/Panel/Contact`, 8 estados en mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1548-2783
 * Paneles de texto (`M/Panel/Legal`, privacy, legal y 3 estados de cookies, mobile y desktop): https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1553-3260
-* Nav de abajo (`M/Nav/Bottom`): propiedad "Show tagline" para ocultar el texto: https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1190-2502
+* Nav de abajo (`M/Nav/Bottom`): propiedades "Show tagline" y "Show portfolio" para ocultar el texto y el botón portfolio: https://www.figma.com/design/AG4nWBB8iEYpJkiO8SQs7L/masmasmenos.com?node-id=1190-2502
 * Nav de arriba (Beta en desktop y mobile): TODO link del frame.
 
 ### Reglas que no se rompen
@@ -177,6 +177,8 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Menú: queda deshabilitado en la beta hasta nuevo aviso.
 * Menú deshabilitado, hover (desde 1024 px y solo con mouse; `1592:11904`): aparece "In a bit!" abajo del cursor y lo sigue solo mientras está sobre el botón. Va centrado, a 26 px de la punta: con el cursor en el centro del botón queda en el lugar de Figma. Se mueve igual que "Coming soon": mismo retraso, inclinación, entrada, salida y comportamiento con `prefers-reduced-motion`. En tablet y mobile no aparece.
 * Botones: padding vertical de 4 px arriba y 4 px abajo.
+* Botones `Icon-Label`: texto y hasta dos iconos, uno a cada lado. Se prenden por separado: el izquierdo viene prendido y el derecho, apagado.
+* Nav de abajo, botón portfolio: `Icon-Label`, `M`, `Dark`, solo con el icono derecho (Link-out). Abre el prototipo del portfolio en Figma, en una pestaña nueva (el link está en `site/index.html`). Va abajo a la derecha, en desktop, tablet y mobile, con el mismo margen que el +. Se ve también con la lista de legales abierta y con un panel de texto abierto en desktop y tablet. Entra con los elementos de UI y se oculta con los paneles igual que el botón ⋮. Se puede apagar en una pantalla puntual (`data-show-portfolio="false"`).
 * Botones `Dark`, estado Disabled: fondo `ink` y texto `gray-04`, en todas las variantes.
 * Home beta (`M/Home/Slot`, `1534:2654`): desde 768 px, tres piezas lado a lado; por debajo, una sola. Son imágenes o videos, en 4:5 (1080 × 1350 y 640 × 800), igual que en Figma. Los assets se hacen en esa medida, así no se recortan.
 * Home beta, "Coming soon": en desktop con mouse no hay texto fijo, solo aparece con el hover, siguiendo al cursor. En tablet va fijo y centrado en la pieza del medio (también en pantallas táctiles de 1024 px o más); en mobile no va (en Figma, `1453:17078` todavía lo tiene).
@@ -223,6 +225,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * Pill de la hora: formato exacto de la hora (24 h o 12 h, con o sin segundos).
 * Tiempos de hover y pressed de la nav y los botones (los colores de cada estado ya están en Figma). Claude Code propuso en el PR 1: hover 140 ms entrada / 260 ms salida con ease-out, pressed 60 ms, disabled sin transición. Son propuestas sin aprobar, no reglas. Van en un PR de animaciones aparte.
+* Botones `Icon-Label`: si el icono derecho puede ser otro distinto de Link-out en otros usos.
 * Texto de los legales: títulos y botones de cookies en español. Ver pendientes en `textos-legales-masmasmenos.md`.
 * Piezas del home: duración y easing del hover, y texto alternativo de cada imagen.
 * Correo público: hoy masmasmenos.xyz@gmail.com; cambiarlo luego por uno del dominio .com.

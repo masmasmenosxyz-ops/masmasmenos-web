@@ -18,20 +18,27 @@ const STATES = [
   { name: 'En vivo', cls: '', live: true },
 ];
 
+// Icon-Label: hasta dos iconos, uno a cada lado del texto, con los mismos valores por defecto que en Figma
+function iconLabel(base, dis, label, { left = 'send', right = null } = {}) {
+  return `<button class="${base}" type="button"${dis}>${left ? icon(left) : ''}<span>${label}</span>${right ? icon(right) : ''}</button>`;
+}
+
 function buttons({ type, size }, state) {
   const base = `btn btn--${type} btn--${size} ${state.cls}`.trim();
   const dis = state.disabled ? ' disabled' : '';
   return `
     <div class="tp-cell">
       <button class="${base}" type="button"${dis}>start a project</button>
-      <button class="${base}" type="button"${dis}>${icon('send')}<span>email</span></button>
+      ${iconLabel(base, dis, 'email')}
+      ${iconLabel(base, dis, 'portfolio', { left: null, right: 'link-out' })}
+      ${iconLabel(base, dis, 'email', { right: 'link-out' })}
       <button class="${base} btn--icon" type="button"${dis} aria-label="email">${icon('send')}</button>
     </div>`;
 }
 
 const grid = document.getElementById('button-grid');
 grid.innerHTML = `
-  <thead><tr><th></th>${COLUMNS.map((c) => `<th>${c.label}<small>texto · icono + texto · solo icono</small></th>`).join('')}</tr></thead>
+  <thead><tr><th></th>${COLUMNS.map((c) => `<th>${c.label}<small>texto · icono a la izquierda · a la derecha · a los dos lados · solo icono</small></th>`).join('')}</tr></thead>
   <tbody>
     ${STATES.map((s) => `
       <tr class="${s.live ? 'is-live' : ''}">

@@ -152,6 +152,15 @@
 /* Con Legal abierto el botón se ve en Default (M/Nav/Bottom, Legal=Open). El + gira a la cruz al final de este archivo. */
 .nav-bottom [data-legal-toggle][aria-expanded="true"]:not(:active) { --btn-bg: var(--gray-00); }
 
+/* Botón portfolio (propiedad "Show portfolio"): abajo a la derecha, con el mismo margen que el +. Se ve también con la lista de legales abierta */
+.nav-bottom__portfolio {
+  position: absolute;
+  right: var(--nb-pad-x);
+  bottom: var(--nb-pad-bottom);
+  pointer-events: auto;
+}
+.nav-bottom[data-show-portfolio="false"] .nav-bottom__portfolio { display: none; }
+
 /* Texto de abajo (propiedad "Show tagline"). Por debajo de 1024px va en el home, sobre el ⋮ (home.css). */
 .nav-bottom__text {
   position: absolute;
