@@ -5,13 +5,17 @@
  * No llevan link ni cursor de link. Las fotos cambian solas o con un clic: js/photos.js. El hover va sin transición (PENDIENTE).
  */
 
+/* Alto del viewport. Va registrado para que se pueda animar (ver .home más abajo) */
+@property --view-h { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
 .home {
+  --view-h: 100dvh;
   --home-clear: 91px;                /* alto de la nav, que las piezas dejan libre arriba y abajo */
-  --slot-max-h: calc(100dvh - 2 * var(--home-clear));
+  --slot-max-h: calc(var(--view-h) - 2 * var(--home-clear));
 
   display: grid;
   align-items: center;
-  height: 100dvh;
+  height: var(--view-h);
 }
 
 /* M/Module/Trio: ocupa el área que dejan los paneles. En pantallas bajas se achica para entrar a lo alto, sin recortar. */
@@ -178,7 +182,7 @@
    */
   .home {
     --slot-h: min(var(--slot-max-h), (100vw - 2 * var(--media-gap)) * 5 / 4);
-    --home-gap: calc((100dvh - 2 * var(--home-nav) - 2 * var(--home-text-h) - var(--slot-h)) / 2);
+    --home-gap: calc((var(--view-h) - 2 * var(--home-nav) - 2 * var(--home-text-h) - var(--slot-h)) / 2);
   }
   .home__text--top { padding-top: 0; margin-bottom: clamp(var(--home-gap-min), var(--home-gap), 24px); }
   .home__text--bottom { padding-bottom: 0; margin-top: clamp(var(--home-gap-min), var(--home-gap), 20px); }
@@ -192,4 +196,12 @@
   .home-slot__soon { display: none; } /* en mobile no va (Rocío, 24-dic) */
   /* En celulares bajos la pieza se achica en proporción y queda a la izquierda, con el mismo margen de siempre */
   .home__trio { max-width: calc(var(--slot-max-h) * 4 / 5 + 2 * var(--media-gap)); margin-left: 0; }
+}
+
+/*
+ * Celulares y tablets: cuando el navegador muestra o esconde sus barras (Instagram, Safari), el alto del viewport cambia de golpe.
+ * El home pasa al alto nuevo de a poco: la pieza y los textos se acomodan juntos, sin salto. El giro de pantalla usa lo mismo.
+ */
+@media (max-width: 1023.98px) and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .home { transition: --view-h var(--time-resize) var(--ease-base); }
 }
