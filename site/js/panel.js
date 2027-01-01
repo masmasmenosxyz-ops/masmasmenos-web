@@ -11,26 +11,6 @@ const mobile = matchMedia('(max-width: 767.98px)');
 let closeTimer = 0; // cierre del panel de cookies después de "Saved."
 let stack = [];     // paneles abiertos, en orden: el último es el de adelante
 
-/* ---------- Lo que entra escalonado al abrir (push.css) ---------- */
-
-panels.forEach((panel) => {
-  const mark = (selector, enter) => {
-    let n = 0;
-    let body = null;
-    panel.querySelectorAll(selector).forEach((el) => {
-      // Cada idioma cuenta desde cero: se ve uno solo. Lo que viene después de los dos sigue la cuenta.
-      const own = el.closest('.panel__body');
-      if (own && own !== body) { body = own; n = 0; }
-      // Los tres títulos de cookies comparten lugar: también se ve uno solo
-      if (el.matches('.panel__state .panel__title')) n = 0;
-      el.dataset.enter = enter;
-      el.style.setProperty('--n', n++);
-    });
-  };
-  mark('.panel__title, .panel__subtitle, .contact__title, .contact__subtitle', 'side');
-  mark('.panel__block, .panel__item, .contact__privacy, .contact__or', 'up');
-});
-
 /* ---------- Abrir, reemplazar y cerrar ---------- */
 
 function render() {
@@ -118,10 +98,7 @@ const FADE_MAX = 80; // px del degradado, sin pasar de un cuarto del área
 function updateFades(scroll) {
   const max = Math.min(FADE_MAX, scroll.clientHeight / 4);
   const above = Math.max(0, scroll.scrollTop);
-  // Hasta dónde llega el contenido, sin contar lo que está corrido mientras entra (push.css), que sí suma en scrollHeight
-  const last = scroll.lastElementChild;
-  const height = last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(scroll).paddingBottom);
-  const below = Math.max(0, height - scroll.clientHeight - scroll.scrollTop);
+  const below = Math.max(0, scroll.scrollHeight - scroll.clientHeight - scroll.scrollTop);
   // Crece rápido con el scroll: no aparece de golpe y es suave aunque quede poco por scrollear
   const size = (left) => `${left > 1 ? Math.min(left * 3, max) : 0}px`;
   scroll.parentElement.style.setProperty('--fade-top', size(above));

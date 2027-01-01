@@ -105,8 +105,6 @@
   --time-panel: 1000ms;              /* paneles que empujan: al abrir (Rocío, 26-dic; la lógica sale del menú de Four Stripes) */
   --time-panel-out: 600ms;           /* y al cerrar */
   --ease-panel: cubic-bezier(0.625, 0.05, 0, 1);
-  --stagger-title: 45ms;             /* lo de adentro del panel: cuánto espera cada uno al anterior */
-  --stagger-item: 35ms;
   --time-cross: 300ms;               /* giro del + de la nav de abajo a la cruz (Rocío, 26-dic) */
   --time-legal: 950ms;               /* entrada y salida de la lista de legales, con su curva (Rocío, 25-dic) */
   --ease-legal: cubic-bezier(0.16, 1, 0.3, 1);
