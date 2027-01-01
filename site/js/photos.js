@@ -29,6 +29,7 @@ const RENAME = TOTAL / 2;               // ms en que cambia el nombre del label:
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 767.98px)');
+const touch = matchMedia('(max-width: 1023.98px) and (hover: none)');
 const trio = document.querySelector('.home__trio');
 const slots = [...(trio?.querySelectorAll('.home-slot') ?? [])].map((el, index) => ({
   index,
@@ -532,10 +533,13 @@ async function init() {
     slot.canvas.hidden = true;
     slot.media.append(slot.canvas);
     slot.ctx = slot.canvas.getContext('2d');
-    // Si la pieza cambia de tamaño a mitad del cambio (se abre un panel), queda directamente la foto nueva
+    // Si la pieza cambia de tamaño a mitad del cambio (se abre un panel), queda directamente la foto nueva.
+    // Salvo que sean las barras del navegador del celular (css/home.css): ahí la proporción no cambia y el mosaico se estira con la pieza
     new ResizeObserver(() => {
       const grid = slot.run?.grid;
-      if (grid && (grid.w !== slot.media.clientWidth || grid.h !== slot.media.clientHeight)) finish(slot);
+      const { clientWidth: w, clientHeight: h } = slot.media;
+      const sameShape = grid && touch.matches && Math.abs(w / h - grid.w / grid.h) < 0.01;
+      if (grid && !sameShape && (grid.w !== w || grid.h !== h)) finish(slot);
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(prepare, 200);
     }).observe(slot.media);

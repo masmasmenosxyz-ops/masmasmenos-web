@@ -162,7 +162,7 @@ html[data-right-panel] { --open-right: 1; --time-right: var(--time-panel); }
     grid-template-columns: minmax(0, 1fr); /* los textos ocultos no ensanchan la columna del medio */
     --slot-gap: calc(var(--media-gap) - var(--turn) * 2px);
     --slot-h: min(var(--slot-max-h), (100vw - var(--area-left) - var(--area-right) - 4 * var(--slot-gap)) / 3 * 5 / 4);
-    --strip-h: clamp(0px, 100dvh - 2 * 250px, 471px);
+    --strip-h: clamp(0px, var(--view-h) - 2 * 250px, 471px);
   }
   .home__trio {
     gap: var(--slot-gap);
@@ -211,7 +211,7 @@ html[data-right-panel] { --open-right: 1; --time-right: var(--time-panel); }
   .home {
     --slot-w: calc(var(--slot-h) * 4 / 5);
     --slot-cut: calc(var(--slot-w) - 31px);
-    --strip-cut: calc(var(--turn) * max(0px, 204px - (100dvh - var(--slot-h)) / 2));
+    --strip-cut: calc(var(--turn) * max(0px, 204px - (var(--view-h) - var(--slot-h)) / 2));
   }
   .home-slot {
     transform: translateX(calc(max(0, var(--side)) * (100vw - var(--panel-strip) + 1px) + min(0, var(--side)) * var(--slot-cut)));
