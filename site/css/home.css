@@ -203,5 +203,5 @@
  * El home pasa al alto nuevo de a poco: la pieza y los textos se acomodan juntos, sin salto. El giro de pantalla usa lo mismo.
  */
 @media (max-width: 1023.98px) and (hover: none) and (prefers-reduced-motion: no-preference) {
-  .home { transition: --view-h var(--time-move) var(--ease-base); }
+  .home { transition: --view-h var(--time-resize) var(--ease-base); }
 }
