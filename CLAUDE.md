@@ -99,8 +99,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 
 * El panel entra desde su borde y empuja todo el contenido: los de texto, desde la izquierda; contacto, desde la derecha. Al cerrar, todo vuelve por el mismo camino.
 * Abre en 1 s y cierra en 0,6 s, con `cubic-bezier(0.625, 0.05, 0, 1)` (la lógica sale del menú de fourstripes.com.au). El panel y el contenido se mueven siempre pegados.
-* Al abrir, desde 768 px, lo de adentro entra escalonado. El título y la bajada, desde el costado por el que entra el panel (12 % de su ancho), en 1 s, con 45 ms entre uno y otro. Los campos, botones y bloques de texto suben (30 % de su alto, hasta 20 px) en 0,6 s, desde los 0,2 s, con 35 ms entre uno y otro. Todo con fade y la curva de los paneles. En mobile no se anima nada de adentro, en ningún panel: entra pegado al panel.
-* Al cerrar, lo de adentro no se anima: va pegado al panel hasta que sale. Los botones de la lista de legales son lo último en irse.
+* Lo de adentro del panel (títulos, textos, campos y botones) no se anima, ni al abrir ni al cerrar, en ningún tamaño: va pegado al panel. Al cerrar, los botones de la lista de legales son lo último en irse.
 * Lo que no entra con el panel abierto (textos, reloj, botones) se va en 0,2 s y vuelve en 0,4 s, 0,2 s después de que empieza el cierre.
 
 ### Cierre y reemplazo
@@ -165,7 +164,7 @@ Figma manda en medidas, colores y tipografía. Esta sección manda en comportami
 * Curva base para todo lo que se mueve, entra o se va: `cubic-bezier(0.42, 0, 0, 1)`. Sale del "Coming soon" animado en Figma (`1590:11895`). Hay cuatro excepciones: los textos que siguen al cursor ("Coming soon" e "In a bit!"), que usan un ease-out, porque la curva se reinicia con cada movimiento del mouse; los paneles que empujan y el giro del + a la cruz, con `cubic-bezier(0.625, 0.05, 0, 1)`; la lista de legales, con `cubic-bezier(0.16, 1, 0.3, 1)` (la salida usa esa curva invertida); y las opacidades del crossfade del label, que son lineales, para que los dos nombres sumen siempre 100 %.
 * Tiempos: 0,2 s para respuestas chicas y lo que se va; 0,4 s para lo que se corre o aparece en el lugar; 0,6 s para lo que entra con calma; 1 s para el cambio de foto y los paneles; 2 s para la entrada de los textos y para llenar el anillo de Sending. Los cambios de signos y letras van por pasos, sin curva.
 * Delay de la nav de abajo: 0,2 s de espera antes de que un botón de la lista de legales vuelva a su lugar al salir del hover.
-* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill` y `--delay-nav`; para los paneles, `--time-panel`, `--time-panel-out`, `--ease-panel`, `--stagger-title` y `--stagger-item`; para la lista de legales, `--time-legal`, `--stagger-legal` y `--ease-legal`; para el giro del +, `--time-cross`; y para los signos de la entrada, `--time-signs`, `--delay-signs` y `--ease-signs`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
+* En el código son los tokens `--ease-base`, `--time-touch`, `--time-move`, `--time-enter`, `--time-fill` y `--delay-nav`; para los paneles, `--time-panel`, `--time-panel-out` y `--ease-panel`; para la lista de legales, `--time-legal`, `--stagger-legal` y `--ease-legal`; para el giro del +, `--time-cross`; y para los signos de la entrada, `--time-signs`, `--delay-signs` y `--ease-signs`. No usar otras curvas, tiempos ni delays sin que Rocío los apruebe.
 * Con `prefers-reduced-motion` no se anima nada.
 
 ## Definido
